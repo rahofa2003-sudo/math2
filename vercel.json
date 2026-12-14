@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/api/u4", "destination": "https://mawhiba8-6vak.vercel.app/api/u4" }
+  ]
+}
