@@ -357,7 +357,7 @@ h1,h2,h3{font-weight:800}
 /* الميزان */
 .bal{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:1rem;align-items:center}
 @media(max-width:850px){.bal{grid-template-columns:1fr}}
-.bal svg{width:100%;max-height:330px;display:block}
+.bal>svg{width:100%;max-height:330px;display:block}
 .bstep{font-size:1.2rem;background:var(--card);border-radius:18px;border:2px solid var(--line);padding:.6rem 1rem;min-height:5.5rem}
 .bstep b{color:var(--vi)}
 /* خطوات المفهوم */
@@ -397,7 +397,7 @@ h1,h2,h3{font-weight:800}
 .nlq .why{display:none;margin-top:.7rem;font-size:1.15rem}.nlq.rev .why{display:block}
 .ogs{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.8rem}
 .ogs button{border:0;border-radius:999px;padding:.2rem .8rem;min-height:44px;color:#fff;font-weight:700;cursor:pointer}
-.links3 .rbc svg{width:100%;display:block;aspect-ratio:300/160;background:light-dark(#f6f1ff,#2a2148)}
+.links3 .rbc>svg{width:100%;display:block;aspect-ratio:300/160;background:light-dark(#f6f1ff,#2a2148)}
 </style>
 
 <!-- ================= الصفحة الرئيسية ================= -->
@@ -507,24 +507,24 @@ h1,h2,h3{font-weight:800}
  <div class="rb3 links3">
   <div class="rbc" style="--c:var(--tq)">
    <div class="rbh">أولًا: الربط بالحياة · سقوط كرة</div>
-   <svg viewBox="0 0 300 160" aria-label="كرة تسقط من شرفة"><rect x="30" y="20" width="70" height="140" fill="#d9ccf5"/><rect x="30" y="20" width="95" height="8" fill="#6c3fc5"/><circle cx="118" cy="40" r="9" fill="#ff5d73"/><circle cx="118" cy="80" r="9" fill="#ff5d7388"/><circle cx="118" cy="125" r="9" fill="#ff5d7344"/><path d="M140 28V152" stroke="#12b5a6" stroke-width="3" stroke-dasharray="6 5"/><text x="150" y="95" font-size="18" fill="#2b1a4f" font-family="serif" font-style="italic">h</text><rect x="0" y="152" width="300" height="8" fill="#22b07d"/><text x="200" y="70" font-size="17" fill="#ff5d73" font-family="serif">t = √(h ÷ 4.9)</text></svg>
+   <svg viewBox="0 0 300 160" aria-label="كرة تسقط من شرفة"><rect x="30" y="20" width="70" height="140" fill="#d9ccf5"/><rect x="30" y="20" width="95" height="8" fill="#6c3fc5"/><circle cx="118" cy="40" r="9" fill="#ff5d73"/><circle cx="118" cy="80" r="9" fill="#ff5d7388"/><circle cx="118" cy="125" r="9" fill="#ff5d7344"/><path d="M140 28V152" stroke="#12b5a6" stroke-width="3" stroke-dasharray="6 5"/><text x="150" y="95" font-size="18" fill="#2b1a4f" font-family="serif" font-style="italic">h</text><rect x="0" y="152" width="300" height="8" fill="#22b07d"/></svg>
    <p>عند إسقاط كرة من ارتفاع <span class="k">h</span> متر فإن زمن وصولها إلى الأرض بالثواني تقريبًا <span class="k">t=\sqrt{\tfrac{h}{4.9}}</span>.</p>
    <p>إذا استغرقت الكرة <span class="k">3</span> ثوانٍ، فما ارتفاع الشرفة؟</p>
    <button class="btn rev">الإجابة</button>
-   <div class="ans" hidden><span class="k">3=\sqrt{\tfrac h{4.9}}\Rightarrow9=\tfrac h{4.9}\Rightarrow h=44.1</span> مترًا (ربّعنا الطرفين).</div>
+   <div class="ans" hidden>نربّع الطرفين: <span class="k">3=\sqrt{\tfrac h{4.9}}</span><br><span class="k">9=\tfrac h{4.9}\Rightarrow h=44.1</span> مترًا.</div>
   </div>
   <div class="rbc" style="--c:var(--vi)">
    <div class="rbh">ثانيًا: الربط بالدين</div>
-   <div class="ayah">﴿وَالسَّمَاءَ رَفَعَهَا وَوَضَعَ الْمِيزَانَ ۝ أَلَّا تَطْغَوْا فِي الْمِيزَانِ﴾<small>سورة الرحمن، الآيتان 7 و 8</small></div>
+   <div class="ayah">﴿وَالسَّمَاءَ رَفَعَهَا وَوَضَعَ الْمِيزَانَ (٧) أَلَّا تَطْغَوْا فِي الْمِيزَانِ (٨)﴾<small>سورة الرحمن، الآيتان 7 و 8</small></div>
    <p><b>الربط:</b> المعادلة ميزان عادل بين طرفين. وكما أُمرنا بإقامة الوزن بالعدل، فإن كل عملية نجريها على أحد طرفي المعادلة (كالتربيع أو التكعيب) يجب أن نجريها على الطرف الآخر حتى يبقى الميزان متوازنًا.</p>
   </div>
   <div class="rbc" style="--c:var(--gr)">
    <div class="rbh">ثالثًا: الربط بالوطن · نافورة الملك فهد</div>
-   <svg viewBox="0 0 300 160" aria-label="نافورة الملك فهد في جدة"><rect x="0" y="130" width="300" height="30" fill="#6fc3f0"/><path d="M150 130C148 90 146 50 150 14C154 50 152 90 150 130Z" fill="#9fd3ff"/><path d="M150 14C120 30 100 70 90 130M150 14C180 30 200 70 210 130" stroke="#9fd3ff" stroke-width="3" fill="none" stroke-dasharray="3 6"/><text x="168" y="60" font-size="16" fill="#2b1a4f" font-family="serif">v = √(19.6h)</text></svg>
+   <svg viewBox="0 0 300 160" aria-label="نافورة الملك فهد في جدة"><rect x="0" y="130" width="300" height="30" fill="#6fc3f0"/><path d="M150 130C148 90 146 50 150 14C154 50 152 90 150 130Z" fill="#9fd3ff"/><path d="M150 14C120 30 100 70 90 130M150 14C180 30 200 70 210 130" stroke="#9fd3ff" stroke-width="3" fill="none" stroke-dasharray="3 6"/></svg>
    <p>نافورة الملك فهد في جدة من أعلى النوافير في العالم. إذا اندفع الماء رأسيًّا بسرعة <span class="k">v</span> م/ث فإنه يصل إلى ارتفاع <span class="k">h</span> متر تقريبًا حيث <span class="k">v=\sqrt{19.6h}</span>.</p>
    <p>إذا كانت سرعة الماء <span class="k">70</span> م/ث، فما الارتفاع الذي يصل إليه؟</p>
    <button class="btn g rev">الإجابة</button>
-   <div class="ans" hidden><span class="k">70=\sqrt{19.6h}\Rightarrow4900=19.6h\Rightarrow h=250</span> مترًا.</div>
+   <div class="ans" hidden>نربّع الطرفين: <span class="k">4900=19.6h</span><br><span class="k">h=250</span> مترًا.</div>
   </div>
  </div>
 </section>
