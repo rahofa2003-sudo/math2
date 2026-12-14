@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حل المعادلات والمتباينات الجذرية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=Almarai:wght@400;700;800&family=STIX+Two+Text:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: مرح، واضح، صفي — درس يُعرض على شاشة الفصل
+   IDEA: دفتر رياضيات ملوّن بشبكة إحداثيات، كل شريحة صفحة منه
+   PICTURE: منحنى الجذر التربيعي الحي، البندول، لوحات المجموعات
+   COLOUR and TYPE: فيروزي، وردي فوشيا، أصفر شمسي، برتقالي، بنفسجي، أخضر — Tajawal عريض كبير، STIX للرياضيات
+   LAYOUT: شريط علوي ثابت فيه البيت والتنقل، شريحة واحدة تملأ الشاشة، لوحة التعزيز يمين الأنشطة */
+:root{color-scheme:light dark;--bg:light-dark(#fffdf6,#14121f);--card:light-dark(#ffffff,#211e33);--ink:light-dark(#1d1a2c,#f6f3ff);--mute:light-dark(#5b5670,#bdb6d6);--line:light-dark(#e7e2f2,#38334f);--grid:light-dark(#e6eef5,#2c2a40);
+--tq:#00a8c0;--pk:#e8157f;--yl:#ffc21a;--or:#ff6a1f;--vi:#7a3ff0;--gr:#16b06b;--rd:#ef2d4a;--bl:#1e74ff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{font-size:clamp(17px,1.42vw,27px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 1.05rem/1.6 Tajawal,Tahoma,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+h1,h2,h3{font-weight:800;line-height:1.15;margin:0 0 .5em;text-wrap:balance}
+.m .katex{font-size:1.08em;direction:ltr}.m[data-tx]{unicode-bidi:isolate}
+.m{direction:ltr;unicode-bidi:isolate-override;display:inline-block;font-family:"STIX Two Text","Cambria Math","Times New Roman",serif;font-size:1.12em;white-space:nowrap}
+.r{font-style:normal;display:inline-block;border-top:.09em solid currentColor;padding:0 .12em;margin-left:.62em;position:relative;line-height:1.15}
+.r::before{content:"√";position:absolute;left:-.62em;top:-.12em;font-size:1.05em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style id="compactHdr">
+.chk,.ass{margin-bottom:.45rem;padding:.3rem .9rem;flex-wrap:nowrap}
+.chk h2,.ass h2{white-space:nowrap}
+.hd-in{display:flex;align-items:center;gap:.6rem;flex:1;min-width:0;flex-wrap:wrap}
+.hd-in .strat{background:#fff;color:#333;border-width:2px;padding:.15rem .7rem;font-size:.95rem}
+.hd-in .note{color:#fff;font-size:.9rem;margin:0;opacity:.95}
+.hd-in .chip{margin:0}
+.hd-in [data-rand]{margin:0!important;min-height:36px;padding:.15rem .8rem}
+.hd-in .note{font-size:.85rem;flex:1 1 18rem}
+.slide:has(.hd-in){padding-top:10px}
+.slide .act p.big:first-child,.slide .act .c2a p.big{margin-top:.2rem}
+</style>
+
+</head>
+<body>
+<style>
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:.6rem;padding:.45rem max(2vw,10px);background:var(--card);border-bottom:4px solid var(--yl);flex-wrap:wrap}
+.top .home{display:flex;align-items:center;gap:.4rem;background:var(--vi);color:#fff;border:0;border-radius:14px;padding:.35rem .9rem;font-weight:900;cursor:pointer;min-height:44px}
+.top .home svg{width:1.3em;height:1.3em}
+.top .ttl{flex:1;font-weight:900;font-size:1.05rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip{display:inline-block;border-radius:999px;padding:.1rem .8rem;font-weight:700;font-size:.8rem;color:#fff;background:var(--tq)}
+.navb{border:0;border-radius:12px;min-width:44px;min-height:44px;font-weight:900;font-size:1.2rem;cursor:pointer;background:var(--yl);color:#1d1a2c}
+.cnt{font-weight:700;color:var(--mute);font-size:.85rem}
+.slide{display:none;min-height:calc(100vh - 64px);padding:clamp(14px,2.2vw,40px) max(3vw,14px)}
+.slide.on{display:block;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.hd{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;margin-bottom:1rem}
+.hd h2{font-size:2rem;margin:0}
+.tag{color:#fff;font-weight:900;border-radius:14px;padding:.15rem 1rem;font-size:1.05rem}
+.box{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:1rem 1.2rem}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem}
+.btn{border:0;border-radius:14px;padding:.45rem 1.1rem;font-weight:900;cursor:pointer;min-height:44px;background:var(--tq);color:#fff}
+.btn.y{background:var(--yl);color:#1d1a2c}.btn.p{background:var(--pk)}.btn.v{background:var(--vi)}.btn.g{background:var(--gr)}.btn.o{background:var(--or)}.btn.r2{background:var(--rd)}
+.btn:focus-visible,.navb:focus-visible,button:focus-visible,input:focus-visible{outline:4px solid var(--bl);outline-offset:2px}
+.ans{font-size:1.3rem;line-height:1.8;margin-top:.7rem;background:light-dark(#eafff4,#12301f);border:3px dashed var(--gr);border-radius:18px;padding:.7rem 1rem}
+.big{font-size:1.35rem}
+.strat{display:inline-flex;align-items:center;gap:.5rem;background:light-dark(#fff3c4,#3a3110);border:3px solid var(--yl);border-radius:16px;padding:.3rem .9rem;font-weight:900}
+.note{color:var(--mute);font-size:.85rem}
+.gph{direction:ltr;width:100%;max-width:440px;aspect-ratio:1;display:block;margin:auto;background:var(--card);border-radius:14px}
+table.t{direction:ltr;border-collapse:collapse;font-family:"STIX Two Text",serif;font-size:1.05rem}
+table.t th{background:var(--tq);color:#fff;padding:.2rem .9rem}table.t td{border:2px solid var(--line);padding:.15rem .9rem;text-align:center}
+table.t tr.hide{visibility:hidden}
+</style>
+
+<header class="top" id="top">
+ <button class="home" id="goHome" aria-label="الصفحة الرئيسية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>الرئيسية</button>
+ <span class="chip" id="pchip">الحصة الأولى</span>
+ <span class="ttl" id="ttl">حل المعادلات والمتباينات الجذرية</span>
+ <button class="navb tbb" id="fsBtn" title="ملء الشاشة (F)">⛶ ملء الشاشة</button>
+ <button class="navb tbb" id="lbBtn" aria-expanded="false">🏆 لوحة التعزيز</button>
+ <button class="navb tbb" id="acBtn" aria-expanded="false" hidden>📋 النشاط <span id="acN"></span></button>
+ <span class="timer tbt" id="tbt" data-sec="180" hidden></span>
+ <span class="cnt" id="net"></span>
+ <span class="cnt" id="cnt"></span>
+ <button class="navb" id="prev" aria-label="السابق">›</button>
+ <button class="navb" id="next" aria-label="التالي">‹</button>
+<div class="goalbar" id="goalbar"><b>🎯 أهداف الدرس:</b><span>أحل معادلات تحتوي جذورًا.</span><span>أحل متباينات تحتوي جذورًا.</span></div>
+</header>
+<style>
+#home .hero{background:linear-gradient(120deg,var(--tq),var(--vi) 55%,var(--pk));color:#fff;border-radius:28px;padding:1.3rem 1.6rem;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:1rem;align-items:center}
+#home .hero h1{font-size:2.5rem;margin:.2rem 0}
+#home .hero svg{width:100%;max-height:220px}
+.per{margin-top:1.3rem}
+.per h3{font-size:1.4rem;display:flex;align-items:center;gap:.6rem}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,12.5rem),1fr));gap:.7rem}
+.th{border:0;text-align:start;cursor:pointer;border-radius:18px;padding:.6rem .8rem;background:var(--card);border-inline-start:9px solid var(--c,var(--tq));box-shadow:0 3px 0 var(--line);min-height:84px;display:flex;flex-direction:column;gap:.15rem;transition:transform .15s}
+.th:hover{transform:translateY(-3px)}
+.th b{font-size:.75rem;color:var(--c,var(--tq))}
+.th span{font-weight:900;font-size:.92rem;line-height:1.3}
+.tools{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+@media(max-width:700px){#home .hero{grid-template-columns:1fr}#home .hero h1{font-size:1.8rem}}
+</style>
+<style>
+.cover{display:grid;place-items:center;text-align:center;min-height:70vh}
+.cover h1{font-size:3rem;background:linear-gradient(90deg,var(--pk),var(--or));-webkit-background-clip:text;background-clip:text;color:transparent;padding:.2em}
+.cover .bub{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;margin-top:1rem}
+.cover .bub span{background:var(--card);border:4px solid var(--c);border-radius:20px;padding:.5rem 1.1rem;font-weight:900}
+</style>
+<style>
+.vlist{display:flex;gap:.7rem;flex-wrap:wrap;justify-content:center;margin:1rem 0}
+.vbtn{width:5.4rem;height:5.4rem;border-radius:50%;border:0;font-weight:900;font-size:1.4rem;cursor:pointer;color:#fff;background:var(--c);box-shadow:0 6px 0 color-mix(in srgb,var(--c) 60%,#000);transition:transform .15s}
+.vbtn:hover,.vbtn.sel{transform:translateY(-5px) scale(1.06)}
+.vbtn.now{outline:6px solid var(--yl);outline-offset:4px}
+.vline{height:8px;border-radius:9px;background:linear-gradient(90deg,var(--tq),var(--gr),var(--yl),var(--or),var(--pk),var(--vi),var(--bl));margin:-3.2rem 2rem 2.6rem;position:relative;z-index:-1}
+#vcard{min-height:9rem;border-color:var(--yl);font-size:1.15rem}
+#vcard h3{font-size:1.6rem}
+.legend{display:flex;gap:1.2rem;flex-wrap:wrap;justify-content:center;font-weight:700}
+</style>
+<style>
+.brow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.8rem}
+.flip{border:0;cursor:pointer;border-radius:20px;min-height:8.5rem;padding:.8rem;font-weight:900;font-size:1rem;color:#1d1a2c;background:var(--c);position:relative;text-align:center;display:grid;place-items:center}
+.flip small{display:block;font-weight:700;font-size:.8rem;opacity:.8}
+.flip .bk{display:none}.flip.o .fr{display:none}.flip.o .bk{display:block;font-size:.95rem}
+.timer{display:inline-flex;align-items:center;gap:.5rem;background:var(--card);border:3px solid var(--or);border-radius:16px;padding:.2rem .6rem;font-weight:900}
+.timer .tv{font-family:"STIX Two Text",serif;font-size:1.4rem;min-width:3.2em;text-align:center;direction:ltr}
+.timer button{border:0;background:var(--or);color:#fff;border-radius:10px;min-height:40px;padding:0 .6rem;font-weight:900;cursor:pointer}
+.timer.done{animation:blink .6s 6}
+@keyframes blink{50%{background:var(--yl)}}
+</style>
+<style>
+.goal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1rem}
+.goal .box h3{font-size:1.4rem}
+.vocab{display:grid;gap:.6rem}
+.vocab div{background:light-dark(#fff6c9,#3a3110);border-radius:14px;padding:.4rem .8rem;font-weight:900;display:flex;justify-content:space-between;gap:.6rem;flex-wrap:wrap}
+.vocab i{font-style:normal;font-weight:700;color:var(--mute);direction:ltr}
+</style>
+<style>
+.hook{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:1rem;align-items:start}
+#pend svg{width:100%;max-height:360px;display:block}
+.sl{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;font-weight:900}
+.sl input[type=range]{flex:1;min-width:8rem;accent-color:var(--pk);height:2rem}
+.vid{border:4px dashed var(--pk);border-radius:22px;padding:1rem;background:light-dark(#fff0f7,#2e1426)}
+.vid input[type=url]{width:100%;border:3px solid var(--line);border-radius:12px;padding:.5rem;font-size:16px;direction:ltr;background:var(--card)}
+.yt{width:min(100%,22rem);aspect-ratio:9/16;max-height:62vh;margin:.4rem auto 0;border-radius:18px;overflow:hidden;background:#000}.yt iframe{width:100%;height:100%;border:0}
+.vid{text-align:center}
+.vq{display:grid;grid-template-columns:minmax(0,24rem) minmax(0,1fr);gap:1.2rem;align-items:start;margin-top:1rem}
+@media(max-width:800px){.vq{grid-template-columns:1fr}}
+.vqq{border-color:var(--vi);font-size:1.15rem}.vqq ol{margin:.2rem 0 .8rem;padding-inline-start:1.4rem}.vqq li{margin:.45rem 0}
+.vid video{width:100%;border-radius:14px;margin-top:.6rem;background:#000}
+@media(max-width:800px){.hook{grid-template-columns:1fr}}
+</style>
+<style>
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem}
+.lk{border-radius:24px;padding:1rem 1.2rem;color:#1d1a2c}
+.lk h3{font-size:1.5rem;display:flex;align-items:center;gap:.5rem}
+.lk ul{margin:0;padding-inline-start:1.1rem}
+.lk li{margin-bottom:.4rem}
+.lk .ic{width:2.4rem;height:2.4rem;border-radius:50%;background:#fff;display:grid;place-items:center}
+</style>
+<style>
+.rb3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;align-items:stretch}
+@media(max-width:900px){.rb3{grid-template-columns:1fr}}
+.rbc{background:var(--card);border:4px solid var(--c);border-radius:26px;padding:0 0 1rem;overflow:hidden;display:flex;flex-direction:column}
+.rbc>*:not(.rbh):not(img){margin-inline:1rem}
+.rbh{background:var(--c);color:#fff;font-weight:800;font-size:1.15rem;padding:.45rem 1rem;text-align:center}
+.rbc img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.rbc p{margin:.7rem 1rem .4rem;line-height:1.7}
+.rbc .btn{align-self:flex-start;margin-top:auto}
+.ayah{margin:1rem;padding:1rem;text-align:center;font-size:1.5rem;font-weight:800;color:var(--c);background:light-dark(#fdeef4,#2e1426);border-radius:18px;line-height:1.9}.ayah small{display:block;font-size:.8rem;color:var(--mute);font-weight:700}
+</style>
+<style>
+.exp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:1rem;align-items:start}
+.exp .ctl{display:grid;gap:.55rem}
+.exp .eq{font-size:1.7rem;text-align:center;background:var(--card);border:3px solid var(--tq);border-radius:18px;padding:.3rem}
+.exp .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+.exp .facts div{background:var(--card);border-radius:14px;border:3px solid var(--c);padding:.3rem .6rem}
+.exp .facts b{display:block;color:var(--c);font-size:.85rem}
+.exp select{border:3px solid var(--line);border-radius:12px;padding:.3rem;background:var(--card);min-height:44px}
+@media(max-width:800px){.exp{grid-template-columns:1fr}}
+.key{display:grid;grid-template-columns:auto 1fr;gap:.2rem 1rem;font-size:1.05rem}
+.key b{color:var(--tq)}
+</style>
+<style>
+.mcq .qs{font-size:1.35rem;font-weight:900;margin-bottom:.8rem}
+.mcq .op{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:.7rem}
+.mcq .op button{border:4px solid var(--line);background:var(--card);border-radius:18px;padding:.5rem .7rem;cursor:pointer;font-size:1.2rem;display:flex;gap:.6rem;align-items:center;min-height:60px}
+.mcq .op button b{background:var(--yl);color:#1d1a2c;border-radius:10px;padding:0 .55rem;font-family:sans-serif}
+.mcq .op button.ok{border-color:var(--gr);background:light-dark(#dcffe9,#123b24);animation:pop .4s}
+.mcq .op button.no{border-color:var(--rd);background:light-dark(#ffe1e6,#3d121b);animation:shake .35s}
+@keyframes pop{50%{transform:scale(1.06)}}@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.mcq .fb{margin-top:.8rem;font-size:1.1rem}
+.rem{border:4px solid var(--or);border-radius:26px;padding:1rem 1.3rem;background:var(--card)}
+.qno{background:var(--or);color:#fff;border-radius:12px;padding:.1rem .7rem;font-weight:900}
+.remwrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:1rem;align-items:center}
+@media(max-width:800px){.remwrap{grid-template-columns:1fr}}
+</style>
+<style>
+.steps .st{display:none;margin:.5rem 0;padding:.6rem 1rem;border-radius:16px;background:var(--card);border-inline-start:8px solid var(--c,var(--gr));font-size:1.1rem}
+.steps .st.on{display:block;animation:in .35s}
+.exh{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;background:linear-gradient(90deg,var(--gr),#5bd88f);color:#fff;border-radius:20px;padding:.4rem 1rem;margin-bottom:.8rem}
+.exh h2{margin:0;font-size:1.7rem}
+.exh .n{background:#fff;color:var(--gr);border-radius:12px;padding:0 .8rem;font-weight:900;font-size:1.3rem}
+.q{font-size:1.4rem;font-weight:900;margin:.4rem 0 .8rem}
+</style>
+<style>
+.withlb{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:1rem;align-items:start}
+@media(max-width:850px){.withlb{grid-template-columns:1fr}}
+.lb{background:var(--card);border:4px solid var(--yl);border-radius:22px;padding:.7rem;position:sticky;top:76px}
+.lb h3{font-size:1.1rem;margin:0 0 .5rem;display:flex;justify-content:space-between;align-items:center}
+.lb .row{display:grid;grid-template-columns:1.6rem minmax(0,1fr) auto;align-items:center;gap:.4rem;padding:.3rem .4rem;border-radius:12px;margin-bottom:.3rem;background:color-mix(in srgb,var(--gc) 18%,transparent);border-inline-start:6px solid var(--gc)}
+.lb .row .rk{font-weight:900;color:var(--gc)}
+.lb .row .nm{font-weight:900;font-size:.85rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb .row .pt{font-weight:900;font-size:1.15rem;font-family:"STIX Two Text",serif}
+.lb .bt{grid-column:1/-1;display:flex;gap:.3rem;direction:ltr}
+.lb .bt button{flex:1;border:0;border-radius:9px;min-height:36px;font-weight:900;cursor:pointer;background:var(--gc);color:#fff}
+.lb .bt button.mn{background:var(--line);color:var(--ink);flex:.6}
+.row.bump{animation:bump .6s}
+@keyframes bump{40%{transform:scale(1.07);box-shadow:0 0 0 6px var(--yl)}}
+.act{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,13rem);gap:1rem;align-items:start}
+@media(max-width:700px){.act{grid-template-columns:1fr}}
+.qrb{background:var(--card);border:4px solid var(--pk);border-radius:22px;padding:.7rem;text-align:center}
+.qrb .qr{display:grid;place-items:center;min-height:9rem;background:#fff;border-radius:12px;padding:.4rem;cursor:zoom-in}
+.qrb .qr img,.qrb .qr canvas{width:100%!important;height:auto!important;max-width:12rem}
+.qrb .empty{color:#5b5670;font-size:.8rem;padding:.6rem}
+.qrb a{display:block;margin-top:.4rem;text-decoration:none}
+.qrb details{margin-top:.4rem;font-size:.75rem;text-align:start}
+.qrb details input{width:100%;font-size:16px;border:2px solid var(--line);border-radius:10px;padding:.3rem;direction:ltr;background:var(--bg)}
+.prob{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.7rem}
+.prob>div{background:var(--card);border:3px solid var(--line);border-radius:18px;padding:.6rem .9rem;font-size:1.25rem}
+.prob .lbl{background:var(--pk);color:#fff;border-radius:10px;padding:0 .5rem;font-weight:900;font-family:sans-serif;font-size:.9rem;margin-inline-end:.4rem}
+.chk{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;background:linear-gradient(90deg,var(--pk),#ff5aa8);color:#fff;border-radius:20px;padding:.4rem 1rem;margin-bottom:.8rem}
+.chk h2{margin:0;font-size:1.7rem}
+.mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.8rem}
+.mini .gph{max-width:300px}
+</style>
+<style>
+.bld{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1rem;align-items:start}
+@media(max-width:700px){.bld{grid-template-columns:1fr}}
+.tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.6rem}
+.tabs button{border:0;border-radius:14px;padding:.4rem 1rem;font-weight:900;cursor:pointer;background:var(--line);min-height:44px}
+.tabs button.on{background:var(--gr);color:#fff}
+.pane{display:none}.pane.on{display:block}
+</style>
+<style>
+.lv{border-radius:24px;padding:.9rem 1.1rem;border:4px solid var(--c);background:var(--card)}
+.lv h3{color:var(--c);font-size:1.3rem;display:flex;align-items:center;gap:.5rem}
+.lv h3::before{content:"";width:1rem;height:1rem;border-radius:50%;background:var(--c)}
+.lv .pq{font-size:1.2rem;margin:.4rem 0}
+.lv .lvl{font-size:.8rem;color:var(--mute);font-weight:700}
+.dif{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.8rem}
+</style>
+<style>
+.tk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:.6rem}
+.tk>div{background:var(--card);border:3px solid var(--line);border-radius:16px;padding:.5rem .8rem;font-size:1.15rem}
+.tk .lbl{background:var(--rd);color:#fff;border-radius:9px;padding:0 .45rem;font-weight:900;font-family:sans-serif;font-size:.85rem;margin-inline-end:.3rem}
+.ass{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;background:linear-gradient(90deg,var(--rd),var(--or));color:#fff;border-radius:20px;padding:.4rem 1rem;margin-bottom:.8rem}
+.ass h2{margin:0;font-size:1.7rem}
+</style>
+<style>
+.ice{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:1.2rem;align-items:start}
+@media(max-width:850px){.ice{grid-template-columns:1fr}}
+.icard{background:linear-gradient(135deg,var(--tq),var(--vi));color:#fff;border-radius:30px;padding:1.6rem;min-height:16rem;display:flex;flex-direction:column;justify-content:center;text-align:center;box-shadow:0 10px 0 color-mix(in srgb,var(--vi) 60%,#000)}
+.icard .qn{font-size:1rem;opacity:.9;font-weight:700}
+.icard .st{font-size:2.3rem;font-weight:900;margin:.6rem 0;line-height:1.4}
+.icard .st .m{font-size:1.15em}
+.icard .res{font-size:1.4rem;font-weight:800;background:#fff;color:var(--ink);border-radius:18px;padding:.5rem 1rem;margin-top:.6rem}
+.icard .res.t{border:5px solid var(--gr)}.icard .res.f{border:5px solid var(--rd)}
+.ictl{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;margin-top:1rem}
+.irules{background:var(--card);border:4px solid var(--yl);border-radius:24px;padding:1rem 1.2rem;font-size:1.1rem}
+.irules .bd{display:flex;gap:.8rem;margin:.6rem 0}.irules .bd div{flex:1;border-radius:18px;padding:.6rem;text-align:center;font-weight:900;color:#fff;font-size:1.2rem}
+</style>
+<style>
+.film{background:#1d1a2c;border-radius:26px;padding:1.6rem .8rem;position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:.8rem}
+.film::before,.film::after{content:"";position:absolute;inset-inline:1rem;height:.9rem;background:repeating-linear-gradient(90deg,#fff 0 1rem,transparent 1rem 2rem);opacity:.85;border-radius:4px}
+.film::before{top:.35rem}.film::after{bottom:.35rem}
+.frame{background:var(--card);border-radius:16px;padding:.8rem}
+.frame .mcq .qs{font-size:1.1rem}
+.frame .mcq .op{grid-template-columns:repeat(2,minmax(0,1fr))}
+.frame .mcq .op button{font-size:1rem;min-height:50px;padding:.3rem}
+</style>
+<style>
+.e3{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1rem;align-items:start}
+@media(max-width:750px){.e3{grid-template-columns:1fr}}
+</style>
+<style>
+#tlog{display:grid;gap:.3rem;max-height:12rem;overflow:auto;margin-top:.5rem;font-size:1.1rem}
+.tkey{display:flex;gap:1.2rem;justify-content:center;flex-wrap:wrap;margin-top:.5rem;font-size:.85rem}.tkey i{display:inline-block;width:.9rem;height:.9rem;border-radius:50%;vertical-align:middle}
+#tlog div{background:var(--card);border-radius:10px;padding:.2rem .6rem;border-inline-start:6px solid var(--c)}
+.tester svg{cursor:crosshair}
+</style>
+<style>.lv .sn{width:3.2rem;font:inherit;font-size:1.2rem;text-align:center;border:3px solid var(--c);border-radius:12px;background:var(--bg);color:var(--c);padding:0}</style>
+<style id="theme47">
+/* VOICE: مرح ودافئ، يُعرض على شاشة الفصل
+   IDEA: الميزان — المعادلة كفّتان متوازنتان، وما نفعله بكفة نفعله بالأخرى
+   COLOUR and TYPE: برقوقي #2b1a4f، مرجاني #ff5d73، نعناعي #12b5a6، أصفر شمسي #ffbe3d — Baloo Bhaijaan 2 للعناوين، Almarai للنص، KaTeX للرياضيات */
+:root{--bg:light-dark(#fbf7ff,#151027);--card:light-dark(#ffffff,#211a3a);--ink:light-dark(#2b1a4f,#f5f0ff);--mute:light-dark(#5e5379,#c3b8e0);--line:light-dark(#ece4fb,#3a3060);
+--plum:#2b1a4f;--tq:#12b5a6;--pk:#ff5d73;--yl:#ffbe3d;--or:#ff8a3d;--vi:#6c3fc5;--gr:#22b07d;--rd:#e63956;--bl:#3d7bff}
+html{font-size:clamp(18px,1.5vw,28px)}
+body{font:400 1.05rem/1.7 Almarai,"Segoe UI",Tahoma,sans-serif;background:var(--bg)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:
+ radial-gradient(40vw 40vw at 105% -10%,color-mix(in srgb,var(--pk) 16%,transparent),transparent 70%),
+ radial-gradient(45vw 45vw at -10% 110%,color-mix(in srgb,var(--tq) 16%,transparent),transparent 70%),
+ radial-gradient(circle at 1px 1px,color-mix(in srgb,var(--vi) 14%,transparent) 1.2px,transparent 1.5px) 0 0/26px 26px}
+.slide{position:relative;z-index:1}.top{position:sticky;z-index:20}
+h1,h2,h3,.tag,.btn,.chip,.navb,.th span,.exh .n,.qno,.top .home,.top .ttl{font-family:"Baloo Bhaijaan 2",Almarai,sans-serif}
+h1,h2,h3{font-weight:800}
+.top{background:linear-gradient(90deg,var(--plum),#4b2a8a);color:#fff;border-bottom:5px solid var(--pk);box-shadow:0 8px 22px #2b1a4f33}
+.top .home{background:var(--yl);color:var(--plum);border-radius:999px}
+.top .ttl{color:#fff}.cnt{color:#d9cff2}
+.navb{background:var(--yl);color:var(--plum);border-radius:999px}
+.tbb{background:#ffffff1f;color:#fff;border:2px solid #ffffff55}.tbb[aria-expanded=true]{background:var(--pk);border-color:var(--pk)}
+.chip{border-radius:999px}.tag{border-radius:999px;padding:.15rem 1.1rem}
+.hd h2{position:relative}
+.box{border-width:2px;border-radius:22px;box-shadow:0 8px 24px color-mix(in srgb,var(--vi) 10%,transparent)}
+.btn{border-radius:999px;font-weight:700;box-shadow:0 5px 0 #0002}
+.btn.y{color:var(--plum)}
+.ans{border-radius:18px;background:light-dark(#effcf8,#12302b);border-color:var(--tq)}
+.strat{border-radius:999px;border-width:2px;background:light-dark(#fff6e0,#3a3110)}
+.exh{background:linear-gradient(90deg,var(--vi),var(--plum));border-radius:22px;box-shadow:0 8px 0 color-mix(in srgb,var(--vi) 25%,transparent)}
+.exh .n{background:var(--yl);color:var(--plum);border-radius:999px}.exh h2{color:#fff}
+.chk{background:linear-gradient(90deg,var(--tq),#4fd1c5);border-radius:22px}
+.ass{background:linear-gradient(90deg,var(--pk),var(--or));border-radius:22px}
+.rem{border-width:3px;border-radius:24px;border-color:var(--or);box-shadow:0 8px 24px #ff8a3d22}
+.qno{border-radius:999px;background:var(--pk)}
+.mcq .op button{border-radius:18px;border-width:3px}
+.mcq .op button b{background:var(--plum);color:var(--yl);border-radius:999px;min-width:1.8rem;text-align:center}
+.prob>div,.tk>div{border-radius:18px;border-width:2px}.prob .lbl{background:var(--vi)}
+.lv{border-radius:22px;border-width:3px}.rbc{border-radius:24px;border-width:3px}.th{border-radius:18px}
+.vbtn{border-radius:50%}
+.steps .st{border-radius:16px;box-shadow:0 3px 10px #2b1a4f12}
+#home .hero{background:linear-gradient(120deg,var(--plum) 0%,var(--vi) 55%,var(--pk) 100%);border-radius:30px;box-shadow:0 14px 40px #6c3fc544}
+#home .hero h1{color:#fff}
+.cover h1{background:linear-gradient(90deg,var(--vi),var(--pk),var(--or));-webkit-background-clip:text;background-clip:text;color:transparent}
+.cover .bub span{border-radius:999px;border-width:3px}
+.film{background:var(--plum)}
+.top .goalbar{background:#ffffff14;border-color:var(--yl);color:#fff}.top .goalbar span::before{color:var(--yl)}
+.timer{border-radius:999px;border-width:2px}
+.top .timer{color:var(--ink)}
+.remwrap .gph{max-width:260px!important}
+.k{direction:ltr;unicode-bidi:isolate;display:inline-block;white-space:nowrap}
+.k .katex{font-size:1.12em;direction:ltr;unicode-bidi:isolate}.k,.k *{direction:ltr}
+.hl{background:light-dark(#fff1b8,#4a3c0c);padding:0 .3rem;border-radius:6px}
+.src{display:block;font-size:.65rem;font-weight:700;color:var(--mute);margin-top:.15rem}
+.lv .tk{grid-template-columns:1fr}
+.brw{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.8rem}
+.brw div{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:.7rem 1rem;font-weight:700;display:flex;gap:.6rem;align-items:center}
+.brw b{background:var(--yl);color:var(--plum);border-radius:999px;min-width:2rem;text-align:center}
+.kf{text-align:center;font-size:1.5rem;background:light-dark(#f6f1ff,#2a2148);border-radius:16px;padding:.4rem;margin:.3rem 0 .6rem}
+.sol{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.3rem 1rem}
+.illu{width:100%;display:block;direction:ltr}
+/* القفزة */
+.jump{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:1.2rem;align-items:start}
+@media(max-width:850px){.jump{grid-template-columns:1fr}}
+.jstage{background:linear-gradient(180deg,#fff3e6,#ffe1e6);border-radius:24px;padding:.6rem;border:3px solid var(--pk)}
+.jread{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center;margin-top:.5rem}
+.jread div{background:var(--card);border-radius:999px;padding:.2rem 1rem;border:2px solid var(--line);font-weight:700}
+.cloud{background:light-dark(#e9f6ff,#1d2a47);border:3px solid #9fd3ff;border-radius:40px;padding:.7rem 1.2rem;font-weight:700;font-size:1.15rem;color:var(--plum);margin-bottom:.8rem;position:relative}
+.cloud::after{content:"";position:absolute;bottom:-14px;inset-inline-start:2.5rem;width:22px;height:22px;border-radius:50%;background:inherit;border:3px solid #9fd3ff}
+/* الميزان */
+.bal{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:1rem;align-items:center}
+@media(max-width:850px){.bal{grid-template-columns:1fr}}
+.bal svg{width:100%;max-height:330px;display:block}
+.bstep{font-size:1.2rem;background:var(--card);border-radius:18px;border:2px solid var(--line);padding:.6rem 1rem;min-height:5.5rem}
+.bstep b{color:var(--vi)}
+/* خطوات المفهوم */
+.kst{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.9rem}
+@media(max-width:850px){.kst{grid-template-columns:1fr}}
+.kst>div{background:var(--card);border-radius:22px;padding:.9rem;border-top:8px solid var(--c);box-shadow:0 8px 20px #2b1a4f14}
+.kst b.n{display:inline-grid;place-items:center;width:2.2rem;height:2.2rem;border-radius:50%;background:var(--c);color:#fff;font-family:"Baloo Bhaijaan 2",sans-serif;margin-inline-end:.4rem}
+/* حقيقي أم دخيل */
+.ext{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:1.2rem;align-items:start}
+@media(max-width:850px){.ext{grid-template-columns:1fr}}
+.ecard{background:linear-gradient(135deg,var(--vi),var(--plum));color:#fff;border-radius:30px;padding:1.4rem;text-align:center;min-height:17rem;display:flex;flex-direction:column;justify-content:center;gap:.6rem;box-shadow:0 10px 0 #2b1a4f55}
+.ecard .qn{opacity:.85;font-weight:700}
+.ecard .eq{font-size:2.1rem}
+.ecard .cand{display:inline-block;background:var(--yl);color:var(--plum);border-radius:999px;padding:.2rem 1.2rem;font-size:1.5rem;margin:auto}
+.ecard .res{background:#fff;color:var(--ink);border-radius:20px;padding:.6rem 1rem;font-size:1.2rem;line-height:1.9}
+.ecard .res.t{border:5px solid var(--gr)}.ecard .res.f{border:5px solid var(--pk)}
+.vote{display:flex;gap:.8rem;margin:.6rem 0}.vote div{flex:1;border-radius:20px;padding:.7rem;text-align:center;font-weight:800;color:#fff;font-size:1.25rem}
+/* اختبار القيم */
+.tst{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem;align-items:start}
+@media(max-width:850px){.tst{grid-template-columns:1fr}}
+.tst .gph{max-width:400px}
+.tv2{font-size:1.4rem;text-align:center;background:var(--card);border-radius:18px;border:3px dashed var(--vi);padding:.5rem;min-height:4.5rem}
+.tv2.ok{border-color:var(--gr);background:light-dark(#e9fbf3,#12302b)}.tv2.no{border-color:var(--pk);background:light-dark(#fff0f2,#3d121b)}
+.nlw svg{width:100%;display:block;direction:ltr}
+.ttab{direction:ltr;border-collapse:separate;border-spacing:0;width:100%;font-size:1.02rem;border-radius:16px;overflow:hidden;border:2px solid var(--line)}
+.ttab th{background:var(--vi);color:#fff;padding:.3rem}.ttab td{padding:.4rem;text-align:center;border-top:2px solid var(--line);background:var(--card);vertical-align:top}
+.ttab td+td,.ttab th+th{border-left:2px solid var(--line)}
+.ttab td.hide>*{visibility:hidden}
+/* أين يقع الحل */
+.nlq{background:var(--card);border-radius:26px;border:3px solid var(--tq);padding:1rem 1.2rem}
+.nlq .qn{font-weight:700;color:var(--mute)}
+.nlq .eq{font-size:1.8rem;text-align:center;margin:.3rem 0 .8rem}
+.nlo{display:grid;gap:.6rem}
+.nlo>div{display:grid;grid-template-columns:2.4rem minmax(0,1fr);align-items:center;gap:.6rem;border:3px solid var(--line);border-radius:18px;padding:.3rem .6rem;background:var(--bg)}
+.nlo>div>b{background:var(--plum);color:var(--yl);border-radius:50%;width:2.2rem;height:2.2rem;display:grid;place-items:center;font-family:sans-serif}
+.nlq.rev .nlo>div.ok{border-color:var(--gr);background:light-dark(#e9fbf3,#12302b)}
+.nlq .why{display:none;margin-top:.7rem;font-size:1.15rem}.nlq.rev .why{display:block}
+.ogs{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.8rem}
+.ogs button{border:0;border-radius:999px;padding:.2rem .8rem;min-height:44px;color:#fff;font-weight:700;cursor:pointer}
+.links3 .rbc svg{width:100%;display:block;aspect-ratio:300/160;background:light-dark(#f6f1ff,#2a2148)}
+</style>
+
+<!-- ================= الصفحة الرئيسية ================= -->
+<section class="slide on" id="home" data-t="الصفحة الرئيسية">
+ <div class="hero">
+  <div>
+   <span class="chip" style="background:var(--yl);color:var(--plum)">الفصل 4 · الدرس <bdi dir="ltr">4-7</bdi></span>
+   <h1>حل المعادلات والمتباينات الجذرية</h1>
+   <div style="font-size:1.1rem;opacity:.9" dir="ltr">Solving Radical Equations and Inequalities</div>
+   <div style="margin-top:.6rem;font-weight:700">إعداد المعلمة: هند العديني</div>
+  </div>
+  <svg viewBox="0 0 320 210" aria-hidden="true" class="illu" style="max-height:230px">
+   <rect x="150" y="40" width="20" height="140" rx="8" fill="#ffbe3d"/>
+   <path d="M110 192h100l-18-20h-64z" fill="#ffbe3d"/>
+   <rect x="40" y="36" width="240" height="12" rx="6" fill="#fff"/>
+   <circle cx="160" cy="42" r="13" fill="#ff5d73" stroke="#fff" stroke-width="4"/>
+   <path d="M60 48 30 120M60 48 90 120M260 48 230 120M260 48 290 120" stroke="#ffffffaa" stroke-width="3"/>
+   <path d="M22 120h76a38 20 0 0 1-76 0z" fill="#12b5a6"/><path d="M222 120h76a38 20 0 0 1-76 0z" fill="#12b5a6"/>
+   <text x="60" y="112" fill="#fff" font-size="22" text-anchor="middle" font-family="serif" font-style="italic">√x</text>
+   <text x="260" y="112" fill="#fff" font-size="22" text-anchor="middle" font-family="serif">3</text>
+  </svg>
+ </div>
+ <div class="jhome"></div>
+ <div class="tools">
+  <button class="btn y" data-go="board">لوحة التعزيز والمجموعات</button>
+  <button class="btn" data-go="s1">ابدئي الحصة الأولى</button>
+  <button class="btn p" data-go="p2">ابدئي الحصة الثانية</button>
+ </div>
+ <div class="per"><h3><span class="chip">الحصة الأولى</span> حل المعادلات الجذرية (الأمثلة 1 – 3)</h3><div class="thumbs" id="th1"></div></div>
+ <div class="per"><h3><span class="chip" style="background:var(--pk)">الحصة الثانية</span> حل المتباينات الجذرية (المثال 4)</h3><div class="thumbs" id="th2"></div></div>
+</section>
+
+<!-- ================= الحصة الأولى ================= -->
+<section class="slide" id="s1" data-p="1" data-t="غلاف الحصة الأولى" data-c="var(--vi)">
+ <div class="cover"><div>
+  <span class="chip" style="font-size:1.1rem">الحصة الأولى</span>
+  <h1>حل المعادلات الجذرية</h1>
+  <div class="big">معادلات الجذر التربيعي · معادلات الجذر التكعيبي · الحل الدخيل · مثال على اختبار</div>
+  <div class="bub"><span style="--c:var(--tq)">الترابط الرأسي</span><span style="--c:var(--yl)">التصفح</span><span style="--c:var(--pk)">لماذا؟ زمن التحليق</span><span style="--c:var(--gr)">الأمثلة 1 – 3</span><span style="--c:var(--vi)">حقيقي أم دخيل؟</span><span style="--c:var(--rd)">التقويم</span></div>
+  <p class="note" style="margin-top:1.5rem">إعداد المعلمة: هند العديني</p>
+  <div class="jhome" style="margin-top:1rem;text-align:start"></div>
+ </div></div>
+</section>
+
+<section class="slide" id="s2" data-p="1" data-t="الترابط الرأسي لدروس الفصل" data-c="var(--tq)">
+ <div class="hd"><span class="tag" style="background:var(--tq)">الترابط الرأسي</span><h2>الفصل 4: العلاقات والدوال العكسية والجذرية</h2></div>
+ <p class="big" style="text-align:center">اضغطي على رقم الدرس ليظهر اسمه وفكرته الأساسية</p>
+ <div class="vlist" id="vlist"></div>
+ <div class="vline"></div>
+ <div class="box" id="vcard"><h3>أين يقع درسنا؟</h3><p>درس اليوم (<bdi dir="ltr">4-7</bdi>) هو آخر دروس الفصل، ويجمع ما تعلّمناه: دوال الجذر ومتبايناتها (<bdi dir="ltr">4-3</bdi>)، والجذر النوني (<bdi dir="ltr">4-4</bdi>)، والأسس النسبية (<bdi dir="ltr">4-6</bdi>).</p></div>
+ <div class="legend" style="margin-top:.8rem"><span style="color:var(--gr)">⬤ درس سابق</span><span style="color:var(--pk)">⬤ درسنا اليوم (<bdi dir="ltr">4-7</bdi>)</span></div>
+</section>
+
+<section class="slide" id="s3" data-p="1" data-t="استراتيجية التصفح" data-c="var(--yl)">
+ <div class="hd"><span class="tag" style="background:var(--or)">استراتيجية التصفح</span><h2>تصفّحي الدرس واستنتجي أهدافه</h2></div>
+ <div class="box" style="border-color:var(--yl);margin-bottom:1rem">
+  <b>المهمة:</b> افتحي الكتاب على الدرس <bdi dir="ltr">4-7</bdi>، وتصفّحي (العنوان، لماذا؟، المفاهيم الأساسية، عناوين الأمثلة، الكلمات المظللة) خلال دقيقتين. ثم أجيبي: <b>من خلال قراءة سريعة للدرس، ما أهدافنا لدرس اليوم؟</b>
+  <div style="margin-top:.6rem"><span class="timer" data-sec="120"></span></div>
+ </div>
+ <div class="brw">
+  <div><b>1</b>كيف يتم تحديد مجال دالة الجذر التربيعي؟</div>
+  <div><b>2</b>كيف يمكن حل متباينة دالة الجذر التربيعي بيانيًا؟</div>
+  <div><b>3</b>ما الكلمات المظللة بالأصفر في الدرس؟</div>
+ </div>
+ <button class="btn v rev" style="margin-top:1rem">إجابة السؤالين 1 و 2</button>
+ <div class="ans" hidden><b>1)</b> نجعل ما تحت الجذر أكبر من أو يساوي صفرًا، مثل <span class="k">\sqrt{x-2}</span>: <span class="k">x-2\ge0\Rightarrow x\ge2</span><br><b>2)</b> نمثّل الحد (منحنى الجذر)، ثم نظلّل فوقه في <span class="k">\ge,&gt;</span> وتحته في <span class="k">\le,&lt;</span> ضمن المجال.</div>
+ <div style="margin-top:1rem;text-align:center"><button class="btn v" data-go="s4">إذن أهدافنا هي… ←</button></div>
+</section>
+
+<section class="slide" id="s4" data-p="1" data-t="الأهداف والمفردات" data-c="var(--gr)">
+ <div class="hd"><span class="tag" style="background:var(--gr)">الأهداف والمفردات</span><h2>ماذا سنتعلم؟</h2></div>
+ <div class="goal">
+  <div class="box" style="border-color:var(--tq)"><h3 style="color:var(--tq)">فيما سبق</h3><p>درستِ حل معادلات كثيرات الحدود. (الدرس <bdi dir="ltr">3-6</bdi>)</p></div>
+  <div class="box" style="border-color:var(--pk)"><h3 style="color:var(--pk)">والآن</h3><ul style="margin:0;padding-inline-start:1.2rem"><li>أحل معادلات تحتوي جذورًا.</li><li>أحل متباينات تحتوي جذورًا.</li></ul></div>
+  <div class="box" style="border-color:var(--yl)"><h3 style="color:var(--or)">المفردات</h3>
+   <div class="vocab"><div>المعادلة الجذرية <i>radical equation</i></div><div>الحل الدخيل <i>extraneous solution</i></div><div>المتباينة الجذرية <i>radical inequality</i></div></div></div>
+ </div>
+</section>
+
+<section class="slide" id="s5" data-p="1" data-t="نشاط تشويقي: لماذا؟ زمن التحليق" data-c="var(--pk)">
+ <div class="hd"><span class="tag" style="background:var(--pk)">نشاط تشويقي · لماذا؟</span><h2>كم ترتفع لاعبة كرة السلة؟ 🏀</h2></div>
+ <div class="jump">
+  <div>
+   <div class="jstage"><svg id="jsvg" class="illu" viewBox="0 0 400 300" aria-label="لاعبة تقفز نحو السلة"></svg></div>
+   <div class="sl" style="margin-top:.6rem"><label for="jh">ارتفاع القفزة <span class="k">h</span> (قدم)</label><input type="range" id="jh" min="1" max="16" step="0.01" value="4"><button class="btn p" id="jgo">قفزة! 🏀</button></div>
+   <div class="jread"><div>الارتفاع <span class="k" id="jhv"></span></div><div>زمن التحليق <span class="k" id="jtv"></span></div></div>
+  </div>
+  <div>
+   <div class="box" style="border-color:var(--pk);font-size:1.12rem">عندما تقفزين إلى الأعلى فإنك ترتفعين عن الأرض وتبقين زمنًا معينًا في الهواء يُسمى <b>زمن التحليق</b>. ويمكن إيجاد زمن التحليق <span class="k">t</span> بالثواني إذا عُلم ارتفاع القفزة <span class="k">h</span> بالأقدام باستعمال الصيغة:
+    <div class="kf"><span class="k">t=0.5\sqrt{h}</span></div>
+    إذا عُلم أن زمن تحليق أحد لاعبي كرة السلة <span class="k">0.98</span> ثانية تقريبًا، فكيف يمكنك حساب ارتفاع قفزته؟</div>
+   <div class="cloud" style="margin-top:1rem">☁️ ما المتغير الذي يظهر تحت رمز الجذر في الصيغة؟ وماذا يمثل؟</div>
+   <div class="cloud" style="margin-top:1.4rem">☁️ ما قيمة <span class="k">h</span> إذا كان <span class="k">t=4</span>؟</div>
+   <button class="btn v rev" style="margin-top:.6rem">إظهار الإجابات</button>
+   <div class="ans" hidden>
+    <b>1)</b> المتغير <span class="k">h</span>، ويمثل ارتفاع القفزة بالأقدام.<br>
+    <b>2)</b> <span class="k">4=0.5\sqrt h\Rightarrow\sqrt h=8\Rightarrow h=64</span> قدمًا.<br>
+    <b>واللاعب؟</b> <span class="k">0.98=0.5\sqrt h\Rightarrow\sqrt h=1.96\Rightarrow h\approx3.84</span> قدم.<br>
+    <b>كيف تخلّصنا من الجذر؟ ربّعنا الطرفين!</b> وهذا ما سنتعلمه اليوم.
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="slide" id="s6" data-p="1" data-t="الربط بالحياة والدين والوطن" data-c="var(--or)">
+ <div class="hd"><span class="tag" style="background:var(--or)">الربط</span><h2>المعادلات الجذرية حولنا</h2></div>
+ <div class="rb3 links3">
+  <div class="rbc" style="--c:var(--tq)">
+   <div class="rbh">أولًا: الربط بالحياة · سقوط كرة</div>
+   <svg viewBox="0 0 300 160" aria-label="كرة تسقط من شرفة"><rect x="30" y="20" width="70" height="140" fill="#d9ccf5"/><rect x="30" y="20" width="95" height="8" fill="#6c3fc5"/><circle cx="118" cy="40" r="9" fill="#ff5d73"/><circle cx="118" cy="80" r="9" fill="#ff5d7388"/><circle cx="118" cy="125" r="9" fill="#ff5d7344"/><path d="M140 28V152" stroke="#12b5a6" stroke-width="3" stroke-dasharray="6 5"/><text x="150" y="95" font-size="18" fill="#2b1a4f" font-family="serif" font-style="italic">h</text><rect x="0" y="152" width="300" height="8" fill="#22b07d"/><text x="200" y="70" font-size="17" fill="#ff5d73" font-family="serif">t = √(h ÷ 4.9)</text></svg>
+   <p>عند إسقاط كرة من ارتفاع <span class="k">h</span> متر فإن زمن وصولها إلى الأرض بالثواني تقريبًا <span class="k">t=\sqrt{\tfrac{h}{4.9}}</span>.</p>
+   <p>إذا استغرقت الكرة <span class="k">3</span> ثوانٍ، فما ارتفاع الشرفة؟</p>
+   <button class="btn rev">الإجابة</button>
+   <div class="ans" hidden><span class="k">3=\sqrt{\tfrac h{4.9}}\Rightarrow9=\tfrac h{4.9}\Rightarrow h=44.1</span> مترًا (ربّعنا الطرفين).</div>
+  </div>
+  <div class="rbc" style="--c:var(--vi)">
+   <div class="rbh">ثانيًا: الربط بالدين</div>
+   <div class="ayah">﴿وَالسَّمَاءَ رَفَعَهَا وَوَضَعَ الْمِيزَانَ ۝ أَلَّا تَطْغَوْا فِي الْمِيزَانِ﴾<small>سورة الرحمن، الآيتان 7 و 8</small></div>
+   <p><b>الربط:</b> المعادلة ميزان عادل بين طرفين. وكما أُمرنا بإقامة الوزن بالعدل، فإن كل عملية نجريها على أحد طرفي المعادلة (كالتربيع أو التكعيب) يجب أن نجريها على الطرف الآخر حتى يبقى الميزان متوازنًا.</p>
+  </div>
+  <div class="rbc" style="--c:var(--gr)">
+   <div class="rbh">ثالثًا: الربط بالوطن · نافورة الملك فهد</div>
+   <svg viewBox="0 0 300 160" aria-label="نافورة الملك فهد في جدة"><rect x="0" y="130" width="300" height="30" fill="#6fc3f0"/><path d="M150 130C148 90 146 50 150 14C154 50 152 90 150 130Z" fill="#9fd3ff"/><path d="M150 14C120 30 100 70 90 130M150 14C180 30 200 70 210 130" stroke="#9fd3ff" stroke-width="3" fill="none" stroke-dasharray="3 6"/><text x="168" y="60" font-size="16" fill="#2b1a4f" font-family="serif">v = √(19.6h)</text></svg>
+   <p>نافورة الملك فهد في جدة من أعلى النوافير في العالم. إذا اندفع الماء رأسيًّا بسرعة <span class="k">v</span> م/ث فإنه يصل إلى ارتفاع <span class="k">h</span> متر تقريبًا حيث <span class="k">v=\sqrt{19.6h}</span>.</p>
+   <p>إذا كانت سرعة الماء <span class="k">70</span> م/ث، فما الارتفاع الذي يصل إليه؟</p>
+   <button class="btn g rev">الإجابة</button>
+   <div class="ans" hidden><span class="k">70=\sqrt{19.6h}\Rightarrow4900=19.6h\Rightarrow h=250</span> مترًا.</div>
+  </div>
+ </div>
+</section>
+
+<section class="slide" id="s7" data-p="1" data-t="مفهوم أساسي: حل المعادلات الجذرية" data-c="var(--tq)">
+ <div class="hd"><span class="tag" style="background:var(--tq)">مفهوم أساسي · الميزان</span><h2>حل المعادلات الجذرية</h2></div>
+ <p class="big" style="margin-top:0"><b class="hl">المعادلات الجذرية</b> تحتوي على عبارات جذرية يكون المتغير فيها تحت الجذر. ويمكنك حلها عن طريق رفع طرفي المعادلة لأسّ معيّن.</p>
+ <div class="kst">
+  <div style="--c:var(--tq)"><b class="n">1</b>اجعلي الجذر في طرف واحد من المعادلة.</div>
+  <div style="--c:var(--vi)"><b class="n">2</b>ارفعي طرفي المعادلة لقوة مساوية لدليل الجذر؛ وذلك للتخلص من الجذر.</div>
+  <div style="--c:var(--pk)"><b class="n">3</b>حلّي المعادلة الناتجة، ثم تحققي من صحة الحل.</div>
+ </div>
+ <div class="bal" style="margin-top:1rem">
+  <svg id="balsvg" viewBox="0 0 420 250" aria-label="ميزان المعادلة"></svg>
+  <div><div class="bstep" id="balt"></div><div style="display:flex;gap:.5rem;margin-top:.6rem;flex-wrap:wrap"><button class="btn v" id="balnx">الخطوة التالية</button><button class="btn y" id="balrs">من جديد</button></div></div>
+ </div>
+</section>
+
+<section class="slide" id="e1" data-p="1" data-t="مثال 1: حل معادلات جذرية" data-c="var(--gr)">
+ <div class="exh"><span class="n">مثال 1</span><h2>حل معادلات جذرية</h2></div>
+ <div class="q">حلّي كل معادلة مما يأتي:</div>
+ <div class="tabs" data-tabs><button class="on">a) <span class="k">\sqrt{x+2}+4=7</span></button><button>b) <span class="k">\sqrt{x-12}=2-\sqrt x</span></button></div>
+ <div class="pane on"><div class="steps">
+  <div class="st">نجعل الجذر في طرف وحده (نطرح 4): <span class="k">\sqrt{x+2}=3</span></div>
+  <div class="st">نربّع الطرفين: <span class="k">\left(\sqrt{x+2}\right)^2=3^2\Rightarrow x+2=9</span></div>
+  <div class="st">نطرح 2 من الطرفين: <span class="k">x=7</span></div>
+  <div class="st" style="--c:var(--pk)"><b>تحقق:</b> <span class="k">\sqrt{7+2}+4\overset{?}{=}7\;\Rightarrow\;3+4=7\;\checkmark</span> إذن الحل <span class="k">x=7</span></div>
+  <button class="btn g nx">الخطوة التالية</button>
+ </div></div>
+ <div class="pane"><div class="steps">
+  <div class="st">نربّع الطرفين: <span class="k">x-12=\left(2-\sqrt x\right)^2=4-4\sqrt x+x</span></div>
+  <div class="st">نجعل الجذر وحده: <span class="k">-16=-4\sqrt x\Rightarrow\sqrt x=4</span></div>
+  <div class="st">نربّع مرة أخرى: <span class="k">x=16</span></div>
+  <div class="st" style="--c:var(--pk)"><b>تحقق:</b> <span class="k">\sqrt{16-12}\overset{?}{=}2-\sqrt{16}\;\Rightarrow\;2\neq-2\;✘</span></div>
+  <div class="st" style="--c:var(--pk)"><b>إذن</b> <span class="k">16</span> <b class="hl">حلٌّ دخيل</b>، والمعادلة <b>ليس لها حل</b>.</div>
+  <button class="btn g nx">الخطوة التالية</button>
+ </div></div>
+ <div class="box" style="margin-top:.8rem;border-color:var(--yl)">عند حل بعض المعادلات الجذرية، قد لا يحقق الحلُّ المعادلةَ الأصلية. ويُسمى مثل هذا الحل <b class="hl">حلًّا دخيلًا</b>؛ لذلك نتحقق دائمًا!</div>
+</section>
+
+<section class="slide" id="r1" data-p="1" data-t="سؤال معالجة: سؤال تحصيلي 1" data-c="var(--or)">
+ <div class="hd"><span class="tag" style="background:var(--or)">سؤال معالجة</span><h2>بعد المثال 1</h2><span class="qno">سؤال تحصيلي · رقم 1</span></div>
+ <div class="rem mcq" data-a="C">
+  <div class="qs">حل المعادلة <span class="k">\sqrt{x+1}=2</span></div>
+  <div class="op"><button data-k="A"><b>A</b><span class="k">x=-3</span></button><button data-k="B"><b>B</b><span class="k">x=1</span></button><button data-k="C"><b>C</b><span class="k">x=3</span></button><button data-k="D"><b>D</b><span class="k">x=5</span></button></div>
+  <div class="fb" hidden><span class="k">x+1=4\Rightarrow x=3</span>، وتحقق: <span class="k">\sqrt4=2\;\checkmark</span></div>
+ </div>
+</section>
+
+<section class="slide" id="c1s" data-p="1" data-t="تحقق من فهمك 1" data-c="var(--pk)">
+ <div class="withlb"><aside class="lb"></aside><div>
+  <div class="chk"><svg width="34" height="34" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="6" fill="#fff"/><path d="M6 12l4 4 8-9" stroke="#12b5a6" stroke-width="3" fill="none"/></svg><h2>تحقق من فهمك 1</h2></div>
+  <div class="strat">الاستراتيجية: الرؤوس المرقمة</div>
+  <p class="note">تحل المجموعة معًا، ثم تختار المعلمة رقمًا عشوائيًا فتشرح صاحبة الرقم الحل وترسله.</p>
+  <button class="btn y" data-rand="4" style="margin:.3rem 0">🎲 رقم الطالبة: <b class="rn">؟</b></button>
+  <div class="act" data-id="c1"><div>
+   <p class="big">حلّي كل معادلة مما يأتي: <span class="timer" data-sec="300"></span></p>
+   <div class="prob"><div><span class="lbl">1A</span><span class="k">5=\sqrt{x-2}-1</span></div><div><span class="lbl">1B</span><span class="k">\sqrt{x+15}=5+\sqrt x</span></div></div>
+   <button class="btn p rev" style="margin-top:.8rem">إظهار الحل</button>
+   <div class="ans" hidden><b>1A:</b> <span class="k">\sqrt{x-2}=6\Rightarrow x-2=36\Rightarrow x=38</span> ✓<br><b>1B:</b> <span class="k">x+15=25+10\sqrt x+x\Rightarrow-10=10\sqrt x\Rightarrow\sqrt x=-1</span>، وهذا مستحيل؛ فالمعادلة <b>ليس لها حل</b> (<span class="k">x=1</span> حل دخيل: <span class="k">\sqrt{16}=4\ne6</span>).</div>
+  </div></div>
+ </div></div>
+</section>
+
+<section class="slide" id="tw1" data-p="1" data-t="فكّري – اكتبي – زاوجي – شاركي: تأكد 1 و 2" data-c="var(--yl)">
+ <div class="withlb"><aside class="lb"></aside><div>
+  <div class="chk"><svg width="34" height="34" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="6" fill="#fff"/><path d="M6 12l4 4 8-9" stroke="#12b5a6" stroke-width="3" fill="none"/></svg><h2>تدرّبي · تأكد 1 و 2</h2></div>
+  <div class="strat">الاستراتيجية: فكّري، اكتبي، ناقشي زميلتك، شاركي الجميع</div>
+  <p class="note">Think, write, pair, share · الزمن 5 دقائق.</p>
+  <div class="act" data-id="tw1"><div>
+   <p class="big">حُلّي كلَّ معادلة مما يأتي: <span class="timer" data-sec="300"></span></p>
+   <div class="prob"><div><span class="lbl">1</span><span class="k">\sqrt{x-4}+6=10</span></div><div><span class="lbl">2</span><span class="k">\sqrt{x+13}-8=-2</span></div></div>
+   <button class="btn p rev" style="margin-top:.8rem">إظهار الحل</button>
+   <div class="ans" hidden><b>1)</b> <span class="k">\sqrt{x-4}=4\Rightarrow x-4=16\Rightarrow x=20</span><br><b>2)</b> <span class="k">\sqrt{x+13}=6\Rightarrow x+13=36\Rightarrow x=23</span></div>
+  </div></div>
+ </div></div>
+</section>
+
+<section class="slide" id="e2" data-p="1" data-t="مثال 2: حل معادلة جذر تكعيبي" data-c="var(--gr)">
+ <div class="exh"><span class="n">مثال 2</span><h2>حل معادلة جذر تكعيبي</h2></div>
+ <div class="box" style="border-color:var(--yl);margin-bottom:.6rem">للتخلص من الجذر التربيعي ارفعي العبارة الجذرية للأسّ <b>2</b>، وللتخلص من الجذر التكعيبي ارفعيها للأسّ <b>3</b>.</div>
+ <div class="q">حلّي المعادلة: <span class="k">2(6x-3)^{\frac13}-4=0</span></div>
+ <div class="tabs" data-tabs><button class="on">الحل</button><button>التحقق</button></div>
+ <div class="pane on"><div class="steps">
+  <div class="st">نضيف 4 إلى الطرفين: <span class="k">2(6x-3)^{\frac13}=4</span></div>
+  <div class="st">نقسم على 2: <span class="k">(6x-3)^{\frac13}=2</span></div>
+  <div class="st">نكعّب الطرفين: <span class="k">\left[(6x-3)^{\frac13}\right]^3=2^3\Rightarrow6x-3=8</span></div>
+  <div class="st">نضيف 3: <span class="k">6x=11</span></div>
+  <div class="st" style="--c:var(--pk)"><b>نقسم على 6:</b> <span class="k">x=\dfrac{11}{6}</span></div>
+  <button class="btn g nx">الخطوة التالية</button>
+ </div></div>
+ <div class="pane"><div class="steps">
+  <div class="st"><b>المعادلة الأصلية</b> <span class="k">2(6x-3)^{\frac13}-4=0</span></div>
+  <div class="st"><b>نعوّض عن x بالعدد</b> <span class="k">\tfrac{11}{6}</span>: <span class="k">2\left(6\cdot\dfrac{11}{6}-3\right)^{\frac13}-4\overset{?}{=}0</span></div>
+  <div class="st"><b>نبسّط</b> <span class="k">2(8)^{\frac13}-4\overset{?}{=}0</span></div>
+  <div class="st"><b>الجذر التكعيبي للعدد 8 هو 2</b> <span class="k">2(2)-4\overset{?}{=}0</span></div>
+  <div class="st" style="--c:var(--pk)"><b>نطرح</b> <span class="k">0=0\;\checkmark</span></div>
+  <button class="btn g nx">الخطوة التالية</button>
+ </div></div>
+</section>
+
+<section class="slide" id="r2" data-p="1" data-t="سؤال معالجة: سؤال تحصيلي 6" data-c="var(--or)">
+ <div class="hd"><span class="tag" style="background:var(--or)">سؤال معالجة</span><h2>بعد المثال 2</h2><span class="qno">سؤال تحصيلي · رقم 6</span></div>
+ <div class="rem mcq" data-a="C">
+  <div class="qs">ما حل المعادلة <span class="k">\sqrt[3]{5x}=10</span> ؟</div>
+  <div class="op"><button data-k="A"><b>A</b><span class="k">2</span></button><button data-k="B"><b>B</b><span class="k">20</span></button><button data-k="C"><b>C</b><span class="k">200</span></button><button data-k="D"><b>D</b><span class="k">1000</span></button></div>
+  <div class="fb" hidden>نكعّب الطرفين: <span class="k">5x=10^3=1000\Rightarrow x=200</span>. الخيار D نسيان القسمة على 5.</div>
+ </div>
+</section>
+
+<section class="slide" id="c2s" data-p="1" data-t="تحقق من فهمك 2" data-c="var(--pk)">
+ <div class="withlb"><aside class="lb"></aside><div>
+  <div class="chk"><svg width="34" height="34" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="6" fill="#fff"/><path d="M6 12l4 4 8-9" stroke="#12b5a6" stroke-width="3" fill="none"/></svg><h2>تحقق من فهمك 2</h2></div>
+  <div class="strat">الاستراتيجية: ورقة الدقيقتين</div>
+  <p class="note">تحل كل طالبة وحدها خلال دقيقتين، ثم تصوّر حلها وترسله.</p>
+  <div class="act" data-id="c2"><div>
+   <p class="big">حُلّ كل معادلة مما يأتي: <span class="timer" data-sec="120"></span></p>
+   <div class="prob"><div><span class="lbl">2A</span><span class="k">(3n+2)^{\frac13}+1=0</span></div><div><span class="lbl">2B</span><span class="k">3(5y-1)^{\frac13}-2=0</span></div></div>
+   <button class="btn p rev" style="margin-top:.8rem">إظهار الحل</button>
+   <div class="ans" hidden><b>2A:</b> <span class="k">(3n+2)^{\frac13}=-1\Rightarrow3n+2=-1\Rightarrow n=-1</span><br><b>2B:</b> <span class="k">(5y-1)^{\frac13}=\tfrac23\Rightarrow5y-1=\tfrac{8}{27}\Rightarrow5y=\tfrac{35}{27}\Rightarrow y=\tfrac{7}{27}</span></div>
+  </div></div>
+ </div></div>
+</section>
+
+<section class="slide" id="jg1" data-p="1" data-t="استراتيجية الجيكسو: تأكد 4 و 5" data-c="var(--yl)">
+ <div class="withlb"><aside class="lb"></aside><div>
+  <div class="chk"><svg width="34" height="34" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="6" fill="#fff"/><path d="M6 12l4 4 8-9" stroke="#12b5a6" stroke-width="3" fill="none"/></svg><h2>الجيكسو · تأكد 4 و 5</h2></div>
+  <div class="strat">استراتيجية الجيكسو 🧩</div>
+  <p class="note">نصف المجموعة تحل السؤال 4 والنصف الآخر السؤال 5، ثم تشرح كل خبيرة حلها لزميلاتها. الزمن 6 دقائق.</p>
+  <div class="act" data-id="jg1"><div>
+   <p class="big">حُلّي كلَّ معادلة مما يأتي: <span class="timer" data-sec="360"></span></p>
+   <div class="prob"><div><span class="lbl">4</span><span class="k">\sqrt[3]{x-2}=3</span></div><div><span class="lbl">5</span><span class="k">(x-5)^{\frac13}-4=-2</span></div></div>
+   <button class="btn p rev" style="margin-top:.8rem">إظهار الحل</button>
+   <div class="ans" hidden><b>4)</b> <span class="k">x-2=27\Rightarrow x=29</span><br><b>5)</b> <span class="k">(x-5)^{\frac13}=2\Rightarrow x-5=8\Rightarrow x=13</span></div>
+  </div></div>
+ </div></div>
+</section>
+
+<section class="slide" id="e3" data-p="1" data-t="مثال 3 على اختبار" data-c="var(--gr)">
+ <div class="exh"><span class="n">مثال 3</span><h2>على اختبار</h2></div>
+ <div class="box" style="border-color:var(--tq);margin-bottom:.6rem">يمكنك استعمال طرائق حل معادلات الجذور التربيعية والتكعيبية في حل المعادلات الجذرية الأخرى. وللتخلص من الجذر النوني لأي عبارة ارفعيه للأسّ <span class="k">n</span>.</div>
+ <div class="e3">
+  <div>
+   <div class="rem mcq" data-a="C" style="border-color:var(--gr)">
+    <div class="qs">ما حلُّ المعادلة <span class="k">3\left(\sqrt[4]{2n+6}\right)-6=0</span> ؟</div>
+    <div class="op"><button data-k="A"><b>A</b><span class="k">-1</span></button><button data-k="B"><b>B</b><span class="k">1</span></button><button data-k="C"><b>C</b><span class="k">5</span></button><button data-k="D"><b>D</b><span class="k">11</span></button></div>
+   </div>
+   <div class="steps" style="margin-top:.6rem">
+    <div class="st"><b>اقرئي:</b> المطلوب إيجاد <span class="k">n</span>.</div>
+    <div class="st"><b>حلّي:</b> <span class="k">3\sqrt[4]{2n+6}=6\Rightarrow\sqrt[4]{2n+6}=2</span></div>
+    <div class="st">نرفع للأسّ 4: <span class="k">2n+6=16\Rightarrow2n=10\Rightarrow n=5</span></div>
+    <div class="st" style="--c:var(--pk)"><b>الإجابة الصحيحة هي C</b></div>
+    <button class="btn g nx">الخطوة التالية</button>
+   </div>
+  </div>
+  <div class="box" style="border-color:var(--bl);max-width:20rem"><h3 style="color:var(--bl);margin-top:0">إرشادات الاختبار · تعويض البدائل</h3>يمكنك أيضًا حلّ سؤال الاختبار بتعويض كل البدائل المعطاة لقيمة <span class="k">n</span> في المعادلة، لاختيار الحلّ الصحيح منها وهو الذي يحقق المعادلة.
+   <button class="btn rev" style="margin-top:.6rem;background:var(--bl)">جرّبي تعويض C</button>
+   <div class="ans" hidden><span class="k">3\sqrt[4]{2(5)+6}-6=3\sqrt[4]{16}-6=3(2)-6=0\;\checkmark</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="slide" id="r3" data-p="1" data-t="سؤال معالجة: سؤال تحصيلي 3" data-c="var(--or)">
+ <div class="hd"><span class="tag" style="background:var(--or)">سؤال معالجة</span><h2>بعد المثال 3</h2><span class="qno">سؤال تحصيلي · رقم 3</span></div>
+ <div class="rem mcq" data-a="C">
+  <div class="qs">حل المعادلة <span class="k">\sqrt{x-1}+3=6</span></div>
+  <div class="op"><button data-k="A"><b>A</b><span class="k">x=3</span></button><button data-k="B"><b>B</b><span class="k">x=4</span></button><button data-k="C"><b>C</b><span class="k">x=10</span></button><button data-k="D"><b>D</b><span class="k">x=28</span></button></div>
+  <div class="fb" hidden><span class="k">\sqrt{x-1}=3\Rightarrow x-1=9\Rightarrow x=10</span>. الخيار B نسيان التربيع، والخيار D تربيع 6 قبل طرح 3.</div>
+ </div>
+</section>
+
+<section class="slide" id="c3s" data-p="1" data-t="تحقق من فهمك 3: الأركان الأربعة" data-c="var(--pk)">
+ <div class="withlb"><aside class="lb"></aside><div>
+  <div class="chk"><svg width="34" height="34" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="6" fill="#fff"/><path d="M6 12l4 4 8-9" stroke="#12b5a6" stroke-width="3" fill="none"/></svg><h2>تحقق من فهمك 3</h2></div>
+  <div class="strat">استراتيجية الأركان الأربعة</div>
+  <p class="note">تحل كل طالبة وحدها، ثم تقف عند ركن الفصل الذي يحمل حرف إجابتها (A، B، C، D)، وتتناقش طالبات كل ركن في سبب اختيارهن. الزمن 5 دقائق.</p>
+  <div class="act" data-id="c3"><div>
+   <p class="big">اختيار من متعدد: حلّ المعادلة <span class="timer" data-sec="300"></span></p>
+   <div class="prob"><div><span class="lbl">3</span><span class="k">4(3x+6)^{\frac14}-12=0</span></div></div>
+   <div class="prob" style="margin-top:.6rem;grid-template-columns:repeat(4,minmax(0,1fr))"><div><span class="lbl">A</span><span class="k">x=7</span></div><div><span class="lbl">B</span><span class="k">x=25</span></div><div><span class="lbl">C</span><span class="k">x=29</span></div><div><span class="lbl">D</span><span class="k">x=37</span></div></div>
+   <button class="btn p rev" style="margin-top:.8rem">إظهار الحل</button>
+   <div class="ans" hidden><span class="k">(3x+6)^{\frac14}=3\Rightarrow3x+6=81\Rightarrow3x=75\Rightarrow x=25</span> · <b>الإجابة B</b></div>
+  </div></div>
+ </div></div>
+</section>
+
+<section class="slide" id="ib1" data-p="1" data-t="نشاط كسر الجمود: حقيقي أم دخيل؟" data-c="var(--yl)">
+ <div class="hd"><span class="tag" style="background:var(--or)">نشاط كسر الجمود</span><h2>حقيقي أم دخيل؟ 🕵️‍♀️</h2></div>
+ <div class="ext">
+  <div>
+   <div class="ecard" id="ecard"></div>
+   <div class="ictl"><button class="btn y" id="eprev">السابقة</button><button class="btn p" id="eshow">اكشفي بالتعويض</button><button class="btn" id="enext">التالية</button></div>
+  </div>
+  <div class="irules">
+   <h3 style="margin-top:0">طريقة اللعب</h3>
+   <p style="margin:.2rem 0">تظهر معادلة من تمارين الدرس، ومعها قيمة حصلت عليها طالبة بعد التربيع أو التكعيب.</p>
+   <div class="vote"><div style="background:var(--gr)">✋ حقيقي</div><div style="background:var(--pk)">👎 دخيل</div></div>
+   <ol style="margin:.4rem 0;padding-inline-start:1.3rem"><li>كل مجموعة تقرر خلال 20 ثانية وترفع إشارتها.</li><li>المعلمة تكشف بالتعويض في المعادلة الأصلية.</li><li>المجموعة المصيبة تكسب نقطة.</li></ol>
+   <div class="ogs" id="ogs1"></div>
+  </div>
+ </div>
+</section>
+
+<section class="slide" id="t1s" data-p="1" data-t="التقويم الفردي والتعليم المتمايز: تأكد 1 – 10" data-c="var(--rd)">
+ <div class="withlb"><aside class="lb"></aside><div>
+  <div class="ass"><h2>التقويم الفردي · تأكد 1 – 10</h2><span class="chip" style="background:#fff;color:var(--rd)">فردي · 15 دقيقة</span></div>
+  <div class="strat">التعليم المتمايز: تبدأ كل طالبة بمستواها (الأساسي 1 نقطة، المتوسط 2، المتقدم 3)</div>
+  <div class="act" data-id="t1"><div>
+   <p>حُلّي كلَّ معادلة مما يأتي: <span class="timer" data-sec="900"></span></p>
+   <div class="dif">
+    <div class="lv" style="--c:var(--gr)"><h3>المستوى الأساسي</h3><div class="tk"><div><span class="lbl">3</span><span class="k">8-\sqrt{x+12}=3</span></div><div><span class="lbl">7</span><span class="k">\sqrt y-7=0</span></div><div><span class="lbl">9</span><span class="k">5+\sqrt{4y-5}=12</span></div></div></div>
+    <div class="lv" style="--c:var(--or)"><h3>المستوى المتوسط</h3><div class="tk"><div><span class="lbl">6</span><span class="k">(4y)^{\frac13}+3=5</span></div><div><span class="lbl">10</span><span class="k">\sqrt{2t-7}=\sqrt{t+2}</span></div></div></div>
+    <div class="lv" style="--c:var(--pk)"><h3>المستوى المتقدم</h3><div class="tk"><div><span class="lbl">8</span><span class="k">2+4z^{\frac12}=0</span></div></div><p class="note" style="margin:.4rem 0 0">انتبهي: تحققي من الحل!</p></div>
+   </div>
+   <button class="btn r2 rev" style="margin-top:.8rem">إظهار الحلول</button>
+   <div class="ans" hidden><div class="sol">
+    <div><b>3)</b> <span class="k">\sqrt{x+12}=5\Rightarrow x=13</span></div><div><b>7)</b> <span class="k">\sqrt y=7\Rightarrow y=49</span></div><div><b>9)</b> <span class="k">\sqrt{4y-5}=7\Rightarrow4y=54\Rightarrow y=13.5</span></div>
+    <div><b>6)</b> <span class="k">(4y)^{\frac13}=2\Rightarrow4y=8\Rightarrow y=2</span></div><div><b>10)</b> <span class="k">2t-7=t+2\Rightarrow t=9</span> ✓</div>
+    <div><b>8)</b> <span class="k">z^{\frac12}=-\tfrac12</span> مستحيل؛ <span class="k">z=\tfrac14</span> دخيل، <b>لا يوجد حل</b></div>
+   </div></div>
+  </div></div>
+ </div></div>
+</section>
+
+<section class="slide" id="f1s" data-p="1" data-t="التقويم الختامي للحصة الأولى" data-c="var(--rd)">
+ <div class="withlb"><aside class="lb"></aside><div>
+  <div class="ass"><h2>التقويم الختامي · الحصة الأولى</h2></div>
+  <div class="cols">
+   <div class="rem mcq" data-a="A"><span class="qno">تدريب على اختبار · سؤال 54</span>
+    <div class="qs" style="margin-top:.6rem">ما حلّ المعادلة <span class="k">\sqrt{x+5}+1=4</span> ؟</div>
+    <div class="op"><button data-k="A"><b>A</b><span class="k">4</span></button><button data-k="B"><b>B</b><span class="k">10</span></button><button data-k="C"><b>C</b><span class="k">11</span></button><button data-k="D"><b>D</b><span class="k">20</span></button></div>
+    <div class="fb" hidden><span class="k">\sqrt{x+5}=3\Rightarrow x+5=9\Rightarrow x=4</span> ✓</div>
+   </div>
+   <div class="box" style="border-color:var(--vi)"><span class="tag" style="background:var(--vi)">بطاقة الخروج</span>
+    <ul class="big" style="margin:.6rem 0;padding-inline-start:1.2rem">
+     <li>اكتبي خطوات حل المعادلة الجذرية الثلاث.</li>
+     <li>ما الحل الدخيل؟ ولماذا يظهر؟</li>
+    </ul>
+   </div>
+  </div>
+  <div class="act" data-id="f1" style="margin-top:1rem"><div class="box" style="border-color:var(--yl)">صوّري بطاقة الخروج وأرسليها عبر الرمز.</div></div>
+ </div></div>
+</section>
+
+<!-- ================= الحصة الثانية ================= -->
+<section class="slide" id="p2" data-p="2" data-t="غلاف الحصة الثانية" data-c="var(--pk)">
+ <div class="cover"><div>
+  <span class="chip" style="font-size:1.1rem;background:var(--pk)">الحصة الثانية</span>
+  <h1>حل المتباينات الجذرية</h1>
+  <div class="big">المجال · التخلص من الجذر · اختبار القيم</div>
+  <div class="bub"><span style="--c:var(--yl)">شريط الذكريات</span><span style="--c:var(--tq)">مفهوم أساسي</span><span style="--c:var(--gr)">المثال 4</span><span style="--c:var(--vi)">أين يقع الحل؟</span><span style="--c:var(--rd)">التقويم</span></div>
+  <div class="jhome" style="margin-top:1rem;text-align:start"></div>
+ </div></div>
+</section>
+
+<section class="slide" id="mem" data-p="2" data-t="شريط الذكريات: مراجعة الحصة الأولى" data-c="var(--yl)">
+ <div class="withlb"><aside class="lb"></aside><div>
+  <div class="hd"><span class="tag" style="background:var(--or)">استراتيجية شريط الذكريات</span><h2>نتذكّر ما تعلّمناه في الحصة السابقة</h2></div>
+  <p class="note">ثلاث لقطات من أسئلة الحصة السابقة (سؤال تحصيلي 1 و 6 و 3). أجيبي، والمجموعة الأسرع والأدق تكسب النقاط.</p>
+  <div class="film">
+   <div class="frame"><span class="qno">لقطة 1 · سؤال تحصيلي 1</span><div class="mcq" data-a="C"><div class="qs" style="margin-top:.5rem">حل المعادلة <span class="k">\sqrt{x+1}=2</span></div><div class="op"><button data-k="A"><b>A</b><span class="k">-3</span></button><button data-k="B"><b>B</b><span class="k">1</span></button><button data-k="C"><b>C</b><span class="k">3</span></button><button data-k="D"><b>D</b><span class="k">5</span></button></div><div class="fb" hidden><span class="k">x+1=4\Rightarrow x=3</span></div></div></div>
+   <div class="frame"><span class="qno">لقطة 2 · سؤال تحصيلي 6</span><div class="mcq" data-a="C"><div class="qs" style="margin-top:.5rem">ما حل <span class="k">\sqrt[3]{5x}=10</span> ؟</div><div class="op"><button data-k="A"><b>A</b><span class="k">2</span></button><button data-k="B"><b>B</b><span class="k">20</span></button><button data-k="C"><b>C</b><span class="k">200</span></button><button data-k="D"><b>D</b><span class="k">1000</span></button></div><div class="fb" hidden><span class="k">5x=1000\Rightarrow x=200</span></div></div></div>
+   <div class="frame"><span class="qno">لقطة 3 · سؤال تحصيلي 3</span><div class="mcq" data-a="C"><div class="qs" style="margin-top:.5rem">حل <span class="k">\sqrt{x-1}+3=6</span></div><div class="op"><button data-k="A"><b>A</b><span class="k">3</span></button><button data-k="B"><b>B</b><span class="k">4</span></button><button data-k="C"><b>C</b><span class="k">10</span></button><button data-k="D"><b>D</b><span class="k">28</span></button></div><div class="fb" hidden><span class="k">\sqrt{x-1}=3\Rightarrow x=10</span></div></div></div>
+  </div>
+ </div></div>
+</section>
+
+<section class="slide" id="ki" data-p="2" data-t="مفهوم أساسي: حل المتباينات الجذرية" data-c="var(--tq)">
+ <div class="hd"><span class="tag" style="background:var(--tq)">مفهوم أساسي</span><h2>حل المتباينات الجذرية</h2></div>
+ <p class="big" style="margin-top:0"><b class="hl">المتباينة الجذرية</b> هي متباينة تحوي عبارات جذرية، ويكون المتغير فيها تحت الجذر. ولحل متباينة جذرية، اتبعي الخطوات الآتية:</p>
+ <div class="kst">
+  <div style="--c:var(--tq)"><b class="n">1</b>إذا كان دليل الجذر عددًا زوجيًا، فعيّني قيم المتغير التي تجعل ما تحت الجذر <b>سالبًا</b> (أي نوجد المجال).</div>
+  <div style="--c:var(--vi)"><b class="n">2</b>حلّي المتباينة جبريًا.</div>
+  <div style="--c:var(--pk)"><b class="n">3</b>حدّدي حل المتباينة من الخطوتين السابقتين، ثم اختبري القيم للتأكد من صحة الحل.</div>
+ </div>
+ <div class="box" style="margin-top:1rem;border-color:var(--yl)"><b>لماذا الخطوة 1؟</b> لأن الجذر التربيعي لعدد سالب ليس عددًا حقيقيًّا؛ فمثلًا <span class="k">\sqrt{-10}</span> غير معرّف، فلا يمكن أن يحقق أي متباينة.</div>
+</section>
+
+<section class="slide" id="e4" data-p="2" data-t="مثال 4: حل المتباينة الجذرية" data-c="var(--gr)">
+ <div class="exh"><span class="n">مثال 4</span><h2>حل المتباينة الجذرية</h2></div>
+ <div class="q">حلّي المتباينة: <span class="k">3+\sqrt{5x-10}\le8</span></div>
+ <div class="tabs" data-tabs><button class="on">الخطوتان 1 و 2</button><button>الخطوة 3: اختبار القيم</button></div>
+ <div class="pane on"><div class="steps">
+  <div class="st" style="--c:var(--tq)"><b>الخطوة 1:</b> ما تحت الجذر لا يكون سالبًا: <span class="k">5x-10\ge0\Rightarrow5x\ge10\Rightarrow x\ge2</span></div>
+  <div class="st" style="--c:var(--vi)"><b>الخطوة 2:</b> نطرح 3: <span class="k">\sqrt{5x-10}\le5</span></div>
+  <div class="st" style="--c:var(--vi)">نربّع الطرفين: <span class="k">5x-10\le25\Rightarrow5x\le35\Rightarrow x\le7</span></div>
+  <div class="st" style="--c:var(--pk)"><b>من الخطوتين:</b> حل المتباينة هو <span class="k">2\le x\le7</span></div>
+  <button class="btn g nx">الخطوة التالية</button>
+ </div>
+ <div class="nlw box" style="margin-top:.6rem"><svg id="nl4" viewBox="0 0 600 90" aria-label="خط الأعداد للحل"></svg></div>
+ </div>
+ <div class="pane">
+  <p style="margin-top:0"><b>الخطوة 3:</b> نختبر ثلاث قيم: إحداها أقل من 2، والأخرى بين 2 و 7، والثالثة أكبر من 7. اضغطي على كل عمود لكشفه.</p>
+  <table class="ttab" id="ttab"><tr><th>x = 0</th><th>x = 4</th><th>x = 9</th></tr><tr>
+   <td class="hide"><div><span class="k">3+\sqrt{5(0)-10}\overset{?}{\le}8</span><br><span class="k">3+\sqrt{-10}\le8\;✘</span><br><small>بما أن <span class="k">\sqrt{-10}</span> ليس عددًا حقيقيًّا، فالمتباينة لا تتحقق.</small></div></td>
+   <td class="hide"><div><span class="k">3+\sqrt{5(4)-10}\overset{?}{\le}8</span><br><span class="k">6.16\le8\;\checkmark</span><br><small>المتباينة تتحقق.</small></div></td>
+   <td class="hide"><div><span class="k">3+\sqrt{5(9)-10}\overset{?}{\le}8</span><br><span class="k">8.92\le8\;✘</span><br><small>بما أن <span class="k">8.92\not\le8</span> فالمتباينة لا تتحقق.</small></div></td>
+  </tr></table>
+  <div class="tst" style="margin-top:.8rem">
+   <div><svg class="gph" id="g4" aria-label="تمثيل y = 3 + الجذر"></svg></div>
+   <div>
+    <div class="sl"><label for="tx">جرّبي أي قيمة <span class="k">x</span>:</label><input type="range" id="tx" min="-2" max="12" step="0.5" value="4"></div>
+    <div class="tv2" id="tvo"></div>
+    <p class="note">النقطة الخضراء تحت الخط <span class="k">y=8</span> تعني أن المتباينة متحققة.</p>
+   </div>
+  </div>
+  <div class="ans">تم التحقق من حل المتباينة. والقيم التي تقع في الفترة <span class="k">2\le x\le7</span> فقط هي التي تحقق المتباينة.</div>
+ </div>
+</section>
+
+<section class="slide" id="r4" data-p="2" data-t="سؤال معالجة: سؤالا تحصيلي 4 و 2" data-c="var(--or)">
+ <div class="hd"><span class="tag" style="background:var(--or)">سؤال معالجة</span><h2>بعد المثال 4</h2><span class="qno">سؤال تحصيلي · رقم 4 ورقم 2</span></div>
+ <div class="cols">
+  <div class="rem mcq" data-a="A"><span class="qno">سؤال تحصيلي 4</span>
+   <div class="qs" style="margin-top:.5rem">حل المتباينة <span class="k">\sqrt{2x-1}&gt;3</span> هو …</div>
+   <div class="op"><button data-k="A"><b>A</b><span class="k">x&gt;5</span></button><button data-k="B"><b>B</b><span class="k">x&gt;2</span></button><button data-k="C"><b>C</b><span class="k">x&lt;5</span></button><button data-k="D"><b>D</b><span class="k">x&lt;2</span></button></div>
+   <div class="fb" hidden>المجال <span class="k">x\ge\tfrac12</span>، ثم <span class="k">2x-1&gt;9\Rightarrow x&gt;5</span>. الخيار B نسيان التربيع.</div>
+  </div>
+  <div class="rem mcq" data-a="B"><span class="qno">سؤال تحصيلي 2</span>
+   <div class="remwrap" style="margin-top:.5rem"><div class="qs">أي من المتباينات الآتية تمثل الشكل المقابل؟</div><svg class="gph" id="g2" style="max-width:220px" aria-label="منحنى جذر يبدأ من -4 مظلل أسفله"></svg></div>
+   <div class="op"><button data-k="A"><b>A</b><span class="k">y\ge\sqrt{x+4}</span></button><button data-k="B"><b>B</b><span class="k">y\le\sqrt{x+4}</span></button><button data-k="C"><b>C</b><span class="k">y\ge\sqrt{x-4}</span></button><button data-k="D"><b>D</b><span class="k">y\le\sqrt{x-4}</span></button></div>
+   <div class="fb" hidden>المنحنى يبدأ عند <span class="k">x=-4</span> فهو <span class="k">\sqrt{x+4}</span>، والتظليل أسفل الخط المتصل فهو <span class="k">\le</span>.</div>
+  </div>
+ </div>
+</section>
+
+<section class="slide" id="c4s" data-p="2" data-t="تحقق من فهمك 4: الجيكسو" data-c="var(--pk)">
+ <div class="withlb"><aside class="lb"></aside><div>
+  <div class="chk"><svg width="34" height="34" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="6" fill="#fff"/><path d="M6 12l4 4 8-9" stroke="#12b5a6" stroke-width="3" fill="none"/></svg><h2>تحقق من فهمك 4</h2></div>
+  <div class="strat">استراتيجية الجيكسو 🧩</div>
+  <p class="note">نصف المجموعة تحل 4A والنصف الآخر 4B، ثم تتبادل الخبيرات الشرح. الزمن 8 دقائق.</p>
+  <div class="act" data-id="c4"><div>
+   <p class="big">حُلّي كل متباينة مما يأتي: <span class="timer" data-sec="480"></span></p>
+   <div class="prob"><div><span class="lbl">4A</span><span class="k">\sqrt{2x+2}+1\ge5</span></div><div><span class="lbl">4B</span><span class="k">\sqrt{4x-4}-2&lt;4</span></div></div>
+   <button class="btn p rev" style="margin-top:.8rem">إظهار الحل</button>
+   <div class="ans" hidden><b>4A:</b> المجال <span class="k">x\ge-1</span>؛ <span class="k">\sqrt{2x+2}\ge4\Rightarrow2x+2\ge16\Rightarrow x\ge7</span>، إذن الحل <span class="k">x\ge7</span><br><b>4B:</b> المجال <span class="k">x\ge1</span>؛ <span class="k">\sqrt{4x-4}&lt;6\Rightarrow4x-4&lt;36\Rightarrow x&lt;10</span>، إذن الحل <span class="k">1\le x&lt;10</span></div>
+  </div></div>
+ </div></div>
+</section>
+
+<section class="slide" id="ib2" data-p="2" data-t="نشاط كسر الجمود: أين يقع الحل؟" data-c="var(--yl)">
+ <div class="hd"><span class="tag" style="background:var(--or)">نشاط كسر الجمود</span><h2>أين يقع الحل؟ 📍</h2></div>
+ <div class="ext">
+  <div>
+   <div class="nlq" id="nlq"></div>
+   <div class="ictl"><button class="btn y" id="nprev">السابقة</button><button class="btn p" id="nshow">اكشفي</button><button class="btn" id="nnext">التالية</button></div>
+  </div>
+  <div class="irules">
+   <h3 style="margin-top:0">طريقة اللعب</h3>
+   <ol style="margin:.4rem 0;padding-inline-start:1.3rem"><li>تظهر متباينة من تمارين «تأكد» وثلاثة خطوط أعداد.</li><li>لكل مجموعة 30 ثانية لتختار الخط الصحيح وترفع حرفه بأصابعها: إصبع (A)، إصبعان (B)، ثلاثة (C).</li><li>المجموعة المصيبة تكسب نقطة.</li></ol>
+   <p class="note">تلميح: لا تنسي المجال!</p>
+   <div class="ogs" id="ogs2"></div>
+  </div>
+ </div>
+</section>
+
+<section class="slide" id="t2s" data-p="2" data-t="التقويم الفردي والتعليم المتمايز: تأكد 13 – 20" data-c="var(--rd)">
+ <div class="withlb"><aside class="lb"></aside><div>
+  <div class="ass"><h2>التقويم الفردي · تأكد 13 – 20</h2><span class="chip" style="background:#fff;color:var(--rd)">فردي · 15 دقيقة</span></div>
+  <div class="strat">التعليم المتمايز: تبدأ كل طالبة بمستواها (الأساسي 1 نقطة، المتوسط 2، المتقدم 3)</div>
+  <div class="act" data-id="t2"><div>
+   <p>حُلّي كلَّ متباينة مما يأتي: <span class="timer" data-sec="900"></span></p>
+   <div class="dif">
+    <div class="lv" style="--c:var(--gr)"><h3>المستوى الأساسي</h3><div class="tk"><div><span class="lbl">13</span><span class="k">\sqrt{3x+4}-5\le4</span></div><div><span class="lbl">15</span><span class="k">2+\sqrt{4y-4}\le6</span></div></div></div>
+    <div class="lv" style="--c:var(--or)"><h3>المستوى المتوسط</h3><div class="tk"><div><span class="lbl">17</span><span class="k">1+\sqrt{7x-3}&gt;3</span></div><div><span class="lbl">20</span><span class="k">6-\sqrt{2y+1}&lt;3</span></div></div></div>
+    <div class="lv" style="--c:var(--pk)"><h3>المستوى المتقدم</h3><div class="tk"><div><span class="lbl">19</span><span class="k">-2+\sqrt{9-5x}\ge6</span></div></div></div>
+   </div>
+   <button class="btn r2 rev" style="margin-top:.8rem">إظهار الحلول</button>
+   <div class="ans" hidden><div class="sol">
+    <div><b>13)</b> <span class="k">-\tfrac43\le x\le\tfrac{77}{3}</span></div><div><b>15)</b> <span class="k">1\le y\le5</span></div>
+    <div><b>17)</b> <span class="k">x&gt;1</span></div><div><b>20)</b> <span class="k">y&gt;4</span></div><div><b>19)</b> <span class="k">x\le-11</span></div>
+   </div></div>
+  </div></div>
+ </div></div>
+</section>
+
+<section class="slide" id="f2s" data-p="2" data-t="التقويم الختامي للحصة الثانية" data-c="var(--rd)">
+ <div class="withlb"><aside class="lb"></aside><div>
+  <div class="ass"><h2>التقويم الختامي · الحصة الثانية</h2></div>
+  <div class="cols">
+   <div class="rem mcq" data-a="C"><span class="qno">سؤال تحصيلي · رقم 5</span>
+    <div class="qs" style="margin-top:.6rem">أيّ التالي حل المتباينة <span class="k">5+\sqrt[3]{2x+4}\le7</span> ؟</div>
+    <div class="op"><button data-k="A"><b>A</b><span class="k">x\le7</span></button><button data-k="B"><b>B</b><span class="k">x\le14</span></button><button data-k="C"><b>C</b><span class="k">x\le2</span></button><button data-k="D"><b>D</b><span class="k">-2\le x</span></button></div>
+    <div class="fb" hidden><span class="k">\sqrt[3]{2x+4}\le2\Rightarrow2x+4\le8\Rightarrow x\le2</span>. الدليل فردي، فلا قيود على المجال.</div>
+   </div>
+   <div class="box" style="border-color:var(--vi)"><span class="tag" style="background:var(--vi)">بطاقة الخروج</span>
+    <ul class="big" style="margin:.6rem 0;padding-inline-start:1.2rem">
+     <li>لماذا نحدد المجال في المتباينة <span class="k">\sqrt{2x-1}&gt;3</span> ولا نحتاجه في <span class="k">5+\sqrt[3]{2x+4}\le7</span>؟</li>
+     <li>حلّي تأكد 14: <span class="k">\sqrt{b-7}+6\le12</span></li>
+    </ul>
+    <button class="btn v rev">الحل</button>
+    <div class="ans" hidden>الدليل الزوجي لا يقبل ما تحته سالبًا، أما الفردي فيقبل.<br><b>14)</b> <span class="k">7\le b\le43</span></div>
+   </div>
+  </div>
+  <div class="act" data-id="f2" style="margin-top:1rem"><div class="box" style="border-color:var(--yl)">صوّري بطاقة الخروج وأرسليها عبر الرمز.</div></div>
+ </div></div>
+</section>
+
+<!-- ================= لوحة التعزيز ================= -->
+<style>
+.brd{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:1rem;align-items:start}
+@media(max-width:850px){.brd{grid-template-columns:1fr}}
+.podium .row{grid-template-columns:2.4rem minmax(0,1fr) auto;padding:.6rem .8rem}
+.podium .row .nm{font-size:1.1rem}.podium .row .pt{font-size:1.7rem}
+.podium .bar{grid-column:1/-1;height:.6rem;border-radius:9px;background:var(--line);overflow:hidden}
+.podium .bar i{display:block;height:100%;background:var(--gc);border-radius:9px;transition:width .4s}
+.mg .gr{display:grid;grid-template-columns:2.6rem minmax(0,1fr) 3.2rem auto;gap:.4rem;align-items:center;margin-bottom:.4rem}
+.mg input[type=text]{font-size:16px;border:3px solid var(--line);border-radius:10px;padding:.3rem .5rem;background:var(--card);width:100%}
+.mg input[type=color]{width:2.6rem;height:2.6rem;border:0;background:none;padding:0}
+.mg input[type=number]{font-size:16px;border:3px solid var(--line);border-radius:10px;padding:.3rem;width:100%;background:var(--card)}
+.mg .x{border:0;background:var(--rd);color:#fff;border-radius:10px;min-width:44px;min-height:44px;cursor:pointer;font-weight:900}
+.fld{display:grid;gap:.3rem;margin-top:.8rem}
+.fld input{font-size:16px;border:3px solid var(--line);border-radius:12px;padding:.45rem;direction:ltr;background:var(--card)}
+</style>
+<section class="slide" id="board" data-p="0" data-t="لوحة التعزيز والمجموعات" data-c="var(--yl)">
+ <div class="hd"><span class="tag" style="background:var(--or)">لوحة التعزيز</span><h2>لوحة الصدارة والمجموعات</h2></div>
+ <div class="brd">
+  <div class="lb podium" id="podium" style="position:static"></div>
+  <div class="box"><h3>نجمات الطالبات <small class="note">(تُحسب تلقائيًا من الحلول المرسلة)</small></h3><div id="stl"></div></div>
+  <div class="box mg">
+   <h3>إدارة المجموعات</h3>
+   <div id="mgl"></div>
+   <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.5rem"><button class="btn g" id="addg">+ إضافة مجموعة</button><button class="btn y" id="zero">تصفير لوحة الصدارة</button><button class="btn r2" id="newl">درس جديد</button></div>
+   <p class="note" style="margin-top:.6rem"><b>تصفير لوحة الصدارة:</b> يبدأ النقاط من الصفر مع بقاء الباركودات. <b>درس جديد:</b> يصفّر كل شيء ويغيّر الباركودات.</p>
+  </div>
+ </div>
+</section>
+
+<!-- نافذة -->
+<style>
+.dlg{position:fixed;inset:0;background:#0009;display:none;place-items:center;z-index:50;padding:1rem}
+.dlg.on{display:grid}
+.dlg .in{background:var(--card);border-radius:24px;padding:1.2rem;max-width:min(92vw,40rem);text-align:center}
+.dlg.wide .in{max-width:min(96vw,1200px);max-height:92vh;overflow:auto}
+.galg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr));gap:.8rem;text-align:start}
+.gc{border:4px solid var(--line);border-radius:18px;padding:.6rem;background:var(--bg);display:flex;flex-direction:column;gap:.4rem}
+.gc.ok{border-color:var(--gr);background:light-dark(#e3ffef,#123b24)}
+.gc .gh{display:flex;justify-content:space-between;gap:.4rem;flex-wrap:wrap}.gc img{width:100%;border-radius:12px;max-height:16rem;object-fit:contain;background:#fff}.gc p{margin:0;white-space:pre-wrap}
+.live{margin-top:.6rem;border-top:3px dashed var(--line);padding-top:.5rem}.live h4{margin:0 0 .4rem;font-size:.95rem;display:flex;justify-content:space-between}
+.lv1{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 .4rem;padding:.25rem .5rem;border-radius:10px;background:light-dark(#f4f1fb,#2a2640);margin-bottom:.25rem;font-size:.85rem}
+.lv1 small{grid-column:1;color:var(--mute);font-size:.7rem}.lv1 b{grid-row:1/3;grid-column:2;align-self:center}.lv1.ok{background:light-dark(#dcffe9,#123b24)}
+.cnt2{margin:.3rem 0;font-weight:700}
+table.t td:empty{height:1.7em;min-width:3.5em}
+.c2a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:1.2rem;align-items:start}@media(max-width:800px){.c2a{grid-template-columns:1fr}}
+.goalbar{display:none;flex-basis:100%;gap:.4rem 1.2rem;flex-wrap:wrap;align-items:center;background:light-dark(#eafff4,#12301f);border:3px solid var(--gr);border-radius:14px;padding:.2rem .9rem;font-size:.9rem}body.sg .goalbar{display:flex}.goalbar span::before{content:"✔ ";color:var(--gr)}
+.slide aside.lb{display:none}.withlb{display:block}.act{grid-template-columns:minmax(0,1fr)}
+.qrb{display:none}body.qo .slide.on .qrb{display:block;position:fixed;top:76px;left:12px;width:15rem;z-index:26;box-shadow:0 12px 30px #0004}
+.drw{position:fixed;top:76px;right:12px;width:min(18rem,92vw);max-height:calc(100vh - 90px);overflow:auto;z-index:26;box-shadow:0 12px 30px #0004}
+.tbb{background:var(--vi);color:#fff;padding:0 .8rem;font-size:.9rem}.tbb[aria-expanded=true]{background:var(--pk)}
+.tbb.flash{animation:blink .6s 3}
+.tbt[hidden]{display:none}.tbt{font-size:.8rem}.tbt .tv{font-size:1.25rem}
+.jcard{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1rem;align-items:center;background:var(--card);border:4px solid var(--pk);border-radius:24px;padding:.8rem 1rem;margin-top:1rem}
+.jcard .jqr{background:#fff;border-radius:14px;padding:.4rem;cursor:zoom-in;width:12rem}.jcard .jqr img,.jcard .jqr canvas{width:100%!important;height:auto!important}
+@media(max-width:600px){.jcard{grid-template-columns:1fr}}
+.waitc{text-align:center;padding:2rem 1rem}.pulse{width:4rem;height:4rem;border-radius:50%;background:var(--pk);margin:0 auto 1rem;animation:pl 1.4s infinite}
+@keyframes pl{0%{transform:scale(.7);opacity:1}100%{transform:scale(1.3);opacity:.2}}
+.golive{position:fixed;bottom:0;left:0;right:0;z-index:30;display:block;text-align:center;background:var(--rd);color:#fff;font-weight:800;padding:.6rem;text-decoration:none;font-size:1.1rem}
+.srow{display:grid;grid-template-columns:1.6rem minmax(0,1fr) auto minmax(3rem,1fr) 2rem;gap:.4rem;align-items:center;padding:.3rem 0;border-bottom:2px solid var(--line)}
+.sbar{height:.6rem;border-radius:9px;background:var(--line);overflow:hidden}.sbar i{display:block;height:100%;background:var(--pk)}
+body.stu .top,body.stu .slide,body.stu .dlg{display:none!important}
+#stu{max-width:760px;margin:auto;padding:12px 12px 60px;display:grid;gap:12px}
+.sthd{background:linear-gradient(120deg,var(--tq),var(--vi));color:#fff;border-radius:20px;padding:.7rem 1rem}.sthd h1{margin:.2rem 0 0;font-size:1.5rem}
+.stuslide .withlb,.stuslide .act{display:block}.stuslide .hd h2,.stuslide .chk h2,.stuslide .ass h2{font-size:1.3rem}
+.stform{display:grid;gap:.4rem}.stform input,.stform select,.stform textarea{font:inherit;font-size:16px;border:3px solid var(--line);border-radius:12px;padding:.55rem;background:var(--card);color:var(--ink);width:100%}
+.phl{display:inline-flex;align-items:center;justify-content:center}
+.dlg .bigqr{background:#fff;padding:1rem;border-radius:18px;display:grid;place-items:center}
+.dlg .bigqr img,.dlg .bigqr canvas{width:min(70vh,80vw)!important;height:auto!important}
+</style>
+<aside class="lb drw" id="lbg" hidden></aside>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true"><div class="in" id="dlgin"></div></div>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const NS='http://www.w3.org/2000/svg';
+/* ---------- التخزين ---------- */
+const KEY='radical-eq-hend-v1';
+const COLS=['#ff5d73','#12b5a6','#ff8a3d','#6c3fc5','#22b07d','#3d7bff','#e63956','#d49a00'];
+let S={groups:[{n:'مجموعة 1',c:COLS[0],p:0},{n:'مجموعة 2',c:COLS[1],p:0},{n:'مجموعة 3',c:COLS[2],p:0},{n:'مجموعة 4',c:COLS[3],p:0}],def:'',links:{},video:'',nums:{}};
+try{const t=JSON.parse(localStorage.getItem(KEY));if(t&&Array.isArray(t.groups))S=Object.assign(S,t);}catch(e){}
+S.nums=S.nums||{};{const old=['مجموعة الجذور','مجموعة المنحنيات','مجموعة المتباينات','مجموعة المجالات'];S.groups.forEach(g=>{const i=old.indexOf(g.n);if(i>=0)g.n='مجموعة '+(i+1)});}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+/* ---------- التنقل ---------- */
+const slides=$$('.slide');
+const order=slides.filter(s=>s.id!=='home'&&s.id!=='board');
+let cur='home';
+function show(id,push=true){
+ const s=document.getElementById(id);if(!s)return;
+ slides.forEach(x=>x.classList.toggle('on',x===s));cur=id;
+ $('#ttl').textContent=s.dataset.t||'';
+ const p=s.dataset.p;const pc=$('#pchip');
+ pc.textContent=p==='1'?'الحصة الأولى':p==='2'?'الحصة الثانية':'الدرس \u20664-7\u2069';pc.style.background=p==='2'?'var(--pk)':'var(--tq)';
+ const i=order.indexOf(s);$('#cnt').textContent=i>=0?(i+1)+' / '+order.length:'';
+ $('#goHome').style.visibility=id==='home'?'hidden':'visible';
+ if(push&&location.hash!=='#'+id)history.replaceState(null,'','#'+id);
+ renderLB();renderQRs(s);window.scrollTo(0,0);
+ document.body.classList.toggle('sg',i>order.findIndex(x=>x.id==='s3'));
+ {const has=!!$('.act',s)&&LIVE;$('#acBtn').hidden=!has;$('#tbt').hidden=!$('.act',s);if(!has){document.body.classList.remove('qo');$('#acBtn').setAttribute('aria-expanded','false')}}
+ if(typeof LIVE!=='undefined'&&LIVE){const ac=$('.act',s);if(ac&&ac.dataset.id!==OPEN)pubOpen(ac.dataset.id);drawJoin()}
+}
+function step(d){const i=order.findIndex(s=>s.id===cur);let n=i<0?(d>0?0:order.length-1):i+d;n=Math.max(0,Math.min(order.length-1,n));show(order[n].id)}
+$('#next').onclick=()=>step(1);$('#prev').onclick=()=>step(-1);$('#goHome').onclick=()=>show('home');
+document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.key==='Escape')closeDlg();if($('#dlg').classList.contains('on'))return;if(e.key==='ArrowLeft'||e.key==='PageDown')step(1);if(e.key==='ArrowRight'||e.key==='PageUp')step(-1);if(e.key==='Home')show('home')});
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)show(g.dataset.go)});
+['th1','th2'].forEach((t,k)=>{$('#'+t).innerHTML=order.filter(s=>s.dataset.p===String(k+1)).map(s=>'<button class="th" data-go="'+s.id+'" style="--c:'+(s.dataset.c||'var(--tq)')+'"><b>شريحة '+(order.indexOf(s)+1)+'</b><span>'+s.dataset.t+'</span></button>').join('')});
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h&&h!==cur)show(h,false)});
+
+/* ---------- كتابة الرياضيات كمعادلات (KaTeX) ---------- */
+const TXM={'−':'-','–':'-','≥':'\\geq ','≤':'\\leq ','≈':'\\approx ','∞':'\\infty ','π':'\\pi ','⇒':'\\Rightarrow ','↔':'\\leftrightarrow ','→':'\\to ','±':'\\pm ','½':'\\tfrac{1}{2}','²':'^{2}','{':'\\{','}':'\\}','|':'\\mid ','%':'\\%','&':'\\&','#':'\\#','_':'\\_','×':'\\times ','÷':'\\div ','·':'\\cdot ','…':'\\ldots '};
+function toTex(n){if(n.nodeType===3)return [...n.data].map(c=>TXM[c]!==undefined?TXM[c]:c).join('');if(n.nodeType!==1)return'';
+ const inner=[...n.childNodes].map(toTex).join('');const t=n.tagName;
+ if(n.classList.contains('r'))return '\\sqrt{'+inner+'}';if(t==='SUB')return '_{'+inner+'}';if(t==='SUP')return '^{'+inner+'}';if(t==='B')return '\\boldsymbol{'+inner+'}';return inner}
+function texify(el){if(!window.katex||!el||el.dataset.tx||/[؀-ۿ]/.test(el.textContent))return;
+ try{const tex=[...el.childNodes].map(toTex).join('');const html=katex.renderToString(tex,{throwOnError:true,strict:false});el.innerHTML=html;el.dataset.tx='1'}catch(e){}}
+function texAll(root){(root||document).querySelectorAll('.m').forEach(m=>{if(m.id||m.classList.length>1)return;texify(m)})}
+/* ---------- عناصر عامة ---------- */
+document.addEventListener('click',e=>{
+ const r=e.target.closest('.rev');if(r){const a=r.nextElementSibling;if(a){a.hidden=!a.hidden;r.classList.toggle('y');}}
+ const f=e.target.closest('.flip');if(f)f.classList.toggle('o');
+ const n=e.target.closest('.nx');if(n){const st=$$('.st:not(.on)',n.parentElement);if(st[0])st[0].classList.add('on');if(st.length<=1)n.textContent='تمّ ✓';}
+ const rd=e.target.closest('[data-rand]');if(rd){$('.rn',rd).textContent=1+Math.floor(Math.random()*+rd.dataset.rand)}
+ const qb=e.target.closest('.mcq .op button');if(qb){const m=qb.closest('.mcq');const ok=qb.dataset.k===m.dataset.a;qb.classList.add(ok?'ok':'no');if(ok){$$('button',m).forEach(b=>b.disabled=true);const fb=$('.fb',m);if(fb)fb.hidden=false;const ag=m.parentElement.querySelector('.ansg');if(ag)ag.hidden=false;}}
+ const tb=e.target.closest('[data-tabs] button');if(tb){const w=tb.parentElement;const bs=$$('button',w);const i=bs.indexOf(tb);bs.forEach((b,j)=>b.classList.toggle('on',i===j));let p=w.nextElementSibling,j=0;while(p&&p.classList.contains('pane')){p.classList.toggle('on',j===i);p=p.nextElementSibling;j++}}
+});
+
+/* ---------- المؤقت ---------- */
+$$('.timer').forEach(t=>{let left=+t.dataset.sec,id=null;t.innerHTML='المؤقت <span class="tv"></span><button>تشغيل</button><button>إعادة</button>';const v=$('.tv',t),[b1,b2]=$$('button',t);
+ const fmt=()=>{v.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0')};fmt();
+ b1.onclick=()=>{if(id){clearInterval(id);id=null;b1.textContent='تشغيل';return}b1.textContent='إيقاف';id=setInterval(()=>{left--;fmt();if(left<=0){clearInterval(id);id=null;b1.textContent='تشغيل';t.classList.add('done')}},1000)};
+ b2.onclick=()=>{clearInterval(id);id=null;left=+t.dataset.sec;b1.textContent='تشغيل';t.classList.remove('done');fmt()}});
+
+/* ---------- الرسم البياني ---------- */
+function mk(tag,at,par){const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);if(par)par.appendChild(e);return e}
+function graph(svg,c,opt={}){
+ const W=400,H=400,P=30;svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.innerHTML='';
+ const [x1,x2]=c.xr,[y1,y2]=c.yr,ys=c.ys||1;
+ const sx=x=>P+(x-x1)/(x2-x1)*(W-2*P),sy=y=>H-P-(y-y1)/(y2-y1)*(H-2*P);
+ const dk=matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.dataset.theme!=='light'||document.documentElement.dataset.theme==='dark';
+ const gc=dk?'#3a3654':'#dde7f0',ac=dk?'#f6f3ff':'#1d1a2c';
+ const id='c'+Math.random().toString(36).slice(2,8);
+ const df=mk('defs',{},svg);const cp=mk('clipPath',{id},df);mk('rect',{x:P,y:P,width:W-2*P,height:H-2*P},cp);
+ const mkid='m'+id;const mm=mk('marker',{id:mkid,viewBox:'0 0 10 10',refX:5,refY:5,markerWidth:5,markerHeight:5,orient:'auto-start-reverse'},df);mk('path',{d:'M0 0L10 5L0 10z',fill:'#1e74ff'},mm);
+ const lx=(x2-x1)>14?2:1,ly=((y2-y1)/ys)>14?2*ys:ys;
+ for(let x=Math.ceil(x1);x<=x2;x++)mk('line',{x1:sx(x),x2:sx(x),y1:P,y2:H-P,stroke:gc,'stroke-width':1},svg);
+ for(let y=Math.ceil(y1/ys)*ys;y<=y2;y+=ys)mk('line',{x1:P,x2:W-P,y1:sy(y),y2:sy(y),stroke:gc,'stroke-width':1},svg);
+ const ax=Math.min(Math.max(0,x1),x2),ay=Math.min(Math.max(0,y1),y2);
+ mk('line',{x1:P-6,x2:W-P+6,y1:sy(ay),y2:sy(ay),stroke:ac,'stroke-width':2.2},svg);mk('line',{x1:sx(ax),x2:sx(ax),y1:H-P+6,y2:P-6,stroke:ac,'stroke-width':2.2},svg);
+ const tx=(t,x,y,a,s=13,col=ac,w=500)=>{const e=mk('text',{x,y,'text-anchor':a,'font-size':s,fill:col,'font-family':'STIX Two Text,serif','font-weight':w},svg);e.textContent=t;return e};
+ for(let x=Math.ceil(x1/lx)*lx;x<=x2;x+=lx)if(x!==ax)tx(String(x).replace('-','−'),sx(x),sy(ay)+15,'middle',12);
+ for(let y=Math.ceil(y1/ly)*ly;y<=y2;y+=ly)if(y!==ay)tx(String(y).replace('-','−'),sx(ax)-5,sy(y)+4,'end',12);
+ tx(c.xl||'x',W-P+4,sy(ay)-6,'end',15,ac,700);tx(c.yl||'y',sx(ax)+6,P+2,'start',15,ac,700);
+ const f=x=>c.a*Math.sqrt(Math.max(0,c.b*x+c.c))+c.k,x0=-c.c/c.b,xe=c.xe!=null?c.xe:x2+1;
+ const pts=[];const N=180;for(let i=0;i<=N;i++){const x=x0+(Math.min(xe,x2+1)-x0)*(i/N)**2;pts.push([sx(x),sy(f(x))])}
+ const g=mk('g',{'clip-path':'url(#'+id+')'},svg);
+ if(c.dom){mk('rect',{x:sx(x0),y:P,width:W-P-sx(x0),height:H-2*P,fill:'#ffc21a','fill-opacity':.18},g);mk('line',{x1:sx(x0),x2:sx(x0),y1:P,y2:H-P,stroke:'#ff6a1f','stroke-width':3,'stroke-dasharray':'4 5'},g);tx('x ≥ '+String(x0).replace('-','−'),sx(x0)+6,H-P-8,'start',16,'#ff6a1f',700)}
+ if(c.in&&!c.noShade){const up=c.in[0]==='g';const yb=up?P-50:H-P+50;
+  mk('path',{d:'M'+pts.map(p=>p.join(' ')).join('L')+'L'+sx(x2+1)+' '+yb+'L'+sx(x0)+' '+yb+'Z',fill:'#7a3ff0','fill-opacity':.22},g)}
+ const strict=c.in==='lt'||c.in==='gt';
+ const pa={d:'M'+pts.map(p=>p.join(' ')).join('L'),fill:'none',stroke:'#1e74ff','stroke-width':4,'stroke-linecap':'round'};
+ if(strict)pa['stroke-dasharray']='10 8';if(c.xe==null)pa['marker-end']='url(#'+mkid+')';
+ if(!c.noCurve){mk('path',pa,g);
+ mk('circle',{cx:sx(x0),cy:sy(c.k),r:6.5,fill:strict?(dk?'#211e33':'#fff'):'#1e74ff',stroke:'#1e74ff','stroke-width':3},svg);
+ }
+ if(c.xe!=null)mk('circle',{cx:sx(c.xe),cy:sy(f(c.xe)),r:6,fill:'#1e74ff'},svg);
+ (c.pts||[]).forEach(p=>{mk('circle',{cx:sx(p[0]),cy:sy(p[1]),r:7,fill:'#e8157f',stroke:'#fff','stroke-width':2},svg);tx('('+p[0]+', '+String(p[1]).replace('-','−')+')',sx(p[0])+9,sy(p[1])-9,'start',14,'#e8157f',700)});
+ if(c.lab){const L=tx(c.lab,W-P-6,P+18,'end',16,'#1e74ff',700);L.setAttribute('direction','ltr')}
+ return {sx,sy,f,x0,P,W,H,x1,x2,y1,y2,clip:id};
+}
+const renderG=root=>$$('svg.gph[data-g]',root).forEach(s=>{try{graph(s,JSON.parse(s.dataset.g))}catch(e){}});
+renderG(document);
+
+/* ---------- الترابط الرأسي ---------- */
+{const L=[['4-1','العمليات على الدوال','جمع الدوال وطرحها وضربها وقسمتها، وتركيب دالتين.','var(--gr)'],['4-2','العلاقات والدوال العكسية','إيجاد الدالة العكسية والتحقق منها بالتركيب.','var(--gr)'],['4-3','دوال ومتباينات الجذر التربيعي','تمثيل دوال الجذر التربيعي ومتبايناتها بيانيًا وتحديد مجالها.','var(--gr)'],['4-4','الجذر النوني','تبسيط الجذور النونية وإيجاد قيمها.','var(--gr)'],['4-5','العمليات على العبارات الجذرية','تبسيط العبارات الجذرية وجمعها وطرحها وضربها وقسمتها.','var(--gr)'],['4-6','الأسس النسبية','كتابة العبارات بالأسس النسبية وتحويلها إلى صورة جذرية، مثل '+'(6x−3)^(1/3).','var(--gr)'],['4-7','حل المعادلات والمتباينات الجذرية','حل معادلات ومتباينات تحتوي جذورًا، والتحقق من الحلول الدخيلة. (درس اليوم)','var(--pk)']];
+ const vl=$('#vlist');vl.innerHTML=L.map((l,i)=>'<button class="vbtn'+(i===6?' now':'')+'" style="--c:'+l[3]+'">'+l[0]+'</button>').join('');
+ $$('.vbtn',vl).forEach((b,i)=>b.onclick=()=>{$$('.vbtn',vl).forEach(x=>x.classList.remove('sel'));b.classList.add('sel');const l=L[i];const k=$('#vcard');k.style.borderColor=l[3];
+  k.innerHTML='<span class="chip" style="background:'+l[3]+'">'+(i<6?'درس سابق':'درسنا اليوم')+'</span><h3 style="margin-top:.4rem">الدرس \u2066'+l[0]+'\u2069: '+l[1]+'</h3><p><b>الفكرة الأساسية:</b> '+l[2]+'</p>'+(i===2?'<p class="note">نحتاج تحديد المجال في حل المتباينات الجذرية.</p>':i===5?'<p class="note">نحتاج الأسس النسبية في المثالين 2 و 3.</p>':'')});}
+
+/* ---------- رياضيات LaTeX مباشرة ---------- */
+function kAll(root){(root||document).querySelectorAll('.k').forEach(el=>{if(el.dataset.kx||!window.katex)return;try{el.innerHTML=katex.renderToString(el.textContent,{throwOnError:false,strict:false});el.dataset.kx='1'}catch(e){}})}
+const K=t=>'<span class="k">'+esc(t)+'</span>';
+
+
+/* ---------- لماذا؟ القفزة وزمن التحليق ---------- */
+{const svg=$('#jsvg');if(svg){const G=270,PX=12.5;const hs=$('#jh');
+ const base='<rect x="0" y="'+G+'" width="400" height="30" fill="#ffb98a"/><line x1="0" y1="'+G+'" x2="400" y2="'+G+'" stroke="#ff8a3d" stroke-width="4"/>'+
+  '<rect x="340" y="30" width="8" height="240" fill="#6c3fc5"/><rect x="300" y="40" width="48" height="34" fill="#fff" stroke="#6c3fc5" stroke-width="3"/><path d="M296 78h40" stroke="#ff5d73" stroke-width="5"/><path d="M300 80l6 26M312 80l4 26M324 80l-2 26M334 80l-6 26" stroke="#ff5d73aa" stroke-width="2"/>';
+ let y=0,anim=null;const ruler=h=>'<line x1="40" y1="'+G+'" x2="40" y2="'+(G-h*PX)+'" stroke="#12b5a6" stroke-width="3" stroke-dasharray="6 5"/><path d="M32 '+(G-h*PX)+'h16" stroke="#12b5a6" stroke-width="3"/><text x="52" y="'+(G-h*PX/2)+'" fill="#12b5a6" font-size="16" font-family="serif" font-style="italic">h</text>';
+ const fig=lift=>{const fy=G-lift*PX;return '<g transform="translate(150,'+fy+')"><circle cx="0" cy="-92" r="15" fill="#6c3fc5"/><path d="M0-76V-30" stroke="#ff5d73" stroke-width="16" stroke-linecap="round"/><path d="M0-66L24-104M0-66L-22-98" stroke="#6c3fc5" stroke-width="7" stroke-linecap="round"/><path d="M0-30L-14 0M0-30L14 0" stroke="#2b1a4f" stroke-width="8" stroke-linecap="round"/><circle cx="30" cy="-114" r="12" fill="#ff8a3d" stroke="#2b1a4f" stroke-width="2"/></g>'};
+ const draw=()=>{const h=+hs.value;svg.innerHTML=base+ruler(h)+fig(y);$('#jhv').innerHTML='';$('#jhv').textContent=h.toFixed(2)+' ft';$('#jtv').textContent=(0.5*Math.sqrt(h)).toFixed(2)+' s'};
+ hs.oninput=()=>{cancelAnimationFrame(anim);y=0;draw()};
+ $('#jgo').onclick=()=>{const h=+hs.value,T=0.5*Math.sqrt(h)*1000*1.6;const t0=performance.now();cancelAnimationFrame(anim);
+  const f=n=>{const p=Math.min(1,(n-t0)/T);y=4*h*p*(1-p);draw();if(p<1)anim=requestAnimationFrame(f);else{y=0;draw()}};anim=requestAnimationFrame(f)};
+ draw()}}
+
+/* ---------- ميزان المعادلة ---------- */
+{const svg=$('#balsvg');if(svg){const ST=[
+ ['\\sqrt{x+2}+4','7','<b>المعادلة:</b> '+K('\\sqrt{x+2}+4=7')+' والكفتان متوازنتان.'],
+ ['\\sqrt{x+2}','3','<b>الخطوة 1:</b> نجعل الجذر وحده، فنطرح 4 من <b>الكفتين</b>.'],
+ ['x+2','9','<b>الخطوة 2:</b> الدليل 2، فنربّع <b>الكفتين</b>: '+K('3^2=9')],
+ ['x','7','<b>الخطوة 3:</b> نطرح 2 من الكفتين: '+K('x=7')],
+ ['x=7','✓','<b>التحقق:</b> '+K('\\sqrt{7+2}+4=3+4=7\\;\\checkmark')+' الميزان بقي متوازنًا.']];
+ let i=0;
+ const pan=(cx,t)=>'<foreignObject x="'+(cx-95)+'" y="120" width="190" height="46"><div xmlns="http://www.w3.org/1999/xhtml" style="text-align:center;font-size:19px;color:#fff;direction:ltr">'+K(t)+'</div></foreignObject>';
+ const draw=tilt=>{const s=ST[i];svg.setAttribute('viewBox','-10 0 440 250');svg.innerHTML='<path d="M170 240h80l-14-18h-52z" fill="#ffbe3d"/><rect x="200" y="40" width="20" height="186" rx="8" fill="#ffbe3d"/>'+
+  '<g style="transition:transform .45s;transform-origin:210px 50px;transform:rotate('+(tilt||0)+'deg)"><rect x="40" y="44" width="340" height="12" rx="6" fill="#6c3fc5"/>'+
+  '<path d="M90 56 0 120M90 56 180 120M330 56 240 120M330 56 420 120" stroke="#6c3fc5aa" stroke-width="3"/>'+
+  '<path d="M-5 120h190a95 42 0 0 1-190 0z" fill="#12b5a6"/><path d="M235 120h190a95 42 0 0 1-190 0z" fill="#ff5d73"/>'+pan(90,s[0])+pan(330,s[1])+'</g><circle cx="210" cy="50" r="12" fill="#ff8a3d" stroke="#fff" stroke-width="4"/>';
+  kAll(svg);$('#balt').innerHTML=s[2];kAll($('#balt'));$('#balnx').disabled=i>=ST.length-1};
+ $('#balnx').onclick=()=>{if(i>=ST.length-1)return;i++;draw(i<4?-9:0);setTimeout(()=>draw(0),480)};
+ $('#balrs').onclick=()=>{i=0;draw(0)};draw(0)}}
+
+/* ---------- نقاط المجموعات في الألعاب ---------- */
+const ogsFill=id=>{const o=$('#'+id);if(o)o.innerHTML='<b style="width:100%">أصابت؟ أضيفي نقطة:</b>'+S.groups.map((g,i)=>'<button data-pt="'+i+'" data-d="1" style="background:'+esc(g.c)+'">+1 '+esc(g.n)+'</button>').join('')};
+ogsFill('ogs1');ogsFill('ogs2');
+
+/* ---------- كسر الجمود 1: حقيقي أم دخيل ---------- */
+{const c=$('#ecard');if(c){const R=[
+ ['\\sqrt{x+1}=2','x=3',1,'\\sqrt{3+1}=\\sqrt4=2\\;\\checkmark','سؤال تحصيلي 1'],
+ ['\\sqrt{x-12}=2-\\sqrt x','x=16',0,'\\sqrt{4}=2\\;,\\;2-\\sqrt{16}=-2\\;\\Rightarrow\\;2\\ne-2','مثال 1b'],
+ ['8-\\sqrt{x+12}=3','x=13',1,'8-\\sqrt{25}=8-5=3\\;\\checkmark','تأكد 3'],
+ ['\\sqrt{x+15}=5+\\sqrt x','x=1',0,'\\sqrt{16}=4\\;,\\;5+\\sqrt1=6\\;\\Rightarrow\\;4\\ne6','تحقق 1B'],
+ ['(3n+2)^{\\frac13}+1=0','n=-1',1,'(-1)^{\\frac13}+1=-1+1=0\\;\\checkmark','تحقق 2A'],
+ ['2+4z^{\\frac12}=0','z=\\tfrac14',0,'2+4\\cdot\\tfrac12=4\\ne0','تأكد 8'],
+ ['\\sqrt{2t-7}=\\sqrt{t+2}','t=9',1,'\\sqrt{11}=\\sqrt{11}\\;\\checkmark','تأكد 10']];
+ let k=0;const paint=(rv)=>{const r=R[k];c.innerHTML='<div class="qn">البطاقة '+(k+1)+' من '+R.length+' · <small>'+r[4]+'</small></div><div class="eq">'+K(r[0])+'</div><div>حصلت طالبة على</div><span class="cand">'+K(r[1])+'</span>'+(rv?'<div class="res '+(r[2]?'t':'f')+'">'+K(r[3])+'<br><b>'+(r[2]?'✔ حل حقيقي':'✘ حل دخيل، نستبعده')+'</b></div>':'');kAll(c)};
+ $('#eshow').onclick=()=>paint(1);$('#enext').onclick=()=>{k=(k+1)%R.length;paint(0)};$('#eprev').onclick=()=>{k=(k-1+R.length)%R.length;paint(0)};paint(0)}}
+
+/* ---------- خط الأعداد ---------- */
+function numLine(mn,mx,lo,hi,ticks){const W=600,L=30,Rr=570,Y=40;const X=v=>L+(v-mn)/(mx-mn)*(Rr-L);
+ let s='<line x1="10" y1="'+Y+'" x2="590" y2="'+Y+'" stroke="currentColor" stroke-width="2.5"/><path d="M590 '+Y+'l-10-6v12zM10 '+Y+'l10-6v12z" fill="currentColor"/>';
+ (ticks||[]).forEach(t=>{s+='<line x1="'+X(t)+'" y1="'+(Y-6)+'" x2="'+X(t)+'" y2="'+(Y+6)+'" stroke="currentColor" stroke-width="2"/><text x="'+X(t)+'" y="'+(Y+26)+'" text-anchor="middle" font-size="17" fill="currentColor" font-family="serif">'+String(t).replace('-','−')+'</text>'});
+ const a=lo?X(lo[0]):12,b=hi?X(hi[0]):588,col='#6c3fc5';
+ s+='<line x1="'+a+'" y1="'+Y+'" x2="'+b+'" y2="'+Y+'" stroke="'+col+'" stroke-width="9" stroke-linecap="round"/>';
+ if(!lo)s+='<path d="M8 '+Y+'l16-11v22z" fill="'+col+'"/>';if(!hi)s+='<path d="M592 '+Y+'l-16-11v22z" fill="'+col+'"/>';
+ [lo,hi].forEach(e=>{if(!e)return;const x=X(e[0]);s+='<circle cx="'+x+'" cy="'+Y+'" r="9" fill="'+(e[1]?col:'#fff')+'" stroke="'+col+'" stroke-width="4"/><text x="'+x+'" y="'+(Y-16)+'" text-anchor="middle" font-size="19" font-weight="700" fill="#ff5d73" font-family="serif">'+(e[2]||String(e[0]).replace('-','−'))+'</text>'});
+ return '<svg viewBox="0 0 '+W+' 80" style="color:var(--ink)">'+s+'</svg>'}
+{const n=$('#nl4');if(n)n.outerHTML=numLine(0,10,[2,1],[7,1],[0,1,3,4,5,6,8,9,10]).replace('<svg','<svg id="nl4"')}
+
+/* ---------- كسر الجمود 2: أين يقع الحل ---------- */
+{const q=$('#nlq');if(q){const R=[
+ ['\\sqrt{b-7}+6\\le12','تأكد 14',[0,50],[[[7,1],[43,1]],[null,[43,1]],[[43,1],null]],0,'المجال '+K('b\\ge7')+'، و'+K('\\sqrt{b-7}\\le6\\Rightarrow b\\le43')+'، إذن '+K('7\\le b\\le43')],
+ ['\\sqrt{3a+3}-1\\le2','تأكد 16',[-4,5],[[null,[2,1]],[[-1,1],[2,1]],[[-1,1],null]],1,'المجال '+K('a\\ge-1')+'، و'+K('3a+3\\le9\\Rightarrow a\\le2')+'، إذن '+K('-1\\le a\\le2')],
+ ['1+\\sqrt{7x-3}>3','تأكد 17',[-2,5],[[[1,0],null],[[0.43,1,'3/7'],[1,0]],[[1,1],null]],0,K('\\sqrt{7x-3}>2\\Rightarrow7x-3>4\\Rightarrow x>1')+' (الدائرة مفرغة لأن المتباينة > )'],
+ ['6-\\sqrt{2y+1}<3','تأكد 20',[-2,8],[[[-0.5,1,'−1/2'],[4,0]],[[4,0],null],[[-0.5,1,'−1/2'],[4,1]]],1,K('-\\sqrt{2y+1}<-3\\Rightarrow\\sqrt{2y+1}>3\\Rightarrow y>4')+' (انتبهي لقلب الإشارة عند الضرب في −1)'],
+ ['-2+\\sqrt{9-5x}\\ge6','تأكد 19',[-15,4],[[[-11,1],null],[[-11,1],[1.8,1,'9/5']],[null,[-11,1]]],2,'المجال '+K('x\\le\\tfrac95')+'، و'+K('9-5x\\ge64\\Rightarrow x\\le-11')]];
+ let k=0;const L='ABC';
+ const paint=()=>{const r=R[k];q.classList.remove('rev');const [mn,mx]=r[2];const tk=[];const st=(mx-mn)>20?10:1;for(let t=Math.ceil(mn/st)*st;t<=mx;t+=st)tk.push(t);
+  q.innerHTML='<div class="qn">الجولة '+(k+1)+' من '+R.length+' · '+r[1]+'</div><div class="eq">'+K(r[0])+'</div><div class="nlo">'+r[3].map((o,i)=>'<div class="'+(i===r[4]?'ok':'')+'"><b>'+L[i]+'</b>'+numLine(mn,mx,o[0],o[1],tk.filter(t=>!(o[0]&&Math.abs(t-o[0][0])<st*.6)&&!(o[1]&&Math.abs(t-o[1][0])<st*.6)))+'</div>').join('')+'</div><div class="why">✔ <b>الإجابة '+L[r[4]]+':</b> '+r[5]+'</div>';kAll(q)};
+ $('#nshow').onclick=()=>q.classList.add('rev');$('#nnext').onclick=()=>{k=(k+1)%R.length;paint()};$('#nprev').onclick=()=>{k=(k-1+R.length)%R.length;paint()};paint()}}
+
+/* ---------- مثال 4: جدول الاختبار ومختبر القيم ---------- */
+document.addEventListener('click',e=>{const td=e.target.closest('.ttab td.hide');if(td)td.classList.remove('hide')});
+{const sv=$('#g4');if(sv){const g=graph(sv,{xr:[-1,11],yr:[-1,11],a:1,b:5,c:-10,k:3});
+ mk('line',{x1:g.P,x2:g.W-g.P,y1:g.sy(8),y2:g.sy(8),stroke:'#ff5d73','stroke-width':3,'stroke-dasharray':'8 6'},sv);
+ const lt=mk('text',{x:g.W-g.P-4,y:g.sy(8)-8,'text-anchor':'end','font-size':16,fill:'#ff5d73','font-family':'serif','font-weight':700},sv);lt.textContent='y = 8';
+ mk('rect',{x:g.sx(2),y:g.sy(11),width:g.sx(7)-g.sx(2),height:g.sy(-1)-g.sy(11),fill:'#22b07d','fill-opacity':.12},sv);
+ const dot=mk('circle',{r:9,stroke:'#fff','stroke-width':3},sv);const vl=mk('line',{stroke:'#6c3fc5','stroke-width':2,'stroke-dasharray':'4 4'},sv);
+ const sl=$('#tx'),out=$('#tvo');
+ const upd=()=>{const x=+sl.value,u=5*x-10;vl.setAttribute('x1',g.sx(x));vl.setAttribute('x2',g.sx(x));vl.setAttribute('y1',g.P);vl.setAttribute('y2',g.H-g.P);
+  if(u<0){dot.setAttribute('visibility','hidden');out.className='tv2 no';out.innerHTML=K('x='+x)+'<br>'+K('3+\\sqrt{'+u+'}')+' <b>ليس عددًا حقيقيًّا ✘</b>';kAll(out);return}
+  const y=3+Math.sqrt(u),ok=y<=8+1e-9;dot.setAttribute('visibility','visible');dot.setAttribute('cx',g.sx(x));dot.setAttribute('cy',g.sy(Math.min(y,11)));dot.setAttribute('fill',ok?'#22b07d':'#ff5d73');
+  out.className='tv2 '+(ok?'ok':'no');out.innerHTML=K('x='+x)+'<br>'+K('3+\\sqrt{'+u+'}\\approx'+y.toFixed(2)+(ok?'\\le8\\;\\checkmark':'\\not\\le8'))+' <b>'+(ok?'تتحقق':'لا تتحقق')+'</b>';kAll(out)};
+ sl.oninput=upd;upd()}}
+{const sv=$('#g2');if(sv)graph(sv,{xr:[-5,5],yr:[-4,4],a:1,b:1,c:4,k:0,in:'le'})}
+
+/* ---------- الاستقبال المباشر للحلول (بدون حسابات) ---------- */
+const SITE='https://math2-eta.vercel.app/jathr-4-7/';
+const prm=new URLSearchParams(location.search),ANS=!!(prm.get('a')||prm.get('j'));
+const NT='https://ntfy.sh/',topic=s=>'jx47v1-Rb7Qm4Tz9-'+s,ctrl=s=>'jx47c-Rb7Qm4Tz9-'+s;
+const JOINED=new Map();let OPEN=null;
+const joinUrl=()=>SITE+'?j='+S.sess+'&g='+S.groups.length;
+const ALN='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789';
+const rnd=(n,al)=>{al=al||'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';for(const x of crypto.getRandomValues(new Uint32Array(n)))s+=al[x%al.length];return s};
+const b64e=s=>btoa(unescape(encodeURIComponent(s))),b64d=s=>decodeURIComponent(escape(atob(s)));
+const ACTS={};$$('.act').forEach(a=>{ACTS[a.dataset.id]=a.closest('.slide').dataset.t});
+if(!S.sess)S.sess=rnd(6);S.marks=S.marks||{};S.closed=S.closed||{};S.zt=S.zt||0;if(!ANS)save();
+const actUrl=id=>{let u=SITE+'?a='+id+'&s='+S.sess+'&g='+S.groups.length;if(id==='d2')u+='&n='+[0,1,2,3].map(i=>encodeURIComponent((S.nums[i]||String(i+1)).slice(0,4))).join(',');return u};
+let SUBS=[],ES=null,ESS='',GAL=null;const RAW=new Map();
+function setNet(ok){const n=$('#net');if(n){n.textContent=ok?'● متصل: الحلول تصل مباشرة':'● غير متصل';n.style.color=ok?'var(--gr)':'var(--rd)'}}
+function connect(){if(ANS)return;if(ES&&ESS===S.sess)return;if(ES)ES.close();ESS=S.sess;RAW.clear();SUBS=[];JOINED.clear();
+ if(!window.EventSource){setNet(false);return}
+ try{ES=new EventSource(NT+topic(S.sess)+'/sse?since=all')}catch(e){setNet(false);return}
+ ES.onopen=()=>setNet(true);ES.onerror=()=>setNet(false);
+ ES.onmessage=e=>{let o;try{o=JSON.parse(e.data)}catch(x){return}
+  if(o.event!=='message'||RAW.has(o.id)||typeof o.message!=='string'||!o.message.startsWith('J47:'))return;
+  let m;try{m=JSON.parse(b64d(o.message.slice(4)))}catch(x){return}
+  if(m&&m.s===S.sess&&m.k==='join'&&typeof m.d==='string'){JOINED.set(m.d,{n:String(m.n||'').slice(0,40),g:Number.isInteger(m.g)?m.g:-1});drawJoin();return}
+  if(!m||m.s!==S.sess||!ACTS[m.a]||typeof m.d!=='string'||!/^[A-Za-z0-9]{4,24}$/.test(m.d))return;
+  const url=o.attachment&&typeof o.attachment.url==='string'&&o.attachment.url.startsWith('https://ntfy.sh/')?o.attachment.url:null;
+  RAW.set(o.id,{a:m.a,d:m.d,n:String(m.n||'طالبة').slice(0,40),g:Number.isInteger(m.g)?m.g:-1,no:String(m.no||'').slice(0,4),txt:String(m.txt||'').slice(0,600),url,t:(+o.time||0)*1000});
+  clearTimeout(connect.h);connect.h=setTimeout(rebuild,150)}}
+function rebuild(){const first=new Map();[...RAW.values()].sort((a,b)=>a.t-b.t).forEach(m=>{const ca=S.closed[m.a];if(ca&&m.t>ca+3000)return;const k=m.a+'|'+m.d;if(!first.has(k))first.set(k,m)});
+ const before=SUBS.length;SUBS=[...first.values()];const last=SUBS.length>before?SUBS.slice().sort((a,b)=>b.t-a.t)[0]:null;if(last&&$('#lbg').hidden){const b=$('#lbBtn');b.classList.remove('flash');void b.offsetWidth;b.classList.add('flash')}renderLB(last&&last.g>=0?last.g:undefined);drawAct();if(GAL)openGal(GAL)}
+const pts=x=>x.t<S.zt?0:1+(S.marks[x.a+'|'+x.d]?1:0);
+const autoG=i=>SUBS.filter(x=>x.g===i).reduce((s,x)=>s+pts(x),0);
+function students(list){const m={};(list||SUBS).forEach(x=>{const o=m[x.d]=m[x.d]||{n:x.n,g:x.g,p:0,c:0};o.n=x.n;if(x.g>=0)o.g=x.g;o.p+=pts(x);o.c++});return Object.values(m).sort((a,b)=>b.p-a.p)}
+const gName=i=>S.groups[i]?S.groups[i].n:'';
+
+/* ---------- لوحة التعزيز ---------- */
+const tot=(g,i)=>g.p+autoG(i);
+const ranked=()=>S.groups.map((g,i)=>({...g,i,t:tot(g,i)})).sort((a,b)=>b.t-a.t);
+function addPts(i,d){const g=S.groups[i];if(!g)return;g.p=Math.max(-autoG(i),g.p+d);save();renderLB(i)}
+function liveList(ids){const subs=SUBS.filter(x=>ids.includes(x.a)).sort((a,b)=>a.t-b.t);
+ return '<div class="live"><h4>حلول هذا النشاط <b>'+subs.length+'</b></h4>'+(subs.length?subs.map(x=>'<div class="lv1'+(S.marks[x.a+'|'+x.d]?' ok':'')+'"><span class="nm">'+esc(x.n)+'</span><small>'+esc(gName(x.g))+'</small><b>+'+pts(x)+'</b></div>').join(''):'<small class="note">تظهر أسماء الطالبات هنا فور إرسال الحل.</small>')+'</div>'}
+function renderLB(bump){
+ [$('#lbg')].forEach(lb=>{const ids=$$('.slide.on .act').map(a=>a.dataset.id);
+  lb.innerHTML='<h3>لوحة التعزيز <button class="btn y" data-go="board" style="min-height:34px;padding:0 .5rem;font-size:.7rem">إدارة</button></h3>'+(S.groups.length?ranked().map((g,r)=>'<div class="row'+(g.i===bump?' bump':'')+'" style="--gc:'+esc(g.c)+'"><span class="rk">'+(r+1)+'</span><span class="nm">'+esc(g.n)+'</span><span class="pt">'+g.t+'</span><div class="bt"><button data-pt="'+g.i+'" data-d="1">+1</button><button data-pt="'+g.i+'" data-d="2">+2</button><button data-pt="'+g.i+'" data-d="3">+3</button><button class="mn" data-pt="'+g.i+'" data-d="-1">−1</button></div></div>').join(''):'<p class="note">أضيفي مجموعات من «إدارة».</p>')+(ids.length?liveList(ids):'')});
+ const pd=$('#podium');const R=ranked();const mx=Math.max(1,...R.map(g=>g.t));
+ pd.innerHTML='<h3>ترتيب المجموعات</h3>'+R.map((g,r)=>'<div class="row'+(g.i===bump?' bump':'')+'" style="--gc:'+esc(g.c)+'"><span class="rk">'+(r===0&&g.t>0?'★':r+1)+'</span><span class="nm">'+esc(g.n)+'</span><span class="pt">'+g.t+'</span><div class="bar"><i style="width:'+(Math.max(0,g.t)/mx*100)+'%"></i></div><div class="bt"><button data-pt="'+g.i+'" data-d="1">+1</button><button data-pt="'+g.i+'" data-d="5">+5</button><button class="mn" data-pt="'+g.i+'" data-d="-1">−1</button></div></div>').join('');
+ const st=students(),sm=Math.max(1,...st.map(x=>x.p));
+ $('#stl').innerHTML=st.length?st.map((x,r)=>'<div class="srow"><span class="rk">'+(r+1)+'</span><b class="nm">'+esc(x.n)+'</b><small>'+esc(gName(x.g))+'</small><span class="sbar"><i style="width:'+(x.p/sm*100)+'%"></i></span><b>'+x.p+'</b></div>').join(''):'<p class="note">تظهر الطالبات هنا عند إرسال أول حل. كل حل = نقطة، والحل الذي تعتمدينه صحيحًا = نقطة إضافية، وتُضاف أيضًا لمجموعتها.</p>';
+ const mg=$('#mgl');if(!mg.contains(document.activeElement))mg.innerHTML=S.groups.map((g,i)=>'<div class="gr"><input type="color" value="'+esc(g.c)+'" data-gc="'+i+'" aria-label="لون"><input type="text" value="'+esc(g.n)+'" data-gn="'+i+'" aria-label="اسم المجموعة"><input type="number" value="'+tot(g,i)+'" data-gp="'+i+'" aria-label="النقاط"><button class="x" data-gx="'+i+'" aria-label="حذف">×</button></div>').join('');
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pt]');if(b)addPts(+b.dataset.pt,+b.dataset.d);const x=e.target.closest('[data-gx]');if(x){S.groups.splice(+x.dataset.gx,1);save();$('#mgl').innerHTML='';renderLB();redrawQR()}});
+$('#mgl').addEventListener('change',e=>{const t=e.target;if(t.dataset.gn!=null)S.groups[+t.dataset.gn].n=t.value.trim()||'مجموعة';if(t.dataset.gc!=null)S.groups[+t.dataset.gc].c=t.value;if(t.dataset.gp!=null){const i=+t.dataset.gp;S.groups[i].p=(parseInt(t.value)||0)-autoG(i)}save();t.blur();renderLB()});
+$('#addg').onclick=()=>{S.groups.push({n:'مجموعة '+(S.groups.length+1),c:COLS[S.groups.length%COLS.length],p:0});save();$('#mgl').innerHTML='';renderLB();redrawQR()};
+function ask(msg,yes){$('#dlgin').innerHTML='<p class="big">'+msg+'</p><div style="display:flex;gap:.6rem;justify-content:center"><button class="btn r2" id="dy">نعم</button><button class="btn y" id="dn">إلغاء</button></div>';$('#dlg').classList.add('on');$('#dy').onclick=()=>{closeDlg();yes()};$('#dn').onclick=closeDlg;$('#dn').focus()}
+function closeDlg(){$('#dlg').classList.remove('on');GAL=null}
+$('#dlg').addEventListener('click',e=>{if(e.target.id==='dlg')closeDlg()});
+$('#zero').onclick=()=>ask('تصفير لوحة الصدارة؟ تبدأ نقاط المجموعات والطالبات من الصفر، وتبقى الباركودات كما هي.',()=>{S.groups.forEach(g=>g.p=0);S.zt=Date.now();save();$('#mgl').innerHTML='';renderLB()});
+$('#newl').onclick=()=>ask('بدء درس جديد؟ تُصفَّر لوحة الصدارة، وتتغير كل الباركودات، وتُمسح حلول الدرس السابق من شاشتك.',()=>{S.groups.forEach(g=>g.p=0);S.sess=rnd(6);S.marks={};S.closed={};S.zt=0;OPEN=null;save();$('#mgl').innerHTML='';connect();rebuild();redrawQR()});
+
+/* ---------- باركود كل نشاط ---------- */
+const LIVE=/vercel\.app$|^localhost$/.test(location.hostname);
+if(!LIVE&&!ANS){const bn=document.createElement('a');bn.href=SITE;bn.target='_blank';bn.rel='noopener';bn.className='golive';bn.textContent='الباركودات وإرسال الطالبات تعمل من رابط الدرس فقط: اضغطي هنا لفتح الدرس ←';document.body.insertBefore(bn,document.body.firstChild)}
+$$('.act').forEach(a=>{const id=a.dataset.id,q=document.createElement('div');q.className='qrb';
+ q.innerHTML='<div class="opn"></div><div class="cnt2">وصل <b>0</b> حل</div><button class="btn v rop" style="margin-bottom:.3rem;font-size:.8rem">إرسال النشاط للطالبات مجددًا</button><button class="btn p gal">عرض الحلول</button><button class="btn y cls" style="margin-top:.3rem">إنهاء الاستقبال</button>';
+ a.appendChild(q);
+ if(!LIVE){q.innerHTML='<b style="color:var(--pk)">الباركود يظهر في رابط الدرس</b><a class="btn p" href="'+SITE+'#'+a.closest('.slide').id+'" target="_blank" rel="noopener" style="display:block;margin-top:.5rem;text-decoration:none">افتحي هذا النشاط في رابط الدرس</a>';return}
+ $('.rop',q).onclick=()=>pubOpen(id);
+ $('.gal',q).onclick=()=>openGal(id);
+ $('.cls',q).onclick=()=>{if(S.closed[id])delete S.closed[id];else S.closed[id]=Date.now();save();rebuild()}});
+$$('.qrb .timer,#tbt').forEach(t=>{let left=+t.dataset.sec,id=null;t.innerHTML='<span class="tv"></span><button>▶</button><button>↺</button>';const v=$('.tv',t),[b1,b2]=$$('button',t);const fmt=()=>{v.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0')};fmt();
+ b1.onclick=()=>{if(id){clearInterval(id);id=null;return}id=setInterval(()=>{left--;fmt();if(left<=0){clearInterval(id);id=null;t.classList.add('done')}},1000)};b2.onclick=()=>{clearInterval(id);id=null;left=+t.dataset.sec;t.classList.remove('done');fmt()}});
+function drawQR(el,u,size){el.innerHTML='';if(window.QRCode){try{new QRCode(el,{text:u,width:size,height:size,correctLevel:QRCode.CorrectLevel.L});return}catch(e){}}el.innerHTML='<div class="empty">'+esc(u)+'</div>'}
+function redrawQR(){$$('.jqr').forEach(b=>b.dataset.u='');drawJoin()}
+function renderQRs(root){if(!root||!LIVE)return;drawAct()}
+async function pubOpen(id){if(!LIVE)return;OPEN=id;drawAct();const body=JSON.stringify({s:S.sess,a:id,n:[0,1,2,3].map(i=>(S.nums[i]||String(i+1)).slice(0,4)),t:Date.now()});
+ for(let tr=0;tr<3;tr++){try{const r=await fetch(NT+ctrl(S.sess),{method:'POST',body});if(r.ok)return}catch(e){}await new Promise(z=>setTimeout(z,1500))}}
+function drawJoin(){if(!LIVE)return;const u=joinUrl();$$('.jqr').forEach(b=>{if(b.dataset.u!==u){drawQR(b,u,+b.dataset.sz||220);b.dataset.u=u}});const n=JOINED.size;$$('.jcnt').forEach(c=>c.innerHTML='انضمّت <b>'+n+'</b> طالبة');const jb=$('#jbtn');if(jb)jb.lastChild.textContent=' '+n}
+function joinDlg(){$('#dlgin').innerHTML='<h2>امسحي الرمز للدخول إلى الدرس</h2><div class="bigqr jqr" data-sz="520"></div><p class="jcnt big"></p><p class="note" dir="ltr" style="word-break:break-all">'+esc(joinUrl())+'</p><button class="btn y" id="dc">إغلاق</button>';$('#dlg').classList.add('on');drawJoin();$('#dc').onclick=closeDlg}
+if(LIVE&&!ANS){const jb=document.createElement('button');jb.id='jbtn';jb.className='navb';jb.style.cssText='background:var(--pk);color:#fff;padding:0 .7rem;font-size:.9rem';jb.innerHTML='📱 باركود الطالبات<span></span>';jb.onclick=joinDlg;$('#top').insertBefore(jb,$('#net'));
+ $$('.jhome').forEach(h=>{h.innerHTML='<div class="jcard"><div class="jqr" data-sz="230" title="تكبير"></div><div><h3>باركود الدخول للطالبات</h3><p>تمسحه الطالبة مرة واحدة في بداية الحصة، تكتب اسمها وتختار مجموعتها، ثم تنتظر. كل نشاط تصلين إليه يظهر على جوالها تلقائيًا.</p><p class="jcnt big"></p></div></div>';$('.jqr',h).onclick=joinDlg})}
+function drawAct(){if(!LIVE)return;$$('.slide.on .act').forEach(a=>{const id=a.dataset.id,q=$('.qrb',a);if(!q)return;const n=SUBS.filter(x=>x.a===id).length,cl=!!S.closed[id];const o=$('.opn',q);if(o)o.innerHTML=OPEN===id?'<b style="color:var(--gr)">● النشاط ظاهر الآن على جوالات الطالبات</b>':'<b style="color:var(--mute)">جارٍ فتح النشاط للطالبات…</b>';
+ $('#acN').textContent='('+n+')';$('.cnt2',q).innerHTML='وصل <b>'+n+'</b> حل'+(cl?'<br><b style="color:var(--rd)">الاستقبال مغلق</b>':'');$('.cls',q).textContent=cl?'إعادة فتح الاستقبال':'إنهاء الاستقبال'})}
+function openGal(id){GAL=id;const subs=SUBS.filter(x=>x.a===id).sort((a,b)=>a.t-b.t);
+ $('#dlgin').innerHTML='<h2>حلول: '+esc(ACTS[id])+' <span class="chip">'+subs.length+'</span></h2><div class="galg">'+(subs.length?subs.map(x=>{const k=x.a+'|'+x.d,ok=!!S.marks[k];
+  return '<div class="gc'+(ok?' ok':'')+'"><div class="gh"><b>'+esc(x.n)+'</b><small>'+esc(gName(x.g))+(x.no?' · رقم '+esc(x.no):'')+'</small></div>'+(x.url?'<a href="'+esc(x.url)+'" target="_blank" rel="noopener"><img src="'+esc(x.url)+'" alt="حل '+esc(x.n)+'"></a>':'')+(x.txt?'<p>'+esc(x.txt)+'</p>':'')+'<button class="btn '+(ok?'y':'g')+'" data-mk="'+esc(k)+'">'+(ok?'إلغاء الاعتماد':'✔ اعتمديه صحيحًا (+1)')+'</button></div>'}).join(''):'<p class="note">لم تصل حلول بعد. تتحدث هذه النافذة تلقائيًا.</p>')+'</div><button class="btn y" id="dc" style="margin-top:.8rem">إغلاق</button>';
+ $('#dlg').classList.add('on','wide');$('#dc').onclick=()=>{closeDlg();$('#dlg').classList.remove('wide')};
+ $$('[data-mk]',$('#dlgin')).forEach(b=>b.onclick=()=>{const k=b.dataset.mk;if(S.marks[k])delete S.marks[k];else S.marks[k]=1;save();rebuild()})}
+
+{const fb=$('#fsBtn'),d=document,el=d.documentElement;const on=()=>!!(d.fullscreenElement||d.webkitFullscreenElement);
+ const tog=()=>{try{if(on())(d.exitFullscreen||d.webkitExitFullscreen).call(d);else (el.requestFullscreen||el.webkitRequestFullscreen).call(el)}catch(e){}};
+ if(fb){fb.onclick=tog;const upd=()=>{fb.textContent=on()?'⛶ خروج من ملء الشاشة':'⛶ ملء الشاشة'};d.addEventListener('fullscreenchange',upd);d.addEventListener('webkitfullscreenchange',upd);
+ d.addEventListener('keydown',e=>{if((e.key==='f'||e.key==='F'||e.key==='ب')&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))tog()});}}
+$('#lbBtn').onclick=()=>{const d=$('#lbg'),o=d.hidden;d.hidden=!o;$('#lbBtn').setAttribute('aria-expanded',String(o));$('#lbBtn').classList.remove('flash');renderLB()};
+$('#acBtn').onclick=()=>{const o=document.body.classList.toggle('qo');$('#acBtn').setAttribute('aria-expanded',String(o))};
+/* ---------- صفحة الطالبة: باركود واحد للدخول ثم انتظار المعلمة ---------- */
+async function compress(file){const url=URL.createObjectURL(file);try{const img=new Image();img.src=url;await img.decode();let sc=Math.min(1,1400/Math.max(img.naturalWidth,img.naturalHeight));
+ for(let t=0;t<6;t++){const c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*sc);c.height=Math.round(img.naturalHeight*sc);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0,c.width,c.height);
+ for(const qq of [0.72,0.6,0.5]){const d=c.toDataURL('image/jpeg',qq);if(d.length<850000)return d}sc*=0.75}throw new Error('big')}finally{URL.revokeObjectURL(url)}}
+async function post(sess,meta,img){let blob;if(img){const bin=atob(img.split(',')[1]),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);blob=new Blob([u8],{type:'text/plain'})}
+ const url=NT+topic(sess)+'?message='+encodeURIComponent('J47:'+b64e(JSON.stringify(meta)))+(blob?'&filename=hal.jpg':'');
+ for(let tr=0;tr<5;tr++){const r=await fetch(url,{method:'POST',body:blob});if(r.ok)return true;if(r.status===429){await new Promise(z=>setTimeout(z,Math.min((+r.headers.get('Retry-After')||5)*1000,15000)+Math.random()*2000));continue}throw new Error('http')}throw new Error('busy')}
+const lsg=k=>{try{return localStorage.getItem(k)}catch(e){return null}},lss=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+function studentApp(){
+ const s=(prm.get('j')||prm.get('s')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,12),ng=Math.min(12,Math.max(0,parseInt(prm.get('g'))||0));
+ document.body.classList.add('stu');const box=document.createElement('main');box.id='stu';document.body.appendChild(box);
+ if(s.length<4){box.innerHTML='<div class="box"><h2>الرابط غير صحيح</h2><p>اطلبي من المعلمة مسح الباركود مرة أخرى.</p></div>';return}
+ let dev=lsg('j47_dev');if(!dev){dev=rnd(16,ALN);lss('j47_dev',dev)}
+ let me=null;try{me=JSON.parse(lsg('j47_me_'+s))}catch(e){}
+ let cur=null,lastT=0,ces=null;
+ const head=t=>'<div class="sthd"><small>حل المعادلات والمتباينات الجذرية · إعداد المعلمة: هند العديني</small><h1>'+t+'</h1></div>';
+ function joinForm(){box.innerHTML=head('أهلًا بكِ في درس اليوم')+'<div class="box stform"><label for="sn1"><b>اسمك</b></label><input id="sn1" maxlength="40" placeholder="اكتبي اسمك" value="'+esc(lsg('j47_name')||'')+'">'+
+  (ng?'<label for="sg1"><b>مجموعتك</b></label><select id="sg1"><option value="">اختاري مجموعتك</option>'+Array.from({length:ng},(_,i)=>'<option value="'+i+'">مجموعة '+(i+1)+'</option>').join('')+'</select>':'')+
+  '<button class="btn p" id="jgo" style="width:100%;font-size:1.3rem;margin-top:.6rem">دخول</button><div id="smsg" class="big"></div></div>';
+  $('#jgo').onclick=async()=>{const n=$('#sn1').value.trim();if(!n){$('#smsg').textContent='اكتبي اسمك أولًا.';return}let g=-1;if(ng){const v=$('#sg1').value;if(v===''){$('#smsg').textContent='اختاري مجموعتك.';return}g=+v}
+   me={n,g};lss('j47_me_'+s,JSON.stringify(me));lss('j47_name',n);$('#jgo').disabled=true;$('#smsg').textContent='جارٍ الدخول…';
+   try{await post(s,{s,k:'join',d:dev,n,g})}catch(e){}wait()}}
+ function wait(msg){cur=null;box.innerHTML=head('مرحبًا يا '+esc(me.n))+'<div class="box waitc"><div class="pulse"></div><h2>'+(msg||'انتظري فتح المعلمة للنشاط')+'</h2><p class="note">سيظهر النشاط هنا تلقائيًا، اتركي الصفحة مفتوحة.</p><button class="btn y" id="chg" style="margin-top:.6rem">تغيير الاسم</button></div>';
+  $('#chg').onclick=()=>{lss('j47_me_'+s,'');me=null;joinForm()};listen()}
+ function listen(){if(ces)return;try{ces=new EventSource(NT+ctrl(s)+'/sse?since=all')}catch(e){return}
+  ces.onmessage=e=>{let o,m;try{o=JSON.parse(e.data);if(o.event!=='message')return;m=JSON.parse(o.message)}catch(x){return}
+   if(!m||m.s!==s||!(m.t>lastT))return;lastT=m.t;clearTimeout(listen.h);listen.h=setTimeout(()=>{if(!me)return;if(!m.a||!ACTS[m.a]){wait();return}if(m.a!==cur)openAct(m.a,m)},120)}}
+ function openAct(id,m){cur=id;const act=document.querySelector('.act[data-id="'+id+'"]');
+  const sl=act.closest('.slide').cloneNode(true);sl.className='stuslide';sl.removeAttribute('id');
+  $$('aside.lb,.rev,.ans,.qrb,.mcq,.strat,.note,[data-rand],.timer,.ansg,style',sl).forEach(x=>x.remove());$$('[id]',sl).forEach(x=>x.removeAttribute('id'));
+  const nums=Array.isArray(m.n)?m.n.map(x=>String(x).slice(0,4)):[];
+  $$('input.sn',sl).forEach((inp,i)=>{const b=document.createElement('b');b.textContent=nums[i]||inp.value;inp.replaceWith(b)});
+  const isD2=id==='d2',doneK='j47_done_'+s+'_'+id;
+  box.innerHTML=head(esc(ACTS[id]));box.appendChild(sl);
+  const f=document.createElement('div');f.className='box stform';
+  f.innerHTML='<div><b>باسم:</b> '+esc(me.n)+(me.g>=0?' · مجموعة '+(me.g+1):'')+'</div>'+
+   (isD2?'<label for="so1"><b>رقمك</b></label><select id="so1"><option value="">اختاري رقمك</option>'+[0,1,2,3].map(i=>{const v=nums[i]||String(i+1);return '<option value="'+esc(v)+'">الطالبات رقم '+esc(v)+'</option>'}).join('')+'</select>':'')+
+   '<label for="st1"><b>اكتبي حلك</b> <small>(اختياري إذا أرفقتِ صورة)</small></label><textarea id="st1" rows="3"></textarea>'+
+   '<label class="btn y phl">📷 صوّري حلك من الورقة<input type="file" id="sp1" accept="image/*" capture="environment" hidden></label><div id="spv"></div>'+
+   '<button class="btn p" id="sgo" style="width:100%;font-size:1.3rem;margin-top:.6rem">إرسال الحل</button><div id="smsg" class="big" style="margin-top:.6rem"></div>';
+  box.appendChild(f);window.scrollTo(0,0);
+  const msg=t=>{$('#smsg').innerHTML=t};let photo=null;
+  const lock=t=>{$('#sgo').disabled=true;$$('#stu .stform input,#stu .stform textarea,#stu .stform select').forEach(x=>x.disabled=true);msg(t)};
+  if(lsg(doneK)==='1')lock('✅ أرسلتِ حلك لهذا النشاط. انتظري النشاط التالي.');
+  $('#sp1').onchange=async e=>{const fl=e.target.files[0];if(!fl)return;msg('جارٍ تجهيز الصورة…');try{photo=await compress(fl);$('#spv').innerHTML='<img src="'+photo+'" alt="صورة الحل" style="max-width:100%;max-height:300px;border-radius:14px;margin-top:.5rem">';msg('')}catch(x){photo=null;msg('تعذّرت قراءة الصورة، جرّبي صورة أخرى.')}};
+  $('#sgo').onclick=async()=>{let no='';if(isD2){no=$('#so1').value;if(!no){msg('اختاري رقمك.');return}}
+   const txt=$('#st1').value.trim();if(!txt&&!photo){msg('اكتبي حلك أو أرفقي صورة له.');return}
+   $('#sgo').disabled=true;msg('جارٍ الإرسال…');
+   try{await post(s,{s,a:id,d:dev,n:me.n,g:me.g,no,txt},photo);lss(doneK,'1');lock('✅ وصل حلك إلى المعلمة، شكرًا يا '+esc(me.n)+'! انتظري النشاط التالي.')}
+   catch(e){$('#sgo').disabled=false;msg('تعذّر الإرسال، تأكدي من الإنترنت وأعيدي المحاولة.')}}}
+ if(me&&me.n)wait();else joinForm();
+}
+
+/* ---------- أرقام الطالبات ---------- */
+$$('.sn').forEach(i=>{if(S.nums[i.dataset.sn])i.value=S.nums[i.dataset.sn];i.addEventListener('change',()=>{S.nums[i.dataset.sn]=i.value.trim();save()})});
+/* ---------- البدء ---------- */
+texAll(document);kAll(document);
+if(ANS)studentApp();else{connect();const h=location.hash.slice(1);show(h&&document.getElementById(h)?h:'home',false);}
+}
+</script>
+<script>
+(function(){document.querySelectorAll('.slide').forEach(function(sl){
+ var h=sl.querySelector('.chk,.ass');if(!h)return;
+ var box=document.createElement('div');box.className='hd-in';
+ h.querySelectorAll(':scope>.chip').forEach(function(c){box.appendChild(c)});
+ var n=h.nextElementSibling;
+ while(n&&(n.classList.contains('strat')||(n.tagName==='P'&&n.classList.contains('note'))||n.hasAttribute('data-rand'))){var nx=n.nextElementSibling;box.appendChild(n);n=nx;}
+ if(box.children.length)h.appendChild(box);
+});})();
+</script>
+
+</body>
+</html>
