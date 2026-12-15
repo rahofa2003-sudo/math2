@@ -403,6 +403,14 @@ h1,h2,h3{font-weight:800}
 .nlst.on .seg{stroke-dasharray:100;stroke-dashoffset:100;animation:nlgrow 1.2s .5s ease forwards}
 .nlst.on .dot{opacity:0;animation:nlpop .4s ease forwards}.nlst.on .dot:last-of-type{animation-delay:1.6s}
 @keyframes nlgrow{to{stroke-dashoffset:0}}@keyframes nlpop{to{opacity:1}}
+.smap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem;align-items:start}
+.smap.one{grid-template-columns:minmax(0,2fr) minmax(0,1fr);align-items:center}
+@media(max-width:850px){.smap,.smap.one{grid-template-columns:1fr}}
+.sbr{background:var(--card);border-radius:24px;border:3px solid var(--c);padding:0 1rem 1rem;box-shadow:0 8px 22px #2b1a4f14}
+.sbr .sbh{background:var(--c);color:#fff;margin:0 -1rem .6rem;padding:.6rem 1rem;border-radius:20px 20px 0 0;font:800 1.4rem "Baloo Bhaijaan 2",sans-serif;text-align:center}
+.sbr .st{--c:inherit;font-size:1.15rem;font-weight:700;border-inline-start-color:var(--c)}
+.sbr .lnk{display:inline-block;background:var(--yl);color:var(--plum);border-radius:999px;padding:0 .7rem;font-size:.85rem;margin-top:.2rem}
+.scred{border:3px solid #3d7bff;color:var(--rd);font:800 1.2rem "Baloo Bhaijaan 2",sans-serif;text-align:center;padding:.5rem 1.4rem;border-radius:14px;background:var(--card);justify-self:center}
 /* مكان فارغ + القلم */
 .wspace{min-height:48vh}
 #inkcv{position:absolute;top:0;left:0;z-index:15;pointer-events:none}
@@ -600,8 +608,7 @@ h1,h2,h3{font-weight:800}
   <div class="act" data-id="c1"><div>
    <p class="big">حلّي كل معادلة مما يأتي: <span class="timer" data-sec="300"></span></p>
    <div class="prob"><div><span class="lbl">1A</span><span class="k">5=\sqrt{x-2}-1</span></div><div><span class="lbl">1B</span><span class="k">\sqrt{x+15}=5+\sqrt x</span></div></div>
-   <button class="btn p rev" style="margin-top:.8rem">إظهار الحل</button>
-   <div class="ans" hidden><b>1A:</b> <span class="k">\sqrt{x-2}=6\Rightarrow x-2=36\Rightarrow x=38</span> ✓<br><b>1B:</b> <span class="k">x+15=25+10\sqrt x+x\Rightarrow-10=10\sqrt x\Rightarrow\sqrt x=-1</span>، وهذا مستحيل؛ فالمعادلة <b>ليس لها حل</b> (<span class="k">x=1</span> حل دخيل: <span class="k">\sqrt{16}=4\ne6</span>).</div>
+   <div class="tabs" data-tabs style="margin-top:.8rem"><button class="on">حل 1A</button><button>حل 1B</button></div><div class="pane on"><div class="steps"><div class="st">نضيف 1 إلى الطرفين ليصبح الجذر وحده: <span class="k">6=\sqrt{x-2}</span></div><div class="st">نربّع الطرفين: <span class="k">6^2=\left(\sqrt{x-2}\right)^2\Rightarrow36=x-2</span></div><div class="st">نضيف 2 إلى الطرفين: <span class="k">x=38</span></div><div class="st" style="--c:var(--pk)"><b>تحقق:</b> <span class="k">\sqrt{38-2}-1=6-1=5\;\checkmark</span> إذن الحل <span class="k">x=38</span></div><button class="btn p nx">الخطوة التالية</button></div></div><div class="pane"><div class="steps"><div class="st">نربّع الطرفين: <span class="k">x+15=\left(5+\sqrt x\right)^2=25+10\sqrt x+x</span></div><div class="st">نطرح <span class="k">x</span> و <span class="k">25</span> من الطرفين: <span class="k">-10=10\sqrt x</span></div><div class="st">نقسم على 10: <span class="k">\sqrt x=-1</span></div><div class="st">نربّع الطرفين: <span class="k">x=1</span></div><div class="st" style="--c:var(--pk)"><b>تحقق:</b> <span class="k">\sqrt{1+15}=4\;,\;5+\sqrt1=6\Rightarrow4\ne6\;✘</span></div><div class="st" style="--c:var(--pk)"><b>إذن</b> <span class="k">1</span> <b class="hl">حل دخيل</b>، والمعادلة <b>ليس لها حل</b> (الجذر التربيعي لا يساوي عددًا سالبًا).</div><button class="btn p nx">الخطوة التالية</button></div></div>
   </div></div>
  </div></div>
 </section>
@@ -660,8 +667,7 @@ h1,h2,h3{font-weight:800}
   <div class="act" data-id="c2"><div>
    <p class="big">حُلّ كل معادلة مما يأتي: <span class="timer" data-sec="120"></span></p>
    <div class="prob"><div><span class="lbl">2A</span><span class="k">(3n+2)^{\frac13}+1=0</span></div><div><span class="lbl">2B</span><span class="k">3(5y-1)^{\frac13}-2=0</span></div></div>
-   <button class="btn p rev" style="margin-top:.8rem">إظهار الحل</button>
-   <div class="ans" hidden><b>2A:</b> <span class="k">(3n+2)^{\frac13}=-1\Rightarrow3n+2=-1\Rightarrow n=-1</span><br><b>2B:</b> <span class="k">(5y-1)^{\frac13}=\tfrac23\Rightarrow5y-1=\tfrac{8}{27}\Rightarrow5y=\tfrac{35}{27}\Rightarrow y=\tfrac{7}{27}</span></div>
+   <div class="tabs" data-tabs style="margin-top:.8rem"><button class="on">حل 2A</button><button>حل 2B</button></div><div class="pane on"><div class="steps"><div class="st">نطرح 1 من الطرفين: <span class="k">(3n+2)^{\frac13}=-1</span></div><div class="st">نكعّب الطرفين: <span class="k">\left[(3n+2)^{\frac13}\right]^3=(-1)^3\Rightarrow3n+2=-1</span></div><div class="st">نطرح 2: <span class="k">3n=-3</span> ثم نقسم على 3: <span class="k">n=-1</span></div><div class="st" style="--c:var(--pk)"><b>تحقق:</b> <span class="k">(3(-1)+2)^{\frac13}+1=(-1)^{\frac13}+1=-1+1=0\;\checkmark</span></div><button class="btn p nx">الخطوة التالية</button></div></div><div class="pane"><div class="steps"><div class="st">نضيف 2 إلى الطرفين: <span class="k">3(5y-1)^{\frac13}=2</span></div><div class="st">نقسم على 3: <span class="k">(5y-1)^{\frac13}=\dfrac23</span></div><div class="st">نكعّب الطرفين: <span class="k">5y-1=\left(\dfrac23\right)^3=\dfrac{8}{27}</span></div><div class="st">نضيف 1: <span class="k">5y=\dfrac{35}{27}</span> ثم نقسم على 5: <span class="k">y=\dfrac{7}{27}</span></div><div class="st" style="--c:var(--pk)"><b>تحقق:</b> <span class="k">3\left(\dfrac{35}{27}-1\right)^{\frac13}-2=3\left(\dfrac{8}{27}\right)^{\frac13}-2=3\cdot\dfrac23-2=0\;\checkmark</span></div><button class="btn p nx">الخطوة التالية</button></div></div>
   </div></div>
  </div></div>
 </section>
@@ -722,8 +728,7 @@ h1,h2,h3{font-weight:800}
    <p class="big">اختيار من متعدد: حلّ المعادلة <span class="timer" data-sec="300"></span></p>
    <div class="prob"><div><span class="lbl">3</span><span class="k">4(3x+6)^{\frac14}-12=0</span></div></div>
    <div class="prob" style="margin-top:.6rem;grid-template-columns:repeat(4,minmax(0,1fr))"><div><span class="lbl">A</span><span class="k">x=7</span></div><div><span class="lbl">B</span><span class="k">x=25</span></div><div><span class="lbl">C</span><span class="k">x=29</span></div><div><span class="lbl">D</span><span class="k">x=37</span></div></div>
-   <button class="btn p rev" style="margin-top:.8rem">إظهار الحل</button>
-   <div class="ans" hidden><span class="k">(3x+6)^{\frac14}=3\Rightarrow3x+6=81\Rightarrow3x=75\Rightarrow x=25</span> · <b>الإجابة B</b></div>
+   <div class="tabs" data-tabs style="margin-top:.8rem"><button class="on">الحل بالخطوات</button></div><div class="pane on"><div class="steps"><div class="st">نضيف 12 إلى الطرفين: <span class="k">4(3x+6)^{\frac14}=12</span></div><div class="st">نقسم على 4: <span class="k">(3x+6)^{\frac14}=3</span></div><div class="st">نرفع الطرفين للأسّ 4: <span class="k">3x+6=3^4=81</span></div><div class="st">نطرح 6: <span class="k">3x=75</span> ثم نقسم على 3: <span class="k">x=25</span></div><div class="st" style="--c:var(--pk)"><b>تحقق:</b> <span class="k">4(3(25)+6)^{\frac14}-12=4(81)^{\frac14}-12=4(3)-12=0\;\checkmark</span> <b>الإجابة B</b></div><button class="btn p nx">الخطوة التالية</button></div></div>
   </div></div>
  </div></div>
 </section>
@@ -784,6 +789,17 @@ h1,h2,h3{font-weight:800}
   </div>
   <div class="act" data-id="f1" style="margin-top:1rem"><div class="box" style="border-color:var(--yl)">صوّري بطاقة الخروج وأرسليها عبر الرمز.</div></div>
  </div></div>
+</section>
+
+<section class="slide" id="sum1" data-p="1" data-t="ختام الحصة: ملخص الدرس" data-c="var(--gr)">
+ <div class="hd"><span class="tag" style="background:var(--gr)">ختام الحصة</span><h2>ملخص درس (<bdi dir="ltr">4-7</bdi>) حل المعادلات الجذرية</h2></div>
+ <p class="note">اضغطي «الخطوة التالية» لتظهر الخطوات واحدة تلو الأخرى، واطلبي من الطالبات قولها قبل ظهورها.</p>
+ <div class="smap one"><div class="sbr" style="--c:#22b07d"><div class="sbh">حل معادلات الجذر التربيعي</div><div class="steps">
+   <div class="st">1) نجعل الجذر في طرف وحده.</div>
+   <div class="st" id="SID-e2">2) نرفع طرفي المعادلة لقوة مساوية لدليل الجذر للتخلص من الجذر.</div>
+   <div class="st">3) نحل المعادلة (كثيرة الحدود) الناتجة، ثم نتحقق من صحة الحل.</div>
+   <div class="st" style="--c:var(--pk)">⚠️ الحل الذي لا يحقق المعادلة الأصلية <b class="hl">حل دخيل</b> نستبعده.<br>مثال: <span class="k">\sqrt{x+2}+4=7\Rightarrow\sqrt{x+2}=3</span><br><span class="k">\Rightarrow x+2=9\Rightarrow x=7</span></div>
+   <button class="btn g nx">الخطوة التالية</button></div></div><div class="scred">إعداد المعلمة<br>هند العديني</div></div>
 </section>
 
 <!-- ================= الحصة الثانية ================= -->
@@ -876,8 +892,7 @@ h1,h2,h3{font-weight:800}
   <div class="act" data-id="c4"><div>
    <p class="big">حُلّي كل متباينة مما يأتي: <span class="timer" data-sec="480"></span></p>
    <div class="prob"><div><span class="lbl">4A</span><span class="k">\sqrt{2x+2}+1\ge5</span></div><div><span class="lbl">4B</span><span class="k">\sqrt{4x-4}-2&lt;4</span></div></div>
-   <button class="btn p rev" style="margin-top:.8rem">إظهار الحل</button>
-   <div class="ans" hidden><b>4A:</b> المجال <span class="k">x\ge-1</span>؛ <span class="k">\sqrt{2x+2}\ge4\Rightarrow2x+2\ge16\Rightarrow x\ge7</span>، إذن الحل <span class="k">x\ge7</span><br><b>4B:</b> المجال <span class="k">x\ge1</span>؛ <span class="k">\sqrt{4x-4}&lt;6\Rightarrow4x-4&lt;36\Rightarrow x&lt;10</span>، إذن الحل <span class="k">1\le x&lt;10</span></div>
+   <div class="tabs" data-tabs style="margin-top:.8rem"><button class="on">حل 4A</button><button>حل 4B</button></div><div class="pane on"><div class="steps"><div class="st"><b>الخطوة 1 (المجال):</b> <span class="k">2x+2\ge0\Rightarrow x\ge-1</span></div><div class="st"><b>الخطوة 2:</b> نطرح 1: <span class="k">\sqrt{2x+2}\ge4</span>، ثم نربّع: <span class="k">2x+2\ge16\Rightarrow2x\ge14\Rightarrow x\ge7</span></div><div class="st"><b>الخطوة 3:</b> من الخطوتين الحل <span class="k">x\ge7</span></div><div class="st"><b>اختبار القيم:</b> <span class="k">x=0:\;\sqrt2+1\approx2.41\not\ge5\;✘</span> ، <span class="k">x=9:\;\sqrt{20}+1\approx5.47\ge5\;\checkmark</span></div><div class="st nlst" style="--c:var(--yl)"><b>التمثيل على خط الأعداد:</b><div class="nlw"><svg id="nl4a"></svg></div></div><button class="btn p nx">الخطوة التالية</button></div></div><div class="pane"><div class="steps"><div class="st"><b>الخطوة 1 (المجال):</b> <span class="k">4x-4\ge0\Rightarrow x\ge1</span></div><div class="st"><b>الخطوة 2:</b> نضيف 2: <span class="k">\sqrt{4x-4}<6</span>، ثم نربّع: <span class="k">4x-4<36\Rightarrow4x<40\Rightarrow x<10</span></div><div class="st"><b>الخطوة 3:</b> من الخطوتين الحل <span class="k">1\le x<10</span></div><div class="st"><b>اختبار القيم:</b> <span class="k">x=5:\;\sqrt{16}-2=2<4\;\checkmark</span> ، <span class="k">x=13:\;\sqrt{48}-2\approx4.93\not<4\;✘</span></div><div class="st nlst" style="--c:var(--yl)"><b>التمثيل على خط الأعداد:</b><div class="nlw"><svg id="nl4b"></svg></div></div><button class="btn p nx">الخطوة التالية</button></div></div>
   </div></div>
  </div></div>
 </section>
@@ -938,6 +953,23 @@ h1,h2,h3{font-weight:800}
   </div>
   <div class="act" data-id="f2" style="margin-top:1rem"><div class="box" style="border-color:var(--yl)">صوّري بطاقة الخروج وأرسليها عبر الرمز.</div></div>
  </div></div>
+</section>
+
+<section class="slide" id="sum2" data-p="2" data-t="ختام الحصة: ملخص الدرس" data-c="var(--gr)">
+ <div class="hd"><span class="tag" style="background:var(--gr)">ختام الدرس</span><h2>ملخص درس (<bdi dir="ltr">4-7</bdi>) حل المعادلات والمتباينات الجذرية</h2></div>
+ <p class="note">اضغطي «الخطوة التالية» في كل فرع؛ ولاحظي أن الخطوة 2 في المتباينات تستعمل خطوات حل المعادلات.</p>
+ <div class="smap"><div class="sbr" style="--c:#22b07d"><div class="sbh">حل معادلات الجذر التربيعي</div><div class="steps">
+   <div class="st">1) نجعل الجذر في طرف وحده.</div>
+   <div class="st" id="SID-e2">2) نرفع طرفي المعادلة لقوة مساوية لدليل الجذر للتخلص من الجذر.</div>
+   <div class="st">3) نحل المعادلة (كثيرة الحدود) الناتجة، ثم نتحقق من صحة الحل.</div>
+   <div class="st" style="--c:var(--pk)">⚠️ الحل الذي لا يحقق المعادلة الأصلية <b class="hl">حل دخيل</b> نستبعده.<br>مثال: <span class="k">\sqrt{x+2}+4=7\Rightarrow\sqrt{x+2}=3</span><br><span class="k">\Rightarrow x+2=9\Rightarrow x=7</span></div>
+   <button class="btn g nx">الخطوة التالية</button></div></div><div class="sbr" style="--c:#e63956"><div class="sbh">حل متباينات الجذر التربيعي</div><div class="steps">
+   <div class="st">1) نحدد مجال الدالة الجذرية (ما تحت الجذر الزوجي <span class="k">\ge0</span>).</div>
+   <div class="st">2) نحل المتباينة الجذرية بنفس طريقة حل المعادلة الجذرية <span class="lnk">↩ الخطوتان 1 و 2 من المعادلات</span></div>
+   <div class="st">3) نحل المتباينة الناتجة.</div>
+   <div class="st">4) نحدد منطقة الحل على خط الأعداد اعتمادًا على الخطوتين السابقتين.</div>
+   <div class="st" style="--c:var(--pk)">مثال: <span class="k">3+\sqrt{5x-10}\le8</span>: المجال <span class="k">x\ge2</span>، و <span class="k">x\le7</span>، إذن <span class="k">2\le x\le7</span></div>
+   <button class="btn r2 nx" style="background:var(--rd)">الخطوة التالية</button></div></div></div><div style="display:flex;justify-content:center;margin-top:1rem"><div class="scred">إعداد المعلمة<br>هند العديني</div></div>
 </section>
 
 <!-- ================= لوحة التعزيز ================= -->
@@ -1184,6 +1216,8 @@ function numLine(mn,mx,lo,hi,ticks){const W=600,L=30,Rr=570,Y=40;const X=v=>L+(v
  [lo,hi].forEach(e=>{if(!e)return;const x=X(e[0]);s+='<circle class="dot" cx="'+x+'" cy="'+Y+'" r="9" fill="'+(e[1]?col:'#fff')+'" stroke="'+col+'" stroke-width="4"/><text x="'+x+'" y="'+(Y-16)+'" text-anchor="middle" font-size="19" font-weight="700" fill="#ff5d73" font-family="serif">'+(e[2]||String(e[0]).replace('-','−'))+'</text>'});
  return '<svg viewBox="0 0 '+W+' 80" style="color:var(--ink)">'+s+'</svg>'}
 {const n=$('#nl4');if(n)n.outerHTML=numLine(0,10,[2,1],[7,1],[0,1,3,4,5,6,8,9,10]).replace('<svg','<svg id="nl4"')}
+{const n=$('#nl4a');if(n)n.outerHTML=numLine(-2,14,[7,1],null,[-2,0,2,4,6,8,10,12,14])}
+{const n=$('#nl4b');if(n)n.outerHTML=numLine(-2,14,[1,1],[10,0],[-2,0,2,4,6,8,12,14])}
 
 /* ---------- كسر الجمود 2: أين يقع الحل ---------- */
 {const q=$('#nlq');if(q){const R=[
