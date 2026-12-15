@@ -412,6 +412,9 @@ h1,h2,h3{font-weight:800}
 .wpad canvas{display:block;flex:1;width:100%;min-height:0;touch-action:none;cursor:crosshair;background:#fff repeating-linear-gradient(#fff 0 39px,#e7e0f7 39px 40px)}
 .wsplit.hidew .wpad{height:auto;min-height:0;border-style:solid}
 .wsplit.hidew .wpad canvas,.wsplit.hidew .wpad .wbar>:not([data-h]){display:none}
+.wpad .wq{padding:.4rem .8rem;font-weight:700;font-size:1.05rem;background:light-dark(#fff8e1,#3a3110);border-bottom:2px solid var(--yl);display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;align-items:center}
+.wpad .wq>div{display:flex;gap:.4rem;align-items:center}.wpad .wq .lbl{background:var(--vi);color:#fff;border-radius:999px;padding:0 .5rem;font-size:.8rem}
+.wsplit.hidew .wpad .wq{display:none}
 @media(max-width:900px){.wpad{position:static;height:70vh}}
 </style>
 
@@ -1219,6 +1222,7 @@ document.addEventListener('click',e=>{const td=e.target.closest('.ttab td.hide')
   const host=sec.querySelector('.withlb>div:last-child')||sec;const hd=host.querySelector(':scope>.exh,:scope>.hd,:scope>.chk,:scope>.ass');
   const sp=document.createElement('div');sp.className='wsplit';const main=document.createElement('div');
   [...host.children].filter(c=>c!==hd&&!c.matches('aside')).forEach(c=>main.appendChild(c));if(hd)hd.after(sp);else host.prepend(sp);sp.append(main,w);
+  const qsrc=main.querySelector('.q,.rem .qs,.prob');if(qsrc&&!/^(t1s|t2s|mem)$/.test(id)){const wq=document.createElement('div');wq.className='wq';wq.innerHTML=qsrc.innerHTML;w.insertBefore(wq,w.querySelector('canvas'))}
   const cv=w.querySelector('canvas');let st={c:CL[0][0],s:6,e:false},S2=[],cur=null;const key='j47_ink_'+id;
   try{S2=JSON.parse(localStorage.getItem(key)||'[]')}catch(x){}
   const save=()=>{try{localStorage.setItem(key,JSON.stringify(S2))}catch(x){}};
