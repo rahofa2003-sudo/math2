@@ -398,6 +398,16 @@ h1,h2,h3{font-weight:800}
 .ogs{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.8rem}
 .ogs button{border:0;border-radius:999px;padding:.2rem .8rem;min-height:44px;color:#fff;font-weight:700;cursor:pointer}
 .links3 .rbc>svg{width:100%;display:block;aspect-ratio:300/160;background:light-dark(#f6f1ff,#2a2148)}
+
+/* مساحة الحل */
+.wpad{margin-top:1rem;background:var(--card);border:3px dashed var(--vi);border-radius:22px;overflow:hidden}
+.wpad .wbar{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;padding:.45rem .7rem;background:light-dark(#f3eeff,#2a2148);border-bottom:2px solid var(--line)}
+.wpad .wbar b{font-family:"Baloo Bhaijaan 2",sans-serif;color:var(--vi);margin-inline-end:auto;font-size:1.1rem}
+.wpad .wbar button{min-width:44px;min-height:44px;border:2px solid var(--line);background:var(--card);border-radius:12px;cursor:pointer;font:700 .85rem Almarai,sans-serif;color:var(--ink)}
+.wpad .wbar button.cl{width:40px;min-width:40px;height:40px;min-height:40px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--line)}
+.wpad .wbar button.on{box-shadow:0 0 0 3px var(--pk);border-color:var(--pk)}
+.wpad canvas{display:block;width:100%;height:340px;touch-action:none;cursor:crosshair;background:#fff repeating-linear-gradient(#fff 0 39px,#e7e0f7 39px 40px)}
+.wpad.big canvas{height:640px}
 </style>
 
 <!-- ================= الصفحة الرئيسية ================= -->
@@ -1194,6 +1204,33 @@ document.addEventListener('click',e=>{const td=e.target.closest('.ttab td.hide')
   out.className='tv2 '+(ok?'ok':'no');out.innerHTML=K('x='+x)+'<br>'+K('3+\\sqrt{'+u+'}\\approx'+y.toFixed(2)+(ok?'\\le8\\;\\checkmark':'\\not\\le8'))+' <b>'+(ok?'تتحقق':'لا تتحقق')+'</b>';kAll(out)};
  sl.oninput=upd;upd()}}
 {const sv=$('#g2');if(sv)graph(sv,{xr:[-5,5],yr:[-4,4],a:1,b:1,c:4,k:0,in:'le'})}
+
+/* ---------- مساحة الحل للمعلمة ---------- */
+{const IDS=['e1','r1','c1s','tw1','e2','r2','c2s','jg1','e3','r3','c3s','t1s','f1s','mem','e4','r4','c4s','t2s','f2s'];
+ const CL=[['#e63956','أحمر'],['#3d7bff','أزرق'],['#2b1a4f','أسود'],['#22b07d','أخضر']];
+ IDS.forEach(id=>{const sec=document.getElementById(id);if(!sec)return;const w=document.createElement('div');w.className='wpad';
+  w.innerHTML='<div class="wbar"><b>✍️ مساحة الحل</b>'+CL.map((c,i)=>'<button class="cl'+(i?'':' on')+'" data-c="'+c[0]+'" style="background:'+c[0]+'" title="'+c[1]+'" aria-label="قلم '+c[1]+'"></button>').join('')+
+   '<button data-s="3">رفيع</button><button data-s="6" class="on">متوسط</button><button data-s="10">عريض</button><button data-e="1">🧽 ممحاة</button><button data-u="1">↶ تراجع</button><button data-x="1">🗑️ مسح</button><button data-b="1">⤢ تكبير</button></div><canvas></canvas>';
+  const host=sec.querySelector('.withlb>div:last-child')||sec;host.appendChild(w);
+  const cv=w.querySelector('canvas');let st={c:CL[0][0],s:6,e:false},S2=[],cur=null;const key='j47_ink_'+id;
+  try{S2=JSON.parse(localStorage.getItem(key)||'[]')}catch(x){}
+  const save=()=>{try{localStorage.setItem(key,JSON.stringify(S2))}catch(x){}};
+  const fit=()=>{const r=devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;if(!W)return;cv.width=W*r;cv.height=H*r;const cx=cv.getContext('2d');cx.setTransform(r,0,0,r,0,0);draw()};
+  const line=(cx,s,W)=>{cx.globalCompositeOperation=s.e?'destination-out':'source-over';cx.strokeStyle=s.c;cx.lineWidth=s.w*W/900;cx.lineCap=cx.lineJoin='round';cx.beginPath();s.p.forEach((q,i)=>i?cx.lineTo(q[0]*W,q[1]*W):cx.moveTo(q[0]*W,q[1]*W));if(s.p.length==1)cx.lineTo(s.p[0][0]*W+.1,s.p[0][1]*W);cx.stroke()};
+  const draw=()=>{const cx=cv.getContext('2d'),W=cv.clientWidth;cx.save();cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,cv.width,cv.height);cx.restore();S2.forEach(s=>line(cx,s,W));cx.globalCompositeOperation='source-over'};
+  const pt=e=>{const b=cv.getBoundingClientRect();return[(e.clientX-b.left)/b.width,(e.clientY-b.top)/b.width]};
+  cv.addEventListener('pointerdown',e=>{e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(x){}cur={c:st.c,w:st.e?st.s*5+20:st.s,e:st.e,p:[pt(e)]};S2.push(cur);draw()});
+  cv.addEventListener('pointermove',e=>{if(!cur)return;e.preventDefault();cur.p.push(pt(e));const cx=cv.getContext('2d'),W=cv.clientWidth,n=cur.p.length;line(cx,{...cur,p:cur.p.slice(n-2)},W);cx.globalCompositeOperation='source-over'});
+  const end=()=>{if(cur){cur.p=cur.p.map(q=>[+q[0].toFixed(4),+q[1].toFixed(4)]);cur=null;save()}};
+  cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+  w.querySelector('.wbar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const all=w.querySelectorAll('.wbar button');
+   if(b.dataset.c){st.c=b.dataset.c;st.e=false;all.forEach(x=>{if(x.dataset.c||x.dataset.e)x.classList.remove('on')});b.classList.add('on')}
+   else if(b.dataset.s){st.s=+b.dataset.s;all.forEach(x=>{if(x.dataset.s)x.classList.remove('on')});b.classList.add('on')}
+   else if(b.dataset.e){st.e=true;all.forEach(x=>{if(x.dataset.c)x.classList.remove('on')});b.classList.add('on')}
+   else if(b.dataset.u){S2.pop();save();draw()}
+   else if(b.dataset.x){if(S2.length&&confirm('مسح كل ما كُتب في مساحة الحل؟')){S2=[];save();draw()}}
+   else if(b.dataset.b){w.classList.toggle('big');b.textContent=w.classList.contains('big')?'⤡ تصغير':'⤢ تكبير';fit()}});
+  new ResizeObserver(fit).observe(cv)})}
 
 /* ---------- الاستقبال المباشر للحلول (بدون حسابات) ---------- */
 const SITE='https://math2-eta.vercel.app/jathr-4-7/';
