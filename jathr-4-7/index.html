@@ -400,14 +400,19 @@ h1,h2,h3{font-weight:800}
 .links3 .rbc>svg{width:100%;display:block;aspect-ratio:300/160;background:light-dark(#f6f1ff,#2a2148)}
 
 /* مساحة الحل */
-.wpad{margin-top:1rem;background:var(--card);border:3px dashed var(--vi);border-radius:22px;overflow:hidden}
-.wpad .wbar{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;padding:.45rem .7rem;background:light-dark(#f3eeff,#2a2148);border-bottom:2px solid var(--line)}
-.wpad .wbar b{font-family:"Baloo Bhaijaan 2",sans-serif;color:var(--vi);margin-inline-end:auto;font-size:1.1rem}
-.wpad .wbar button{min-width:44px;min-height:44px;border:2px solid var(--line);background:var(--card);border-radius:12px;cursor:pointer;font:700 .85rem Almarai,sans-serif;color:var(--ink)}
-.wpad .wbar button.cl{width:40px;min-width:40px;height:40px;min-height:40px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--line)}
+.wsplit{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:1rem;align-items:start}
+.wsplit.hidew{grid-template-columns:minmax(0,1fr) auto}
+@media(max-width:900px){.wsplit{grid-template-columns:1fr}}
+.wpad{position:sticky;top:calc(var(--hh,190px) + .6rem);height:calc(100vh - var(--hh,190px) - 1.4rem);min-height:340px;display:flex;flex-direction:column;background:var(--card);border:3px dashed var(--vi);border-radius:22px;overflow:hidden}
+.wpad .wbar{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;padding:.4rem .6rem;background:light-dark(#f3eeff,#2a2148);border-bottom:2px solid var(--line)}
+.wpad .wbar b{font-family:"Baloo Bhaijaan 2",sans-serif;color:var(--vi);margin-inline-end:auto;font-size:1.05rem}
+.wpad .wbar button{min-width:44px;min-height:44px;border:2px solid var(--line);background:var(--card);border-radius:12px;cursor:pointer;font:700 .8rem Almarai,sans-serif;color:var(--ink)}
+.wpad .wbar button.cl{width:38px;min-width:38px;height:38px;min-height:38px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--line)}
 .wpad .wbar button.on{box-shadow:0 0 0 3px var(--pk);border-color:var(--pk)}
-.wpad canvas{display:block;width:100%;height:340px;touch-action:none;cursor:crosshair;background:#fff repeating-linear-gradient(#fff 0 39px,#e7e0f7 39px 40px)}
-.wpad.big canvas{height:640px}
+.wpad canvas{display:block;flex:1;width:100%;min-height:0;touch-action:none;cursor:crosshair;background:#fff repeating-linear-gradient(#fff 0 39px,#e7e0f7 39px 40px)}
+.wsplit.hidew .wpad{height:auto;min-height:0;border-style:solid}
+.wsplit.hidew .wpad canvas,.wsplit.hidew .wpad .wbar>:not([data-h]){display:none}
+@media(max-width:900px){.wpad{position:static;height:70vh}}
 </style>
 
 <!-- ================= الصفحة الرئيسية ================= -->
@@ -1210,8 +1215,10 @@ document.addEventListener('click',e=>{const td=e.target.closest('.ttab td.hide')
  const CL=[['#e63956','أحمر'],['#3d7bff','أزرق'],['#2b1a4f','أسود'],['#22b07d','أخضر']];
  IDS.forEach(id=>{const sec=document.getElementById(id);if(!sec)return;const w=document.createElement('div');w.className='wpad';
   w.innerHTML='<div class="wbar"><b>✍️ مساحة الحل</b>'+CL.map((c,i)=>'<button class="cl'+(i?'':' on')+'" data-c="'+c[0]+'" style="background:'+c[0]+'" title="'+c[1]+'" aria-label="قلم '+c[1]+'"></button>').join('')+
-   '<button data-s="3">رفيع</button><button data-s="6" class="on">متوسط</button><button data-s="10">عريض</button><button data-e="1">🧽 ممحاة</button><button data-u="1">↶ تراجع</button><button data-x="1">🗑️ مسح</button><button data-b="1">⤢ تكبير</button></div><canvas></canvas>';
-  const host=sec.querySelector('.withlb>div:last-child')||sec;host.appendChild(w);
+   '<button data-h="1">◀ إخفاء المساحة</button><button data-s="3">رفيع</button><button data-s="6" class="on">متوسط</button><button data-s="10">عريض</button><button data-e="1">🧽 ممحاة</button><button data-u="1">↶ تراجع</button><button data-x="1">🗑️ مسح</button></div><canvas></canvas>';
+  const host=sec.querySelector('.withlb>div:last-child')||sec;const hd=host.querySelector(':scope>.exh,:scope>.hd,:scope>.chk,:scope>.ass');
+  const sp=document.createElement('div');sp.className='wsplit';const main=document.createElement('div');
+  [...host.children].filter(c=>c!==hd&&!c.matches('aside')).forEach(c=>main.appendChild(c));if(hd)hd.after(sp);else host.prepend(sp);sp.append(main,w);
   const cv=w.querySelector('canvas');let st={c:CL[0][0],s:6,e:false},S2=[],cur=null;const key='j47_ink_'+id;
   try{S2=JSON.parse(localStorage.getItem(key)||'[]')}catch(x){}
   const save=()=>{try{localStorage.setItem(key,JSON.stringify(S2))}catch(x){}};
@@ -1229,8 +1236,9 @@ document.addEventListener('click',e=>{const td=e.target.closest('.ttab td.hide')
    else if(b.dataset.e){st.e=true;all.forEach(x=>{if(x.dataset.c)x.classList.remove('on')});b.classList.add('on')}
    else if(b.dataset.u){S2.pop();save();draw()}
    else if(b.dataset.x){if(S2.length&&confirm('مسح كل ما كُتب في مساحة الحل؟')){S2=[];save();draw()}}
-   else if(b.dataset.b){w.classList.toggle('big');b.textContent=w.classList.contains('big')?'⤡ تصغير':'⤢ تكبير';fit()}});
-  new ResizeObserver(fit).observe(cv)})}
+   else if(b.dataset.h){const h=sp.classList.toggle('hidew');b.textContent=h?'✍️ مساحة الحل':'◀ إخفاء المساحة';fit()}});
+  new ResizeObserver(fit).observe(cv)});
+ const hh=()=>{const t=document.querySelector('.top');if(t)document.documentElement.style.setProperty('--hh',t.offsetHeight+'px')};hh();const tp=document.querySelector('.top');if(tp)new ResizeObserver(hh).observe(tp)}
 
 /* ---------- الاستقبال المباشر للحلول (بدون حسابات) ---------- */
 const SITE='https://math2-eta.vercel.app/jathr-4-7/';
