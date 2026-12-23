@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<base href="/games/">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-180.png">
+<meta name="theme-color" content="#1f0d2b">
+<title>رياضيات ثاني ثانوي</title>
+<meta name="claude:search" content="صفحة مراجعات تفاعلية بالعربية لرياضيات الصف الثاني الثانوي على خلفية فضاء وقت الغروب: سباق صواريخ للدوال العكسية والجذور، وعجلة حظ وسلالم وثعابين وصناديق كنز لكثيرات الحدود ودوالها. تُختار اللعبة فتفتح داخل الصفحة. Arabic grade 11 math review games hub, classroom game arcade.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="lib/fonts.css">
+<style>
+:root{color-scheme:dark;--bg:#1f0d2b;--card:#321a42;--ink:#fff;--soft:#eadcf2;--sun:#ffd23f;--dark:#24102f}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 18px/1.65 Tajawal,Tahoma,sans-serif;overflow-x:clip}
+h1,h2{font-family:Lalezar,Tajawal,sans-serif;font-weight:400;line-height:1.15;margin:0}
+button{font:inherit;color:inherit;border:0;cursor:pointer;border-radius:14px;min-height:46px}
+button:focus-visible{outline:4px solid #fff;outline-offset:3px}
+.go{background:var(--sun);color:var(--dark);font-weight:800;font-size:1.1em;padding:9px 32px;box-shadow:0 5px 0 #b98a00}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#home{min-height:100%;position:relative;overflow:hidden;display:flex;flex-direction:column;background:linear-gradient(0deg,#ffb84d 0,#ff6a55 14%,#a52a63 40%,#3b1450 72%,#170824 100%)}
+#stars{position:absolute;inset:0;width:100%;height:100%}
+#home>header,#home>main{position:relative;width:100%;max-width:1240px;margin:0 auto;padding:clamp(24px,4vw,48px) clamp(16px,4vw,48px) 0}
+h1{font-size:clamp(42px,6vw,72px);color:var(--sun)}
+#inst{margin-top:14px;font-size:1em;padding:8px 24px}
+header p{margin:4px 0 0;color:var(--soft)}
+#list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:20px;padding-bottom:40px}
+.g{background:#24102fe6;border-radius:26px;padding:22px 24px 26px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.g svg{width:min(100%,354px);height:auto}
+.g h2{font-size:clamp(30px,3.4vw,44px)}
+.gm{color:var(--sun);font-size:20px}
+@media(min-width:900px){#list{grid-template-columns:repeat(2,minmax(0,1fr))!important}.g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:22px;align-content:center;justify-items:start}.g svg{grid-row:1/7;align-self:center;max-height:none}.g h2{font-size:clamp(28px,2.7vw,38px)}}
+.g p{margin:0;color:var(--soft)}
+.g .go{margin-top:auto}
+.g ul{list-style:none;margin:2px 0 10px;padding:0;display:flex;flex-wrap:wrap;gap:4px 22px;font-weight:700}
+@media(min-width:760px){.one #list{grid-template-columns:minmax(0,2.2fr) minmax(0,1fr)}.one .g:first-child{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);column-gap:26px;align-content:center;justify-items:start}.one .g:first-child svg{grid-row:1/6;max-height:340px;align-self:center}}
+.hill{position:relative;display:block;width:100%;height:110px;margin-top:auto}
+</style>
+<div id="home">
+ <svg id="stars" aria-hidden="true"></svg>
+ <header><h1>رياضيات ثاني ثانوي</h1><p>مراجعات الصف الثاني الثانوي. اختاري المراجعة وابدئي التحدي.</p><button class="go" id="inst" hidden>ثبّتي المنصة على سطح المكتب</button></header>
+ <main id="list"></main>
+ <svg class="hill" viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40Q90 8 190 34T400 24V90H0Z" fill="#6d1f3f"/><path d="M0 62Q130 38 240 58T400 50V90H0Z" fill="#3a1030"/></svg>
+ <div style="background:#3a1030;padding:0 16px 18px;text-align:center;font-weight:700;position:relative">معلمة المادة: هند العديني</div>
+</div>
+<style>
+#play{height:100%;display:flex;flex-direction:column}
+#play nav{display:flex;align-items:center;gap:14px;padding:6px 14px;background:var(--dark)}
+#play nav button{background:var(--card);padding:6px 18px;font-weight:700}
+#play nav b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#play iframe{flex:1;width:100%;border:0;background:var(--bg)}
+dialog{background:var(--card);color:var(--ink);border:0;border-radius:22px;padding:24px;max-width:min(420px,90vw)}
+dialog::backdrop{background:#000a}
+dialog div{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+dialog .no{background:#5a3570;padding:9px 24px;font-weight:700}
+</style>
+<div id="play" hidden><nav><button id="back">كل الألعاب</button><b id="nm"></b></nav></div>
+<dialog id="ask"><h2>الخروج من اللعبة؟</h2><p style="margin:8px 0 0">المطاردة الحالية ونقاطها لن تُحفظ.</p><div><button class="go" id="stay">متابعة اللعب</button><button class="no" id="leave">خروج</button></div></dialog>
+<script>
+{
+/* لإضافة لعبة: ضعي ملفها بجانب هذا الملف ثم أضيفي سطرًا هنا.
+   id بالإنجليزية، art اسم رسمة الغلاف من ART */
+const GAMES=[
+{id:'roots',file:'roots.html',name:'الدوال العكسية والجذور',game:'سباق كوكب الجذور',topic:'مراجعة الدوري الرابع: العمليات على الدوال، والدالة العكسية، ودوال الجذر التربيعي، والعبارات الجذرية',info:['20 تحديًا','فريقان أو 4 فرق أو لاعبة واحدة'],art:'rocket'},
+{id:'poly1',file:'poly1.html',name:'كثيرات الحدود 1',game:'عجلة الحظ المركبة',topic:'الأعداد المركبة، والمميز، وجذور المعادلة التربيعية',info:['18 سؤالًا','من فريقين إلى 4 فرق، أو لاعبة واحدة'],art:'wheel'},
+{id:'poly2',file:'poly2.html',name:'كثيرات الحدود 2',game:'سلالم وثعابين',topic:'العمليات، والقسمة التركيبية، والتمثيل البياني، والتحليل',info:['20 سؤالًا','فريقان أو 4 فرق أو لاعبة واحدة'],art:'snakes'},
+{id:'poly3',file:'poly3.html',name:'كثيرات الحدود 3',game:'كنز الأصفار',topic:'حل المعادلات، ونظريتا الباقي والعوامل، والجذور والأصفار',info:['18 سؤالًا','من فريقين إلى 4 فرق، أو لاعبة واحدة'],art:'chest'}
+];
+const $=i=>document.getElementById(i);
+$('stars').innerHTML=Array.from({length:70},(_,i)=>`<circle cx="${i*37.7%100}%" cy="${(i*i*7.3+i*11)%60}%" r="${1+i%3*.7}" fill="#fff" opacity="${.4+i%4*.2}"/>`).join('');
+const ART={
+rocket:()=>`<svg viewBox="0 0 400 260" aria-hidden="true" style="border-radius:18px"><rect width="400" height="260" fill="#3b1450"/><path d="M0 200Q120 150 400 210V260H0Z" fill="#ff6a55"/><g fill="#fff">${Array.from({length:26},(_,i)=>`<circle cx="${i*83%400}" cy="${i*i*17%170+8}" r="${1.2+i%3*.8}"/>`).join('')}</g><path d="M206 88Q290 24 392 40" fill="none" stroke="#7fe3ff" stroke-width="9" stroke-linecap="round"/><circle cx="298" cy="76" r="52" fill="#ffb53f"/><path d="M338 42A62 62 0 0 1 262 114A52 52 0 0 0 338 42Z" fill="#0003"/><path d="M268 78l9-5 12 25 14-46h28" fill="none" stroke="#24102f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M206 88Q210 106 298 90T392 40" fill="none" stroke="#7fe3ff" stroke-width="9" stroke-linecap="round"/><g transform="translate(118 166) rotate(52) scale(1.25)"><path d="M-14 36Q0 100 14 36Z" fill="#ff8a1f"/><path d="M-7 36Q0 72 7 36Z" fill="#fff3a8"/><path d="M-16 8L-32 34l4 8 16-8zM16 8L32 34l-4 8-16-8z" fill="#ff5470"/><path d="M0 -46C16 -30 18 2 12 38H-12C-18 2 -16 -30 0 -46Z" fill="#fff"/><path d="M0 -46C16 -30 18 2 12 38H3C11 6 10 -24 0 -46Z" fill="#cdbfd6"/><path d="M0 -46C8 -38 12 -30 14 -20H-14C-12 -30 -8 -38 0 -46Z" fill="#ff5470"/><circle cy="-4" r="8" fill="#24102f"/><circle cy="-4" r="5.500" fill="#7fe3ff"/></g></svg>`,
+wheel:()=>{const C=['#35c9ff','#ffd23f','#24102f','#5fe08a','#ff8a3d','#fff','#24102f','#b79bff'],P=(a,r)=>[200+r*Math.sin(a*.01745),138-r*Math.cos(a*.01745)].map(n=>n.toFixed(1)).join(' ');return `<svg viewBox="0 0 400 260" aria-hidden="true" style="border-radius:18px"><rect width="400" height="260" fill="#e8447a"/>${Array.from({length:12},(_,i)=>`<path d="M200 138L${P(i*30,340)}L${P(i*30+15,340)}Z" fill="#f0588b"/>`).join('')}<circle cx="200" cy="138" r="112" fill="#1c1247"/>${C.map((c,i)=>`<path d="M200 138L${P(i*45-22.5,98)}A98 98 0 0 1 ${P(i*45+22.5,98)}Z" fill="${c}" stroke="#1c1247" stroke-width="4"/>`).join('')}<circle cx="200" cy="138" r="30" fill="#ffd23f" stroke="#1c1247" stroke-width="6"/><text x="200" y="152" font-size="40" font-style="italic" font-weight="700" font-family="Georgia,serif" fill="#1c1247" text-anchor="middle">i</text><path d="M184 14H216L200 52Z" fill="#fff" stroke="#1c1247" stroke-width="5" stroke-linejoin="round"/></svg>`},
+snakes:()=>{const C=['#fff3d6','#ffd9a0','#ffc4b0','#d6efc8'];let g='';for(let y=0;y<4;y++)for(let x=0;x<6;x++)g+=`<rect x="${x*67}" y="${y*65}" width="67" height="65" fill="${C[(x*3+y*5+(x*y))%4]}" stroke="#3b1a10" stroke-width="3"/>`;const s='M322 50C230 10 250 120 170 96S110 220 50 196',l='M284 236L340 100M314 246L370 110M293 214l30 10M303 190l30 10M313 166l30 10M323 142l30 10M333 118l30 10';return `<svg viewBox="0 0 400 260" aria-hidden="true" style="border-radius:18px">${g}<g fill="none" stroke-linecap="round"><path d="${l}" stroke="#3b1a10" stroke-width="13"/><path d="${l}" stroke="#e08a2e" stroke-width="7"/><path d="${s}" stroke="#250e07" stroke-width="30"/><path d="${s}" stroke="#0c7d50" stroke-width="22"/><path d="${s}" stroke="#fff9" stroke-width="6" stroke-dasharray="2 20"/></g><ellipse cx="328" cy="52" rx="28" ry="22" fill="#0c7d50" stroke="#250e07" stroke-width="4"/><circle cx="332" cy="43" r="7" fill="#fff"/><circle cx="332" cy="61" r="7" fill="#fff"/><circle cx="334" cy="43" r="3" /><circle cx="334" cy="61" r="3"/><g transform="translate(86 74) rotate(-14)"><rect x="-34" y="-34" width="68" height="68" rx="14" fill="#fff" stroke="#250e07" stroke-width="5"/><g fill="#d6243e"><circle r="7"/><circle cx="-17" cy="-17" r="7"/><circle cx="17" cy="17" r="7"/><circle cx="17" cy="-17" r="7"/><circle cx="-17" cy="17" r="7"/></g></g></svg>`},
+chest:()=>`<svg viewBox="0 0 400 260" aria-hidden="true" style="border-radius:18px"><rect width="400" height="260" fill="#8fe0e4"/><circle cx="66" cy="50" r="26" fill="#fff6cf"/><path d="M0 96H400V170H0Z" fill="#25a6bd"/><path d="M0 172Q110 120 220 146T400 138V260H0Z" fill="#f3d59b"/><ellipse cx="206" cy="232" rx="118" ry="13" fill="#0002"/><path d="M116 122L132 58Q206 30 280 58L296 122Z" fill="#6b3a1a" stroke="#3a2210" stroke-width="7"/><path d="M116 122H296L286 148H126Z" fill="#2a1508"/><g fill="#ffd23f" stroke="#a8740a" stroke-width="4"><circle cx="156" cy="128" r="19"/><circle cx="256" cy="128" r="19"/><circle cx="184" cy="116" r="20"/><circle cx="230" cy="114" r="20"/></g><path d="M186 82h42l16 20-37 38-37-38z" fill="#48d6ff" stroke="#3a2210" stroke-width="5" stroke-linejoin="round"/><path d="M192 104h30l-15 28z" fill="#fff9"/><path d="M112 136H300V228H112Z" fill="#8a4c20" stroke="#3a2210" stroke-width="7"/><path d="M146 139V225M266 139V225" stroke="#ffd23f" stroke-width="15"/><rect x="190" y="126" width="32" height="38" rx="7" fill="#ffd23f" stroke="#3a2210" stroke-width="5"/><circle cx="206" cy="145" r="6" fill="#3a2210"/></svg>`};
+const planet=g=>ART[g.art]();
+$('home').classList.toggle('one',GAMES.length==1);
+$('list').innerHTML=GAMES.map(g=>`<section class="g">${planet(g)}<h2>${g.name}</h2><b class="gm">${g.game}</b><p>${g.topic}</p><ul>${g.info.map(x=>`<li>${x}</li>`).join('')}</ul><button class="go" data-g="${g.id}" aria-label="ابدئي ${g.name}">ابدئي اللعب</button></section>`).join('');
+let race=false,open=null;
+function route(){const g=GAMES.find(x=>'#'+x.id==location.hash);if((g&&g.id)===open)return;const old=document.querySelector('iframe');if(old)old.remove();open=g&&g.id;race=false;
+ $('home').hidden=!!g;$('play').hidden=!g;
+ if(g){$('nm').textContent=g.name;const f=document.createElement('iframe');f.allow='fullscreen *; autoplay *';f.allowFullscreen=true;f.title=g.name;f.src=g.file;$('play').append(f);f.onload=()=>f.focus()}}
+const go=h=>{location.hash=h;route()};
+const home=()=>{$('ask').close();go('home')};
+$('list').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b)go(b.dataset.g)});
+$('back').onclick=()=>race?$('ask').showModal():home();
+$('stay').onclick=()=>$('ask').close();$('leave').onclick=home;
+addEventListener('message',e=>{const f=document.querySelector('iframe');if(f&&e.source===f.contentWindow&&e.data&&'race' in e.data)race=!!e.data.race});
+addEventListener('hashchange',route);route();
+/* التثبيت على سطح المكتب والعمل بلا إنترنت */
+let ask=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;$('inst').hidden=false});
+addEventListener('appinstalled',()=>{$('inst').hidden=true});
+$('inst').onclick=async()=>{if(!ask)return;ask.prompt();await ask.userChoice;ask=null;$('inst').hidden=true};
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/games/sw.js',{scope:'/games/'}).catch(()=>{});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>كثيرات الحدود 1: الأعداد المركبة والجذور</title>
+<meta name="claude:search" content="لعبة عجلة حظ تفاعلية بالعربية لمراجعة الأعداد المركبة والمميز وجذور المعادلة التربيعية في رياضيات ثاني ثانوي. يلف الفريق العجلة لتحدد قيمة السؤال أو فرصة نهب، ثم يجيب. فريقان أو ثلاثة أو لاعبة واحدة. Spin the wheel classroom quiz on complex numbers, Wheel of Fortune style.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="lib/fonts.css">
+<link rel="stylesheet" href="lib/katex.min.css">
+<style>
+:root{color-scheme:dark;--bg:#1c1247;--card:#35257a;--ink:#fff;--soft:#e4defa;--sun:#ffd23f;--dark:#110a30;--t0:#ff5470;--t1:#35c9ff;--t2:#ffb01f;--t3:#5fe08a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 18px/1.6 Tajawal,Tahoma,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:Lalezar,Tajawal,sans-serif;font-weight:400;line-height:1.15;margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:14px;min-height:48px;touch-action:manipulation}
+button:focus-visible,input:focus-visible,svg:focus-visible{outline:4px solid #fff;outline-offset:3px}
+button:disabled{cursor:default}
+.m{direction:ltr;unicode-bidi:isolate;display:inline-block;max-width:100%}
+.katex{font-size:1.12em}
+/* أسس أكبر حتى يتضح الفرق بين التربيع والتكعيب على السبورة */
+.katex .msupsub .fontsize-ensurer.reset-size6.size3,.katex .msupsub .sizing.reset-size6.size3{font-size:.88em}
+.go{background:var(--sun);color:var(--dark);font-weight:800;padding:10px 28px;font-size:1.15em;box-shadow:0 5px 0 #b98a00}
+.go:active{transform:translateY(4px);box-shadow:0 1px 0 #b98a00}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#app{display:grid;grid-template-columns:minmax(260px,34%) minmax(0,1fr);height:100%}
+#sky{position:relative;overflow:hidden;background:#e8447a}
+#sky::before{content:"";position:absolute;inset:-50%;background:repeating-conic-gradient(#f0588b 0 10deg,#e03a70 10deg 20deg)}
+#road,#bad{display:none}
+#rks{position:absolute;inset:0;display:grid;place-items:center}
+.wh{position:relative;width:min(92%,62vh)}
+.wh svg{display:block;width:100%;height:auto;overflow:visible}
+#disc{transform-box:fill-box;transform-origin:center;transform:rotate(var(--r,0deg));transition:transform 3s cubic-bezier(.12,.75,.12,1)}
+.big{display:grid;justify-items:center;gap:20px;margin:auto 0;text-align:center}
+.big .go{font-size:clamp(28px,3.4vw,46px);padding:16px 60px;border-radius:22px}
+.prz{color:var(--sun);font-weight:800}
+.rk.turn b{background:var(--sun);color:var(--dark)}
+@media(max-width:899px){
+ #app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+ #sky{height:150px}
+ #sky{height:230px}.wh{width:214px}
+}
+</style>
+<div id="app" dir="rtl">
+<div id="sky" aria-hidden="true">
+ <div id="road"></div>
+ <div id="bad"></div>
+ <div id="rks"></div>
+</div>
+<style>
+#main{overflow-y:auto;padding:16px clamp(16px,3vw,44px) 28px;position:relative;display:flex;flex-direction:column;gap:14px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bar .sp{flex:1}
+.ic{background:var(--card);padding:6px 14px;font-size:16px;font-weight:700}
+.ic:hover{background:#432f94}
+.endb{background:#8f1d36}.endb:hover{background:#b02746}.endb.sure{background:var(--sun);color:var(--dark)}
+.start{max-width:760px;margin:auto 0;display:grid;gap:16px}
+.start h1{font-size:clamp(42px,6vw,72px);color:var(--sun)}
+.start p{margin:0;color:var(--soft)}
+.seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.seg button,.tog{background:var(--card);font-weight:800;padding:12px 8px;border:3px solid transparent}
+.seg [aria-pressed=true],.tog[aria-pressed=true]{border-color:var(--sun);background:#4a38a0}
+.names{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.names input{width:100%;min-height:50px;border-radius:14px;border:3px solid var(--c);background:var(--dark);padding:6px 14px;font-weight:700}
+</style>
+<main id="main"></main>
+</div>
+<style>
+.scs{display:flex;gap:8px;flex-wrap:wrap}
+.sc{flex:1 1 110px;background:var(--card);border-radius:14px;padding:6px 14px;border:3px solid transparent;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.sc span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.sc b{font:400 28px/1.2 Lalezar,sans-serif;color:var(--c)}
+.sc.on{border-color:var(--c);background:#4a38a0}
+.tm{display:flex;align-items:center;gap:12px;direction:ltr}
+.tm i{flex:1;height:16px;border-radius:9px;background:var(--dark);overflow:hidden}
+.tm i u{display:block;height:100%;background:var(--sun);border-radius:9px;transition:width .25s linear}
+.tm b{font:400 34px/1 Lalezar,sans-serif;width:2.6em;text-align:center}
+.tm.hot u{background:#ff3b52}.tm.hot b{color:#ff8593;animation:pl .5s infinite alternate}
+@keyframes pl{to{transform:scale(1.25)}}
+.qt{font-size:clamp(20px,2.5vw,38px);font-weight:700;line-height:1.7}
+.lab{color:var(--soft);font-size:16px;font-weight:700}
+.duo{display:grid;gap:16px;align-items:start}
+.duo.f{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.fig{background:#fff;color:#1c1122;border-radius:14px;padding:10px;direction:ltr}
+.fig>svg{display:block;width:100%;height:auto;max-height:52vh}
+.ops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.op{display:flex;align-items:center;gap:12px;padding:10px 14px;min-height:clamp(62px,9vh,96px);font-size:clamp(18px,1.9vw,27px);font-weight:800;color:#fff;box-shadow:inset 0 -6px 0 #0003;transition:transform .12s}
+.op:not(:disabled):hover{transform:scale(1.02)}
+.op kbd{font:800 20px/38px Tajawal;width:38px;flex:none;border-radius:50%;background:#0004;text-align:center}
+.op .x{flex:1;text-align:center}
+.o0{background:#cf2744}.o1{background:#1a66d0}.o2{background:#a85a00}.o3{background:#0c7d50}
+.duo:not(.f)>.duo>.ops>.op{min-height:clamp(58px,12.5vh,150px);font-size:clamp(18px,2.2vw,36px)}
+.op.cut{opacity:.22}.op.dim{opacity:.3}
+.op.yes{outline:5px solid var(--sun);opacity:1}
+.op.bad{opacity:.45;text-decoration:line-through}
+.pw{display:flex;gap:10px;flex-wrap:wrap}
+.pw button{background:var(--card);border:2px dashed #a99be8;font-weight:700;padding:6px 18px}
+.pw button:disabled{opacity:.4}
+.pw .act{background:var(--sun);color:var(--dark);border-style:solid;opacity:1!important}
+.steps{display:grid;gap:9px}
+.st{display:flex;align-items:center;gap:14px;background:#4a38a0;padding:8px 16px;text-align:left;direction:ltr;font-size:clamp(17px,1.7vw,24px);border-radius:14px;min-height:54px;width:100%}
+button.st:hover{background:#277683}
+.st.ok{background:#0c7d50}
+.st em{font:400 24px/1 Lalezar;width:26px;color:var(--sun)}
+.sol{background:var(--card);border-radius:16px;padding:14px 18px;display:grid;gap:8px}
+.sol h2{font-size:30px}
+.sol .eq{direction:ltr;text-align:left;display:grid;gap:9px;font-size:clamp(18px,1.6vw,23px);overflow-x:auto;overflow-y:hidden;padding:3px 0}
+.good h2{color:#6ff0a4}.miss h2{color:#ff9aa7}
+.shake{animation:sh .4s}
+@keyframes sh{20%{transform:translateX(12px)}40%{transform:translateX(-12px)}60%{transform:translateX(8px)}80%{transform:translateX(-6px)}}
+#pop{position:fixed;inset:0;display:none;place-items:center;pointer-events:none;z-index:9;text-align:center}
+#pop.on{display:grid}
+#pop div{background:var(--sun);color:var(--dark);padding:14px 60px;font:400 clamp(34px,6vw,76px)/1.2 Lalezar,sans-serif;width:100%;animation:zi .35s cubic-bezier(.2,1.8,.5,1)}
+#pop small{display:block;font:700 clamp(17px,2vw,26px)/1.5 Tajawal}
+#pop.full{background:var(--bg)}
+#pop.full div{background:none;color:var(--sun);font-size:min(46vw,300px)}
+@keyframes zi{from{transform:scale(.3);opacity:0}}
+.pod{display:flex;align-items:end;gap:10px;height:min(40vh,300px)}
+.pod div{flex:1;background:var(--c);color:var(--dark);border-radius:16px 16px 0 0;padding:10px 6px;text-align:center;font-weight:800;min-height:112px;height:var(--h);overflow:hidden}
+.pod b{display:block;font:400 clamp(28px,4vw,46px)/1.1 Lalezar}
+details{background:var(--card);border-radius:14px;padding:10px 16px}summary{cursor:pointer;font-weight:700;min-height:32px}
+.cf{position:fixed;top:-20px;width:12px;height:18px;z-index:8;pointer-events:none;animation:cf 3.4s linear forwards}
+@keyframes cf{to{transform:translateY(108vh) rotate(900deg)}}
+.pt{width:100%;border-collapse:collapse;font-size:clamp(16px,1.5vw,21px)}
+.pt th,.pt td{border:1px solid #a99be866;padding:7px 10px;text-align:center}
+.pt th{background:#0003}.pt tr.now td{background:#ffd23f2e}
+.fig .pt td,.fig .pt th{border-color:#b9c4c6}.fig .pt tr.now td{background:#ffe48a}
+.tt button{width:100%;min-height:46px;border-radius:10px;background:#4a38a0;font-weight:800;font-size:20px}
+.tt td{padding:3px}.tt .t{background:#0c7d50}.tt .f{background:#cf2744}.tt .e{outline:4px solid var(--sun);outline-offset:-4px}
+.pt .m,.op .m{white-space:nowrap}
+.fig .pt{font-size:clamp(14px,1.15vw,19px)}.fig .pt td,.fig .pt th{padding:5px 6px}
+.duo.f .ops{grid-template-columns:minmax(0,1fr);gap:8px}.duo.f .op{min-height:52px;padding:6px 14px}
+.qt.long{font-size:clamp(18px,1.7vw,27px)}
+.op.txt{font-size:clamp(17px,1.5vw,25px)!important;line-height:1.45}
+.op .x table{width:100%;max-width:330px;margin:auto;background:#fff;color:#1c1c1c;border-collapse:collapse;border-radius:8px;font-size:15px;line-height:1.35}.op .x td,.op .x th{border:1px solid #9aa;padding:2px 4px;text-align:center}
+.op .x>svg{background:#fff;border-radius:10px;width:100%;max-width:190px;height:auto;display:block;margin:auto}
+.hintt{color:var(--sun);font-weight:700;min-height:1.6em}
+@media(max-width:520px){.sc{flex-basis:40%}.ops{grid-template-columns:minmax(0,1fr);gap:9px}.op{min-height:56px}.seg{gap:7px;grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<div id="pop" aria-live="assertive"></div>
+<script src="lib/katex.min.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),main=$('main'),pop=$('pop');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const tex=t=>`<span class="m">${window.katex?katex.renderToString('\\displaystyle '+t,{throwOnError:false}):esc(t)}</span>`;
+const mix=s=>s.split('$').map((p,i)=>i%2?tex(p):p).join('');
+
+/* مراجعة الباب الثالث، الأسئلة 1 إلى 17 والمقالي 1. النص بين علامتي $ رياضيات، و a رقم الإجابة الصحيحة بدءًا من 0 */
+const RT=['جذران حقيقيان','جذر حقيقي واحد','3 جذور حقيقية','جذران مركبان'];
+const Q=[
+{k:'mc',r:'a',n:1,q:'$3i\\cdot4i=\\cdots$',o:['$12i$','$12$','$-12$','$-12i$'],a:[2],s:['3i\\cdot4i=12i^2','\\Rightarrow 12(-1)=-12']},
+{k:'mc',r:'a',n:2,q:'نكتب $\\sqrt{-45}$ في أبسط صورة كما يلي:',o:['$3\\sqrt3$','$3i\\sqrt5$','$3i\\sqrt3$','$3\\sqrt5$'],a:[1],s:['\\sqrt{-1}\\cdot\\sqrt9\\cdot\\sqrt5','\\Rightarrow 3i\\sqrt5']},
+{k:'mc',r:'a',n:3,q:'$\\sqrt{-20}\\cdot\\sqrt{-12}$ تساوي',o:['$-4\\sqrt{15}$','$4\\sqrt{15}$','$4i\\sqrt{15}$','$-4i\\sqrt{15}$'],a:[0],s:['2i\\sqrt5\\cdot2i\\sqrt3=4i^2\\sqrt{15}','\\Rightarrow -4\\sqrt{15}']},
+{k:'mc',r:'a',n:4,q:'حل المعادلة $x^2+4=0$ في مجموعة الأعداد التخيلية هو',o:['$\\pm2$','$\\pm2i$','$\\pm4$','$-4$'],a:[1],s:['x^2=-4','\\Rightarrow x=\\pm\\sqrt{-4}=\\pm2i']},
+{k:'mc',r:'a',n:5,q:'قيمتا $a,b$ على الترتيب اللتان تجعلان المعادلة $3a+(4b+2)i=9-6i$ صحيحة هما',o:['$3\\,,\\,2$','$3\\,,\\,-2$','$9\\,,\\,6$','$2\\,,\\,3$'],a:[1],s:['3a=9\\Rightarrow a=3','4b+2=-6\\Rightarrow 4b=-8\\Rightarrow b=-2'],t:'نساوي الجزأين الحقيقيين، ثم الجزأين التخيليين.'},
+{k:'mc',r:'a',n:6,q:'$(-2+5i)+(1-7i)=\\cdots$',o:['$-3-2i$','$3+2i$','$-1+2i$','$-1-2i$'],a:[3],s:['(-2+1)+(5-7)i','\\Rightarrow -1-2i']},
+{k:'mc',r:'a',n:7,q:'$(3+7i)-(2+i)=\\cdots$',o:['$1-6i$','$1+6i$','$-1+6i$','$-5i$'],a:[1],s:['(3-2)+(7-1)i','\\Rightarrow 1+6i']},
+{k:'mc',r:'a',n:8,q:'$(2+i)(3-5i)=\\cdots$',o:['$-11+7i$','$11+7i$','$-11-7i$','$11-7i$'],a:[3],s:['6-10i+3i-5i^2','\\Rightarrow 6-7i+5','\\Rightarrow 11-7i']},
+{k:'mc',r:'a',n:9,q:'$\\frac{2i}{3+i}=\\cdots$',o:['$-\\frac15+\\frac35i$','$\\frac15-\\frac35i$','$\\frac15+\\frac35i$','$-\\frac15-\\frac35i$'],a:[2],s:['\\frac{2i}{3+i}\\cdot\\frac{3-i}{3-i}=\\frac{6i-2i^2}{9-i^2}','\\Rightarrow \\frac{2+6i}{10}=\\frac15+\\frac35i'],t:'نضرب البسط والمقام في مرافق المقام.'},
+{k:'mc',r:'a',n:10,q:'$\\frac{4-2i}{7+3i}=\\cdots$',o:['$\\frac{11}{29}-\\frac{13}{29}i$','$\\frac{11}{29}-\\frac{14}{29}i$','$\\frac{13}{29}-\\frac{17}{29}i$','$\\frac{11}{29}+\\frac{13}{29}i$'],a:[0],s:['\\frac{(4-2i)(7-3i)}{(7+3i)(7-3i)}=\\frac{28-12i-14i+6i^2}{49+9}','\\Rightarrow \\frac{22-26i}{58}=\\frac{11}{29}-\\frac{13}{29}i']},
+{k:'mc',r:'a',n:11,q:'$i^{36}$ تساوي',o:['$-i$','$i$','$1$','$-1$'],a:[2],s:['i^{36}=(i^2)^{18}','\\Rightarrow (-1)^{18}=1']},
+{k:'mc',r:'a',n:12,q:'$i^{31}$ تساوي',o:['$i$','$-i$','$1$','$-1$'],a:[1],s:['i^{31}=i^{30}\\cdot i=(i^2)^{15}\\cdot i','\\Rightarrow (-1)^{15}\\cdot i=-i']},
+{k:'mc',r:'a',n:13,q:'عدد جذور المعادلة $2x^2-6x+9=0$ هو',o:['جذران حقيقيان نسبيان','جذران حقيقيان غير نسبيين','جذر حقيقي واحد','جذران مركبان'],a:[3],s:['b^2-4ac=(-6)^2-4(2)(9)','\\Rightarrow 36-72=-36<0'],t:'المميز سالب، إذن للمعادلة جذران مركبان.'},
+{k:'mc',r:'a',n:14,q:'عدد جذور المعادلة $x^2+3x+10=0$ هو',o:RT,a:[3],s:['3^2-4(1)(10)=9-40','\\Rightarrow -31<0'],t:'المميز سالب، إذن للمعادلة جذران مركبان.'},
+{k:'mc',r:'a',n:15,q:'عدد جذور المعادلة التربيعية الممثلة بالشكل المقابل',fig:'g15',o:RT,a:[0],s:[],t:'التمثيل البياني يقطع المحور $x$ في نقطتين.'},
+{k:'mc',r:'a',n:16,q:'عدد جذور المعادلة التربيعية الممثلة بالشكل المقابل',fig:'g16',o:RT,a:[3],s:[],t:'التمثيل البياني لا يقطع المحور $x$، إذن للمعادلة جذران مركبان.'},
+{k:'mc',r:'a',n:17,q:'حل المعادلة $x^2-6x+10=0$ يساوي',o:['$3\\pm2i$','$-3\\pm i$','$3\\pm i$','$4\\pm i$'],a:[2],s:['x=\\frac{6\\pm\\sqrt{36-40}}{2}','\\Rightarrow \\frac{6\\pm2i}{2}=3\\pm i']},
+{k:'pt',r:'c',n:1,q:'أوجدي الناتج في أبسط صورة: $\\sqrt{-20}\\cdot\\sqrt{-12}$ ، $\\frac{-2i}{3+5i}$',parts:[{p:'$\\sqrt{-20}\\cdot\\sqrt{-12}=$',o:['$4\\sqrt{15}$','$-4\\sqrt{15}$','$4i\\sqrt{15}$'],a:1},{p:'لتبسيط $\\frac{-2i}{3+5i}$ نضرب البسط والمقام في:',o:['$3-5i$','$3+5i$','$-3-5i$'],a:0},{p:'بعد الضرب:',o:['$\\frac{10-6i}{34}$','$\\frac{-10-6i}{16}$','$\\frac{-10-6i}{34}$'],a:2},{p:'أبسط صورة:',o:['$-\\frac{5}{17}-\\frac{3}{17}i$','$\\frac{5}{17}-\\frac{3}{17}i$','$-\\frac{5}{17}+\\frac{3}{17}i$'],a:0}],s:[]}
+];
+const N=Q.length,R={a:['مراجعة الباب الثالث','اختيار من متعدد',120,'أسرع إجابة تكسب أكثر'],c:['الأسئلة المقالية','الحل بالخطوات',120,'أكملي الحل خطوة خطوة']};
+const L=['أ','ب','ج','د'],C=['--t0','--t1','--t2','--t3'],col=t=>`var(${C[t]})`;
+const fresh=()=>({scr:'start',mode:2,names:['فريق 1','فريق 2','فريق 3','فريق 4'],timer:true,snd:true});
+let S=fresh(),last=0,tk=0,popT=0;
+
+/* الصوت */
+let ac;const tone=(f,d=.12,type='square',v=.06,at=0,to)=>{if(!S.snd||!ac)return;const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;o.type=type;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)};
+const win=()=>[523,659,784,1047].forEach((f,i)=>tone(f,.2,'square',.07,i*.08)),lose=()=>tone(300,.5,'sawtooth',.08,0,70),whoosh=()=>tone(120,.7,'sawtooth',.06,0,900);
+let beat=0,nextB=0;
+const music=now=>{if(!S.snd||!ac||now<nextB)return;const hot=S.timer&&S.left<=10;nextB=now+(hot?170:270);tone(110,.12,'sine',.16,0,45);const n=[110,110,131,110,147,110,131,98][beat++%8];tone(n*2,.1,'triangle',.05,.02);if(hot)tone(880,.05,'square',.03)};
+
+/* المشهد */
+const rival=()=>{const e=S.scr=='end'||S.review?S.over:(S.i||0)+(S.done?1:S.timer&&S.max?1-S.left/S.max:0);return Math.round(165*Math.min(N,e))};
+/* مع 4 فرق و18 سؤالًا: آخر سؤالين للفريقين الأقل نقاطًا */
+const cur=()=>((S.tail&&!S.review?S.tail[S.i-(N-N%S.mode)]||0:S.i%S.mode)+(S.steal?1:0))%S.mode;
+const lanes=()=>S.mode==1?2:S.mode;
+const nm=t=>S.mode==1?(t?'المنافس':S.names[0]):S.names[t];
+const kol=t=>S.mode==1&&t?'#b9bfc6':col(t);
+const still=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* قيم العجلة: v نقاط السؤال، rob نقاط تُنهب من أقوى منافس */
+const W=[{t:'100',v:100},{t:'300',v:300},{t:'نهب',v:100,rob:150},{t:'200',v:200},{t:'150',v:150},{t:'500',v:500},{t:'نهب',v:100,rob:150},{t:'250',v:250}],WC=['#35c9ff','#ffd23f','#24102f','#5fe08a','#ff8a3d','#ffffff','#24102f','#b79bff'];
+const val=t=>S.scr=='start'?0:S.mode==1&&t?rival():S.pts[t],rnk=val;
+function drawRk(){const P=(a,r)=>[200+r*Math.sin(a*Math.PI/180),200-r*Math.cos(a*Math.PI/180)].map(n=>n.toFixed(1)).join(' ');
+ $('rks').innerHTML=`<div class="wh"><svg viewBox="0 0 400 412"><circle cx="200" cy="208" r="196" fill="#0003"/><g id="disc" style="--r:${S.rot||0}deg"><circle cx="200" cy="200" r="194" fill="#1c1247"/>${W.map((w,i)=>`<path d="M200 200L${P(i*45-22.5,172)}A172 172 0 0 1 ${P(i*45+22.5,172)}Z" fill="${WC[i]}" stroke="#1c1247" stroke-width="4"/><g transform="rotate(${i*45} 200 200)"><text x="200" y="78" font-size="${w.rob?34:40}" font-weight="800" fill="${w.rob?'#ffd23f':'#1c1247'}" text-anchor="middle">${w.t}</text></g>`).join('')}${Array.from({length:24},(_,i)=>`<circle cx="${P(i*15+7.5,183).split(' ')[0]}" cy="${P(i*15+7.5,183).split(' ')[1]}" r="5" fill="${i%2?'#ffd23f':'#fff'}"/>`).join('')}</g><circle cx="200" cy="200" r="46" fill="#ffd23f" stroke="#1c1247" stroke-width="7"/><path d="M168 168A46 46 0 0 1 232 168A60 60 0 0 0 168 168Z" fill="#fff8"/><text x="200" y="220" font-size="62" font-style="italic" font-weight="700" font-family="Georgia,serif" fill="#1c1247" text-anchor="middle">i</text><path d="M178 -4H222L200 46Z" fill="#fff" stroke="#1c1247" stroke-width="6" stroke-linejoin="round"/></svg></div>`}
+function moveRk(){}
+const boost=()=>whoosh();
+function show(a,b,ms=1500,full){clearTimeout(popT);pop.className='on'+(full?' full':'');pop.innerHTML=`<div>${a}${b?`<small>${b}</small>`:''}</div>`;popT=setTimeout(()=>pop.className='',ms)}
+function confetti(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;for(let i=0;i<70;i++){const e=document.createElement('i');e.className='cf';e.style.cssText=`left:${Math.random()*100}%;background:${col(i%4)};animation-delay:${Math.random()*1.2}s`;document.body.append(e);setTimeout(()=>e.remove(),5000)}}
+
+/* أدوات الرسم */
+const sv=(w,h,l,b)=>`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${l}"><defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#1c1c1c"/></marker></defs><g fill="none" stroke="#1a5fa8" stroke-width="2.6" stroke-linejoin="round">${b}</g></svg>`;
+const tx=(...a)=>a.map(([x,y,t,i])=>`<text x="${x}" y="${y}" font-size="16" font-weight="700" fill="#1c1c1c" stroke="none" text-anchor="middle" ${i?'font-style="italic"':''}>${t}</text>`).join('');
+const ln=(a,b,c,d)=>`<path d="M${a} ${b}L${c} ${d}" marker-start="url(#ar)" marker-end="url(#ar)"/>`;
+const pl=(...p)=>`<path d="M${p.map(q=>q.join(' ')).join('L')}Z"/>`,ds=(a,b)=>`<path d="M${a}L${b}" stroke-dasharray="6 5"/>`;
+const ark=(v,p,q,r,n=1)=>{const f=k=>{const d=Math.hypot(k[0]-v[0],k[1]-v[1]);return[(k[0]-v[0])/d,(k[1]-v[1])/d]},a=f(p),b=f(q),s=a[0]*b[1]-a[1]*b[0]>0?1:0;return Array.from({length:n},(_,i)=>{const R=r+i*5;return `<path stroke="#d6246e" stroke-width="2" d="M${v[0]+a[0]*R} ${v[1]+a[1]*R}A${R} ${R} 0 0 ${s} ${v[0]+b[0]*R} ${v[1]+b[1]*R}"/>`}).join('')};
+const tk1=(p,q,n=1)=>{const d=Math.hypot(q[0]-p[0],q[1]-p[1]),u=[(q[0]-p[0])/d,(q[1]-p[1])/d];return Array.from({length:n},(_,i)=>{const o=(i-(n-1)/2)*6,x=(p[0]+q[0])/2+u[0]*o,y=(p[1]+q[1])/2+u[1]*o;return `<path stroke="#d6246e" d="M${x-u[1]*8} ${y+u[0]*8}L${x+u[1]*8} ${y-u[0]*8}"/>`}).join('')};
+const sq=(x,y,a,b)=>`<path stroke="#d6246e" stroke-width="2" d="M${x+a} ${y}V${y+b}H${x}"/>`;
+const cr=p=>{let d=`M${p[0]}`;for(let i=0;i<p.length-1;i++){const a=p[i-1]||p[i],b=p[i],c=p[i+1],e=p[i+2]||c,f=(c[0]-b[0])*.42;const s=(u,v,w)=>(v[1]-u[1])*(w[1]-v[1])<=0?0:(w[1]-u[1])/(w[0]-u[0]);const m=i?s(a,b,c):(c[1]-b[1])/(c[0]-b[0])*1.4,n=p[i+2]?s(b,c,e):(c[1]-b[1])/(c[0]-b[0])*1.4;d+=`C${b[0]+f} ${b[1]+f*m} ${c[0]-f} ${c[1]-f*n} ${c}`}return d};
+const crv=d=>`<path d="${d}" stroke="#cf2744" stroke-width="4" marker-start="url(#ar)" marker-end="url(#ar)"/>`;
+const axs=(w,h,x,y,l='f(x)')=>`<g stroke="#1c1c1c" stroke-width="2">${ln(8,y,w-8,y)}${ln(x,8,x,h-8)}</g>`+tx([l=='y'?x-14:x+24,20,l,1],[w-14,y+20,'x',1],[x-12,y+18,'O',1]);
+const smp=(f,a,b,X,Y)=>{let d='';for(let i=0;i<=80;i++){const x=a+(b-a)*i/80;d+=(i?'L':'M')+X(x).toFixed(1)+' '+Y(f(x)).toFixed(1)}return d};
+const sd=(c,a,b,r)=>`\\begin{array}{r|rrr${a.length>3?'r':''}}${c}&${a.join('&')}\\\\&&${b.join('&')}\\\\\\hline&${r.join('&')}\\end{array}`;
+const F={
+g15:()=>{const X=x=>160+x*24,Y=y=>120-y*22;return sv(300,220,'قطع مكافئ مفتوح لأسفل يقطع المحور x في نقطتين',axs(300,220,160,120,'y')+crv(smp(x=>-(x+3.2)*(x-1)*.95,-4.2,2,X,Y))+`<g fill="#cf2744" stroke="none"><circle cx="${X(-3.2)}" cy="120" r="6"/><circle cx="${X(1)}" cy="120" r="6"/></g>`)},
+g16:()=>{const X=x=>160+x*26,Y=y=>150-y*22;return sv(300,220,'قطع مكافئ مفتوح لأعلى لا يقطع المحور x',axs(300,220,160,150,'y')+crv(smp(x=>(x+1)*(x+1)*1.3+1.3,-2.9,.9,X,Y)))}
+};
+const proof=q=>`<table class="pt"><tr><th>العبارات</th><th>المبررات</th></tr>${q.parts.map((p,i)=>`<tr class="${i==S.pick&&!S.done?'now':''}"><td>${i+1}) ${mix(p.p)}</td><td>${S.done||i<S.pick?q.bank[p.a]:'؟'}</td></tr>`).join('')}</table>`;
+
+/* الشاشات */
+const tools=()=>`<button class="ic" id="bs" data-a="snd">${S.snd?'الصوت: يعمل':'الصوت: مغلق'}</button><button class="ic" id="bf" data-a="full">ملء الشاشة</button>`;
+function render(){
+ if(S.scr=='start'){main.innerHTML=`<div class="bar"><span class="sp"></span>${tools()}</div><div class="start"><h1 style="font-size:clamp(34px,4vw,54px)">كثيرات الحدود 1: الأعداد المركبة والجذور</h1><h2 style="font-size:clamp(24px,2.6vw,34px)">عجلة الحظ المركبة</h2><p>كثيرات الحدود ودوالها، رياضيات ثاني ثانوي. ${N} سؤالًا من المراجعة. لفّوا العجلة لتعرفوا قيمة السؤال، ثم أجيبوا لتكسبوها.</p>
+ <div class="seg">${[[2,'فريقان'],[3,'3 فرق'],[4,'4 فرق'],[1,'لاعبة واحدة']].map(([m,t])=>`<button data-a="mode" data-v="${m}" aria-pressed="${S.mode==m}">${t}</button>`).join('')}</div>
+ <div class="names">${S.names.slice(0,S.mode).map((n,i)=>`<input id="n${i}" data-n="${i}" maxlength="18" aria-label="اسم ${S.mode>1?'الفريق':'اللاعبة'} ${i+1}" value="${esc(n)}" style="--c:${col(i)}">`).join('')}</div>
+ <p>${S.mode>1?'الفرق تتناوب على الأسئلة. إذا أخطأ فريق في الاختيار من متعدد، يخطف الفريق التالي السؤال خلال 20 ثانية.'+(S.mode==4?' آخر سؤالين للفريقين الأقل نقاطًا.':''):'المنافس يجمع النقاط مع كل ثانية تمر. هل تسبقينه؟'}</p>
+ <div class="bar"><button class="go" data-a="start">انطلاق</button><button class="tog" data-a="timer" aria-pressed="${S.timer}" style="padding:8px 20px">${S.timer?'المؤقت يعمل':'بدون مؤقت'}</button></div><p class="lab">معلمة المادة: هند العديني</p></div>`}
+ else if(S.scr=='q')drawQ();
+ else if(S.scr=='end')drawEnd();
+ moveRk();if(parent!==self)parent.postMessage({race:S.scr=='q'},'*')}
+function drawQ(){if(S.choose){const c=cur();main.innerHTML=`<div class="bar"><span class="lab">السؤال ${S.i+1} من ${N}</span><span class="sp"></span>${tools()}<button class="ic endb" id="be" data-a="end">إنهاء اللعبة</button></div><div class="scs">${Array.from({length:lanes()},(_,t)=>`<div class="sc ${t==c?'on':''}" style="--c:${kol(t)}"><span>${esc(nm(t))}</span><b>${val(t)}</b></div>`).join('')}</div><div class="big"><h2 style="font-size:clamp(28px,3.6vw,52px);color:${kol(c)}">${esc(nm(c))}</h2><button class="go" id="spn" data-a="spin">${S.mode==1?'لفّي العجلة':'لفّوا العجلة'}</button><p style="margin:0;color:var(--soft)">العجلة تحدد قيمة السؤال. «نهب» تعني 100 نقطة، و150 تُسحب من أقوى منافس.</p></div>`;return}
+ const q=Q[S.q[S.i]],r=R[q.r],c=cur();
+ const scs=Array.from({length:lanes()},(_,t)=>`<div class="sc ${t==c?'on':''}" style="--c:${S.mode==1&&t?'#d5d2e4':col(t)}"><span>${esc(nm(t))}</span><b id="s${t}">${val(t)}</b></div>`).join('');
+ let body='';
+ if(q.k=='mc'||q.k=='tf')body=`<div class="ops">${q.o.map(mix).map((x,i)=>{const cut=S.cut.includes(i),y=S.done&&q.a.includes(i),w=q.k=='tf';return `<button class="op o${w?(i?0:3):i} ${/[ء-ي]{3}/.test(q.o[i])&&!q.o[i].includes('<svg')?'txt':''} ${y?'yes':S.tried.includes(i)?'bad':cut?'cut':S.done?'dim':''}" data-a="ans" data-v="${i}" ${S.done||cut?'disabled':''}><kbd>${w?(i?'خ':'ص'):L[i]}</kbd><span class="x">${x}</span></button>`}).join('')}</div>`;
+ const ms=S.miss?`(الأخطاء ${S.miss} من 3)`:'';
+ if(q.k=='pt'){const p=q.parts[Math.min(S.pick,q.parts.length-1)],o=q.bank||p.o;body=q.tbl?proof(q):q.parts.slice(0,S.done?9:S.pick).map(x=>`<div class="st ok" style="direction:rtl;text-align:right"><span>${mix(x.p)} ${mix(x.o[x.a])}</span></div>`).join('');
+  if(!S.done)body+=`<div class="hintt">${q.tbl?`ما مبرر الخطوة ${S.pick+1}؟`:mix(p.p)} ${ms}</div><div class="ops">${o.map((x,i)=>`<button class="op txt o${q.tbl?1:i}" data-a="part" data-v="${i}"><span class="x">${mix(x)}</span></button>`).join('')}</div>`}
+ const pw=S.done||S.steal||S.review?'':`<div class="pw">${q.k=='mc'?`<button data-a="half" ${S.half[c]?'':'disabled'}>حذف إجابتين (${S.half[c]})</button>`:''}<button data-a="dbl" class="${S.x2?'act':''}" ${S.dbl[c]&&!S.x2?'':'disabled'}>${S.x2?'النقاط مضاعفة الآن':`مضاعفة النقاط (${S.dbl[c]})`}</button></div>`;
+ const sol=S.done?`<div class="sol ${S.res.ok?'good':'miss'}" role="status"><h2>${S.res.t}</h2><div class="eq">${q.s.map(s=>`<div>${tex(s)}</div>`).join('')}</div>${q.t?`<div>${mix(q.t)}</div>`:''}<div><button class="go" id="nx" data-a="next">${S.i+1<S.q.length?'التالي':'النتيجة النهائية'}</button></div></div>`:'';
+ const fig=F[q.fig]?F[q.fig](q):'';
+ main.innerHTML=`<div class="bar"><span class="lab">${S.review?'جولة التعويض، ':''}${r[0]}، فقرة ${q.n} &nbsp;(${S.i+1} من ${S.q.length})</span><span class="sp"></span>${tools()}<button class="ic endb" id="be" data-a="end">إنهاء اللعبة</button></div><div class="scs" aria-label="نقاط الفرق">${scs}</div>${S.timer?`<div class="tm" id="tm"><b></b><i><u></u></i></div>`:''}
+ <div class="lab" style="color:${col(c)};font-size:20px">${S.steal&&!S.done?'فرصة خطف: ':S.done?'':S.tail&&!S.review?'فرصة أخيرة: ':'الدور على: '}${S.done?'':esc(nm(c))}${!S.done&&!S.review&&S.prize?` · <span class="prz">قيمة السؤال ${S.steal?Math.round(S.prize.v/2):S.prize.v}${S.prize.rob&&!S.steal?' + نهب':''}</span>`:''}${S.st[c]>1&&!S.done?` · ${S.st[c]} إجابات متتالية`:''}</div>
+ <div class="qt ${q.q.length>95?'long':''}">${mix(q.q)}</div><div class="duo ${fig?'f':''}">${fig?`<div class="fig">${fig}</div>`:''}<div class="duo">${body}${pw}${sol}</div></div>`;
+ drawT();fit()}
+/* تصغير الخيار الطويل ليناسب عرض الزر */
+const fit=()=>document.querySelectorAll('.op .x').forEach(x=>{x.style.fontSize='';const k=[...x.querySelectorAll('.katex')].reduce((m,e)=>Math.max(m,e.getBoundingClientRect().width),0),w=x.clientWidth;if(k>w)x.style.fontSize=Math.max(.45,w/k*.97)+'em'});
+addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit);
+function drawT(){const e=$('tm');if(!e)return;e.classList.toggle('hot',S.left<=10&&!S.done);e.firstChild.textContent=Math.ceil(S.left);e.querySelector('u').style.width=S.left/S.max*100+'%'}
+function drawEnd(){const rk=Array.from({length:lanes()},(_,t)=>({t,p:val(t),r:rnk(t)})).sort((a,b)=>b.r-a.r),tie=rk[0].r==rk[1].r,mx=Math.max(1,rk[0].p),w=!tie&&(S.mode>1||rk[0].t==0);
+ main.innerHTML=`<div class="bar"><span class="sp"></span>${tools()}</div><div class="start" style="max-width:none"><h1>${!S.over?'انتهت اللعبة قبل أول إجابة':tie?'تعادل مثير!':w&&S.mode==1?'الحظ والعلم معكِ!':w?`${esc(nm(rk[0].t))} بطل العجلة!`:'المنافس جمع أكثر هذه المرة'}</h1><p>أُجيب عن ${S.ok} من ${S.over} ${S.over>2&&S.over<11?'تحديات':'تحديًا'} إجابة صحيحة${S.best>1?`، وأطول سلسلة متتالية ${S.best}`:''}.</p>
+ <div class="pod">${rk.map(r=>`<div style="--c:${S.mode==1&&r.t?'#d5d2e4':col(r.t)};--h:${Math.max(38,r.p/mx*100)}%"><b>${r.p}</b>${esc(nm(r.t))}</div>`).join('')}</div>
+ <div class="bar">${S.wrong.length?`<button class="go" data-a="fix">جولة التعويض (${S.wrong.length})</button>`:''}<button class="${S.wrong.length?'tog':'go'}" style="padding:8px 24px" data-a="again">لعبة جديدة</button></div>
+ ${S.wrong.length?`<p>جولة التعويض تعيد الأسئلة التي لم تُحل، ولكل إجابة صحيحة 50 نقطة.</p><details><summary>الأسئلة التي تحتاج مراجعة</summary>${S.wrong.map(i=>`<p style="margin:8px 0;color:#fff">${R[Q[i].r][0]}، فقرة ${Q[i].n}: ${mix(Q[i].q)}</p>`).join('')}</details>`:S.over==N?'<p>لا توجد أسئلة خاطئة. إنجاز كامل!</p>':''}</div>`}
+
+/* سير اللعبة */
+function begin(q,review){Object.assign(S,{scr:'q',q,i:0,review:!!review});if(!review)Object.assign(S,{tail:null,pts:[0,0,0,0],st:[0,0,0,0],half:Array(4).fill(S.mode==1?2:1),dbl:[1,1,1,1],wrong:[],ok:0,best:0,over:0,spun:-1,prize:null});else S.wrong=[];S.done=true;drawRk();
+ let n=3;S.scr='cd';const step=()=>{if(S.scr!='cd')return;if(n){show(n,'',1100,1);tone(440,.2,'square',.08);n--;setTimeout(step,850)}else{show('انطلاق!','',900);tone(880,.5,'square',.08);whoosh();S.scr='q';load()}};step()}
+function load(){if(!S.review&&!S.tail&&N%S.mode&&S.i==N-N%S.mode)S.tail=[...Array(S.mode).keys()].sort((a,b)=>rnk(a)-rnk(b));
+ if(!S.review&&S.spun!=S.i){S.done=true;S.steal=false;S.choose=true;S.spin=false;S.left=S.max=1;render();main.scrollTop=0;return}S.choose=false;
+ const q=Q[S.q[S.i]],p=S.i?Q[S.q[S.i-1]]:null,r=R[q.r];
+ Object.assign(S,{done:false,steal:false,cut:[],tried:[],x2:false,miss:0,pick:0,tt:Array(20).fill(null),bad:[],left:r[2],max:r[2],res:null});
+ render();main.scrollTop=0;if(!p||p.r!=q.r){if(p)show(r[1],r[3],2000);S.left+=p?2:0;S.left=Math.min(S.left,S.max)}}
+function settle(ok,why){if(S.done)return;const c=cur(),i=S.q[S.i];S.done=true;if(!S.review)S.over=S.i+1;let t;
+ if(ok){let p,x='';if(S.review)p=50;else if(S.steal)p=Math.round(S.prize.v/2);else{p=S.prize.v+(S.timer?Math.round(50*S.left/S.max):0)-20*S.miss;S.st[c]++;if(S.st[c]>=3)p+=50;if(S.x2)p*=2}
+  S.pts[c]+=p;let rb=0;if(!S.review&&!S.steal&&S.prize.rob){if(S.mode==1){rb=S.prize.rob;S.pts[0]+=rb}else{const o=[0,1,2,3].slice(0,S.mode).filter(x=>x!=c).sort((a,b)=>S.pts[b]-S.pts[a])[0];rb=Math.min(S.pts[o],S.prize.rob);S.pts[o]-=rb;S.pts[c]+=rb}}S.ok++;S.best=Math.max(S.best,S.st[c]);t=`${S.steal?'خطفتموها!':'إجابة صحيحة!'} +${p}${rb?` ونهب ${rb}`:''}`;win();boost(c);
+  if(rb)show('نهب!',`${rb} نقطة`,1300);else if(S.steal)show('خطف ناجح!',esc(nm(c)),1300);else if(S.x2)show('ضربة مضاعفة!','+'+p,1300);else if(S.st[c]>=3&&!S.review)show(S.st[c]+' متتالية!','توربو! مكافأة +50',1300)}
+ else{S.st[c]=0;S.wrong.push(i);t=why||'ليست الإجابة الصحيحة. هذا الحل:';lose();shake()}
+ S.res={ok,t};render();const n=$('nx');if(n){n.focus({preventScroll:true});n.closest('.sol').scrollIntoView({block:'nearest',behavior:'smooth'})}}
+const shake=()=>{main.classList.remove('shake');void main.offsetWidth;main.classList.add('shake')};
+function fail(why){const q=Q[S.q[S.i]];if(q.k=='mc'&&S.mode>1&&!S.steal&&!S.review){S.st[cur()]=0;S.steal=true;S.x2=false;S.left=S.max=20;lose();shake();render();show('فرصة خطف!',`${esc(nm(cur()))}، لديكم 20 ثانية`,1500)}else settle(false,why)}
+function slip(){S.miss++;if(S.miss>2)settle(false,'انتهت المحاولات. هذا الحل:');else{tone(180,.25,'sawtooth',.08);render();shake()}}
+function finish(){S.i=Math.min(S.i,S.q.length-1);S.scr='end';render();main.scrollTop=0;if(!S.over)return;win();if(S.mode>1||rnk(0)>rnk(1))confetti()}
+const A={
+ mode:v=>{S.mode=+v;if(v==1&&S.names[0]=='فريق 1')S.names[0]='عجلتي';if(v>1&&S.names[0]=='عجلتي')S.names[0]='فريق 1';drawRk();render()},timer:()=>{S.timer=!S.timer;render()},
+ snd:()=>{S.snd=!S.snd;$('bs').textContent=S.snd?'الصوت: يعمل':'الصوت: مغلق'},
+ full:()=>{try{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();p&&p.catch(()=>show('تعذر ملء الشاشة','جربي مفتاح F11',1800))}catch(e){show('تعذر ملء الشاشة','جربي مفتاح F11',1800)}},
+ start:()=>{S.names=S.names.map((n,i)=>n.trim()||(S.mode==1?'عجلتي':'فريق '+(i+1)));begin(Q.map((_,i)=>i))},
+ ans:v=>{v=+v;if(S.done||S.cut.includes(v))return;if(Q[S.q[S.i]].a.includes(v))settle(true);else{S.cut.push(v);S.tried.push(v);fail()}},
+ half:()=>{const c=cur(),a=Q[S.q[S.i]].a,w=[0,1,2,3].filter(i=>!a.includes(i)&&!S.cut.includes(i));if(!S.half[c])return;S.half[c]--;w.splice(Math.random()*w.length|0,1);S.cut.push(...w);tone(500,.2,'square',.06,0,200);render()},
+ dbl:()=>{const c=cur();if(!S.dbl[c]||S.x2)return;S.dbl[c]--;S.x2=true;tone(400,.3,'square',.06,0,1200);render()},
+ part:v=>{if(S.done)return;const q=Q[S.q[S.i]];if(+v==q.parts[S.pick].a){S.pick++;tone(440+S.pick*90,.14);S.pick==q.parts.length?settle(true):render()}else slip()},
+ spin:()=>{if(!S.choose||S.spin)return;S.spin=true;$('spn').disabled=true;$('spn').textContent='...';const k=Math.random()*W.length|0,at=S.i,r0=S.rot||0;S.rot=r0-r0%360+1800-k*45+(Math.random()*30-15);$('disc').style.setProperty('--r',S.rot+'deg');
+  const T=still()?300:3000;for(let i=0;i<22&&!still();i++)tone(900,.03,'square',.04,3*(1-Math.pow(1-i/22,.45)));
+  setTimeout(()=>{if(S.scr!='q'||S.i!=at||!S.spin)return;S.spin=false;S.prize=W[k];S.spun=at;tone(W[k].rob?220:880,.35,'square',.08);show(W[k].rob?'نهب!':W[k].t+' نقطة',W[k].rob?'أجيبوا لتسحبوا 150 من المنافس':'',1100);setTimeout(()=>{if(S.scr=='q'&&S.i==at&&S.choose)load()},still()?300:900)},T)},
+ next:()=>{if(!S.done)return;clearTimeout(popT);pop.className='';if(++S.i<S.q.length)load();else finish()},
+ end:()=>{const b=$('be');if(!b.classList.contains('sure')){b.classList.add('sure');b.textContent='اضغطي مرة ثانية للإنهاء';setTimeout(()=>{if(b.isConnected){b.classList.remove('sure');b.textContent='إنهاء اللعبة'}},4000);return}
+  if(S.review)S.wrong.push(...S.q.slice(S.i+(S.done?1:0)));S.choose=false;clearTimeout(popT);pop.className='';finish()},
+ fix:()=>begin([...S.wrong],true),
+ again:()=>{const o=S;S={...fresh(),mode:o.mode,names:o.names,timer:o.timer,snd:o.snd};drawRk();render()}
+};
+document.addEventListener('click',e=>{try{ac=ac||new (window.AudioContext||webkitAudioContext)();ac.resume()}catch(_){}
+ const b=e.target.closest('[data-a]');if(b&&!b.disabled)A[b.dataset.a](b.dataset.v)});
+document.addEventListener('input',e=>{const n=e.target.dataset.n;if(n!=null){S.names[n]=e.target.value;moveRk()}});
+document.addEventListener('fullscreenchange',()=>{const b=$('bf');if(b)b.textContent=document.fullscreenElement?'إنهاء ملء الشاشة':'ملء الشاشة'});
+document.addEventListener('keydown',e=>{if(S.scr!='q'||S.done)return;const q=Q[S.q[S.i]],n='1234'.indexOf(e.key);if(e.key&&n>=0&&q.k=='mc')A.ans(n)});
+setInterval(()=>{const now=performance.now(),dt=Math.min(1,(now-last)/1000);last=now;if(S.scr!='q'||S.done)return;music(now);if(!S.timer)return;S.left=Math.max(0,S.left-dt);drawT();if(S.mode==1){moveRk();for(let t=0;t<2;t++){const e=$('s'+t);if(e)e.textContent=val(t)}}if(S.left<=0)fail('انتهى الوقت! هذا الحل:')},100);
+const boot=d=>{if(d&&d.S)S=d.S;if(S.scr=='cd'){const rv=S.review;begin(S.q,rv)}else{drawRk();render()}};
+const hot=window.claude&&window.claude.hot;if(hot&&hot.snapshot)hot.snapshot(()=>({S}));
+hot&&hot.ready?hot.ready(boot):boot(hot&&hot.data);
+}
+</script>
+</body>
+</html>

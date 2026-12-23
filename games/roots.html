@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>سباق كوكب الجذور</title>
+<meta name="claude:search" content="لعبة سباق صواريخ تفاعلية بالعربية لمراجعة الدوري الرابع في الرياضيات للصف الثاني الثانوي: الدوال العكسية والجذور. تُعرض على السبورة من جهاز واحد، ويتنافس فريقان أو أربعة أو لاعبة واحدة ضد صاروخ منافس. Rocket race classroom math quiz game, Kahoot style, with timer, steals, streaks and worked solutions.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="lib/fonts.css">
+<link rel="stylesheet" href="lib/katex.min.css">
+<style>
+:root{color-scheme:dark;--bg:#1f0d2b;--card:#321a42;--ink:#fff;--soft:#dccbe6;--sun:#ffd23f;--dark:#24102f;--t0:#ff5470;--t1:#35c9ff;--t2:#ffb01f;--t3:#5fe08a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 18px/1.6 Tajawal,Tahoma,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:Lalezar,Tajawal,sans-serif;font-weight:400;line-height:1.15;margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:14px;min-height:48px;touch-action:manipulation}
+button:focus-visible,input:focus-visible,svg:focus-visible{outline:4px solid #fff;outline-offset:3px}
+button:disabled{cursor:default}
+.m{direction:ltr;unicode-bidi:isolate;display:inline-block;max-width:100%}
+.katex{font-size:1.12em}
+/* أسس أكبر حتى يتضح الفرق بين التربيع والتكعيب على السبورة */
+.katex .msupsub .fontsize-ensurer.reset-size6.size3,.katex .msupsub .sizing.reset-size6.size3{font-size:.88em}
+.go{background:var(--sun);color:var(--dark);font-weight:800;padding:10px 28px;font-size:1.15em;box-shadow:0 5px 0 #b98a00}
+.go:active{transform:translateY(4px);box-shadow:0 1px 0 #b98a00}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#app{display:grid;grid-template-columns:minmax(260px,34%) minmax(0,1fr);height:100%}
+#sky{position:relative;overflow:hidden;background:linear-gradient(0deg,#ffb84d 0,#ff6a55 22%,#a52a63 48%,#3b1450 74%,#170824 100%)}
+#sky svg{position:absolute}
+.stars{inset:0;width:100%;height:100%}
+.stars circle{animation:tw 2.4s infinite alternate}
+@keyframes tw{to{opacity:.25}}
+#planet{width:190px;top:14px;left:50%;margin-left:-95px}
+#land{bottom:0;left:0;width:100%;height:90px}
+.rk{position:absolute;width:64px;bottom:calc(46px + (100% - 330px)*var(--p,0));transition:bottom 1s cubic-bezier(.3,1.5,.5,1);text-align:center}
+.rk svg{position:static!important;width:64px;height:112px;display:block;overflow:visible}
+.rk b{display:block;position:absolute;top:100%;left:50%;transform:translateX(-50%);background:var(--dark);border-radius:9px;padding:0 9px;font-size:14px;white-space:nowrap;max-width:120px;overflow:hidden;text-overflow:ellipsis}
+.fl{transform-origin:32px 84px;animation:fl .16s infinite alternate}
+@keyframes fl{from{transform:scaleY(.7)}to{transform:scaleY(1.15)}}
+.rk.boost .fl{animation:bo .12s infinite alternate}
+@keyframes bo{from{transform:scale(1.2,1.7)}to{transform:scale(1.5,2.5)}}
+.rk.turn b{background:var(--sun);color:var(--dark)}
+@media(max-width:899px){
+ #app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+ #sky{height:150px;background:linear-gradient(90deg,#ffb84d 0,#ff6a55 20%,#a52a63 48%,#3b1450 74%,#170824 100%)}
+ #planet{width:110px;top:20px;left:auto;right:6px;margin:0}
+ #land{display:none}
+ .rk{width:54px;bottom:auto!important;right:auto!important;left:calc(4px + (100% - 170px)*var(--p,0))!important;top:var(--y);transition:left 1s cubic-bezier(.3,1.5,.5,1)}
+ .rk svg{width:26px;height:46px;transform:rotate(90deg);margin:-8px auto}
+ .rk b{top:50%;left:auto;right:-4px;transform:translate(100%,-50%);font-size:13px;line-height:1.4;padding:0 6px;max-width:80px}
+}
+</style>
+<div id="app" dir="rtl">
+<div id="sky" aria-hidden="true">
+ <svg class="stars" id="stars"></svg>
+ <svg id="planet" viewBox="0 0 190 150"><defs><linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#f08a24"/></linearGradient><clipPath id="pc"><circle cx="95" cy="75" r="52"/></clipPath></defs>
+ <path d="M12 98Q95 40 178 52" fill="none" stroke="#7fe3ff" stroke-width="9" stroke-linecap="round"/>
+ <circle cx="95" cy="75" r="52" fill="url(#pg)"/><g clip-path="url(#pc)"><path d="M150 20A75 75 0 0 1 60 140L160 150Z" fill="#c45a14" opacity=".45"/><circle cx="66" cy="48" r="9" fill="#e59a2e"/><circle cx="122" cy="104" r="12" fill="#c9701c"/></g>
+ <path d="M66 78l8-5 12 25 14-47h28" fill="none" stroke="#24102f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M12 98Q8 116 95 98T178 52" fill="none" stroke="#7fe3ff" stroke-width="9" stroke-linecap="round"/></svg>
+ <svg id="land" viewBox="0 0 400 90" preserveAspectRatio="none"><path d="M0 40Q90 8 190 34T400 24V90H0Z" fill="#6d1f3f"/><path d="M0 62Q130 38 240 58T400 50V90H0Z" fill="#3a1030"/></svg>
+ <div id="rks"></div>
+</div>
+<style>
+#main{overflow-y:auto;padding:16px clamp(16px,3vw,44px) 28px;position:relative;display:flex;flex-direction:column;gap:14px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bar .sp{flex:1}
+.ic{background:var(--card);padding:6px 14px;font-size:16px;font-weight:700}
+.ic:hover{background:#472859}
+.endb{background:#8f1d36}.endb:hover{background:#b02746}.endb.sure{background:var(--sun);color:var(--dark)}
+.start{max-width:760px;margin:auto 0;display:grid;gap:16px}
+.start h1{font-size:clamp(42px,6vw,72px);color:var(--sun)}
+.start p{margin:0;color:var(--soft)}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.seg button,.tog{background:var(--card);font-weight:800;padding:12px 8px;border:3px solid transparent}
+.seg [aria-pressed=true],.tog[aria-pressed=true]{border-color:var(--sun);background:#4a2a5c}
+.names{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.names input{width:100%;min-height:50px;border-radius:14px;border:3px solid var(--c);background:var(--dark);padding:6px 14px;font-weight:700}
+</style>
+<main id="main"></main>
+</div>
+<style>
+.scs{display:flex;gap:8px;flex-wrap:wrap}
+.sc{flex:1 1 110px;background:var(--card);border-radius:14px;padding:6px 14px;border:3px solid transparent;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.sc span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.sc b{font:400 28px/1.2 Lalezar,sans-serif;color:var(--c)}
+.sc.on{border-color:var(--c);background:#4a2a5c}
+.tm{display:flex;align-items:center;gap:12px;direction:ltr}
+.tm i{flex:1;height:16px;border-radius:9px;background:var(--dark);overflow:hidden}
+.tm i u{display:block;height:100%;background:var(--sun);border-radius:9px;transition:width .25s linear}
+.tm b{font:400 34px/1 Lalezar,sans-serif;width:2.6em;text-align:center}
+.tm.hot u{background:#ff3b52}.tm.hot b{color:#ff8593;animation:pl .5s infinite alternate}
+@keyframes pl{to{transform:scale(1.25)}}
+.qt{font-size:clamp(20px,2.5vw,38px);font-weight:700;line-height:1.7}
+.lab{color:var(--soft);font-size:16px;font-weight:700}
+.duo{display:grid;gap:16px;align-items:start}
+.duo.f{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.fig{background:#fff;color:#1c1122;border-radius:14px;padding:10px;direction:ltr}
+.fig>svg{display:block;width:100%;height:auto;max-height:52vh}
+.ops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.op{display:flex;align-items:center;gap:12px;padding:10px 14px;min-height:clamp(62px,9vh,96px);font-size:clamp(18px,1.9vw,27px);font-weight:800;color:#fff;box-shadow:inset 0 -6px 0 #0003;transition:transform .12s}
+.op:not(:disabled):hover{transform:scale(1.02)}
+.op kbd{font:800 20px/38px Tajawal;width:38px;flex:none;border-radius:50%;background:#0004;text-align:center}
+.op .x{flex:1;text-align:center}
+.o0{background:#cf2744}.o1{background:#1a66d0}.o2{background:#a85a00}.o3{background:#0c7d50}
+.duo:not(.f)>.duo>.ops>.op{min-height:clamp(58px,12.5vh,150px);font-size:clamp(18px,2.2vw,36px)}
+.op.cut{opacity:.22}.op.dim{opacity:.3}
+.op.yes{outline:5px solid var(--sun);opacity:1}
+.op.bad{opacity:.45;text-decoration:line-through}
+.pw{display:flex;gap:10px;flex-wrap:wrap}
+.pw button{background:var(--card);border:2px dashed #a583b8;font-weight:700;padding:6px 18px}
+.pw button:disabled{opacity:.4}
+.pw .act{background:var(--sun);color:var(--dark);border-style:solid;opacity:1!important}
+.steps{display:grid;gap:9px}
+.st{display:flex;align-items:center;gap:14px;background:#4a2a5c;padding:8px 16px;text-align:left;direction:ltr;font-size:clamp(17px,1.7vw,24px);border-radius:14px;min-height:54px;width:100%}
+button.st:hover{background:#623a78}
+.st.ok{background:#0c7d50}
+.st em{font:400 24px/1 Lalezar;width:26px;color:var(--sun)}
+.sol{background:var(--card);border-radius:16px;padding:14px 18px;display:grid;gap:8px}
+.sol h2{font-size:30px}
+.sol .eq{direction:ltr;text-align:left;display:grid;gap:9px;font-size:clamp(18px,1.6vw,23px);overflow-x:auto;overflow-y:hidden;padding:3px 0}
+.good h2{color:#6ff0a4}.miss h2{color:#ff9aa7}
+.shake{animation:sh .4s}
+@keyframes sh{20%{transform:translateX(12px)}40%{transform:translateX(-12px)}60%{transform:translateX(8px)}80%{transform:translateX(-6px)}}
+#pop{position:fixed;inset:0;display:none;place-items:center;pointer-events:none;z-index:9;text-align:center}
+#pop.on{display:grid}
+#pop div{background:var(--sun);color:var(--dark);padding:14px 60px;font:400 clamp(34px,6vw,76px)/1.2 Lalezar,sans-serif;width:100%;animation:zi .35s cubic-bezier(.2,1.8,.5,1)}
+#pop small{display:block;font:700 clamp(17px,2vw,26px)/1.5 Tajawal}
+#pop.full{background:var(--bg)}
+#pop.full div{background:none;color:var(--sun);font-size:min(46vw,300px)}
+@keyframes zi{from{transform:scale(.3);opacity:0}}
+.pod{display:flex;align-items:end;gap:10px;height:min(40vh,300px)}
+.pod div{flex:1;background:var(--c);color:var(--dark);border-radius:16px 16px 0 0;padding:10px 6px;text-align:center;font-weight:800;min-height:112px;height:var(--h);overflow:hidden}
+.pod b{display:block;font:400 clamp(28px,4vw,46px)/1.1 Lalezar}
+details{background:var(--card);border-radius:14px;padding:10px 16px}summary{cursor:pointer;font-weight:700;min-height:32px}
+.cf{position:fixed;top:-20px;width:12px;height:18px;z-index:8;pointer-events:none;animation:cf 3.4s linear forwards}
+@keyframes cf{to{transform:translateY(108vh) rotate(900deg)}}
+.hintt{color:var(--sun);font-weight:700;min-height:1.6em}
+@media(max-width:520px){.sc{flex-basis:40%}.ops{grid-template-columns:minmax(0,1fr);gap:9px}.op{min-height:56px}.seg{gap:7px}}
+</style>
+<div id="pop" aria-live="assertive"></div>
+<script src="lib/katex.min.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),main=$('main'),pop=$('pop');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const tex=t=>`<span class="m">${window.katex?katex.renderToString('\\displaystyle '+t,{throwOnError:false}):esc(t)}</span>`;
+const mix=s=>s.split('$').map((p,i)=>i%2?tex(p):p).join('');
+
+/* أسئلة الاختبار بترتيبها. النص بين علامتي $ رياضيات (LaTeX)، و a رقم الإجابة الصحيحة بدءًا من 0 */
+const Q=[
+{k:'mc',n:1,q:'إذا كان $f(x)=3x^2+5x-2$ ، $g(x)=2x^2-2$ فإن $(f-g)(x)$ تساوي',o:['5x^2+5x-4','x^2+5x-4','x^2+5x','-x^2+5x-4'],a:2,s:['(f-g)(x)=(3x^2+5x-2)-(2x^2-2)','\\Rightarrow 3x^2+5x-2-2x^2+2','\\Rightarrow x^2+5x']},
+{k:'mc',n:2,q:'إذا كان $f=\\{(2,5),(6,10)\\}$ ، $g=\\{(10,13),(5,8)\\}$ فإن $g\\circ f$ تساوي',o:['\\{(5,8),(6,10)\\}','\\{(2,8),(6,13)\\}','\\{(2,8),(10,13)\\}','\\{(5,8),(10,13)\\}'],a:1,s:['g(f(2))=g(5)=8\\Rightarrow (2,8)','g(f(6))=g(10)=13\\Rightarrow (6,13)']},
+{k:'mc',n:3,q:'إذا كانت $f(x)=2x-3$ ، $g(x)=2x$ فما قيمة $[f\\circ g](2)$ ؟',o:['-1','1','2','5'],a:3,s:['g(2)=2(2)=4','\\Rightarrow f(4)=2(4)-3=5']},
+{k:'mc',n:4,q:'الدالة العكسية لـ $f(x)=\\sqrt{x+3}$ هي',o:['f^{-1}(x)=2x-3','f^{-1}(x)=x^3-3','f^{-1}(x)=x^2-3','f^{-1}(x)=x^2+3'],a:2,s:['y=\\sqrt{x+3}','\\Rightarrow x=\\sqrt{y+3}','\\Rightarrow x^2=y+3','\\Rightarrow f^{-1}(x)=x^2-3\\;,\\;x\\ge 0']},
+{k:'mc',n:5,q:'مدى الدالة $f(x)=\\sqrt{x-5}-3$ هو',o:['f(x)\\ge 5','f(x)\\le -3','f(x)\\ge -3','f(x)\\ge 0'],a:2,s:['\\sqrt{x-5}\\ge 0','\\Rightarrow \\sqrt{x-5}-3\\ge -3','\\Rightarrow f(x)\\ge -3']},
+{k:'mc',n:6,q:'أبسط قيمة للمقدار $\\sqrt[4]{16\\,k^{16}\\,h^{20}}$',o:['2k^4h^5','2k^4|h^5|','8k^8h^{10}','4k^4|h^5|'],a:1,s:['\\sqrt[4]{2^4\\,(k^4)^4\\,(h^5)^4}','\\Rightarrow 2k^4|h^5|'],t:'دليل الجذر زوجي، وأس $h$ الناتج فردي، لذلك نضع القيمة المطلقة.'},
+{k:'mc',n:7,q:'الصورة الجذرية للعبارة $a^{\\frac{2}{3}}$ هي',o:['\\sqrt[3]{a^2}','\\sqrt[3]{a}','\\sqrt{a^3}','\\sqrt[5]{a}'],a:0,s:['a^{\\frac{m}{n}}=\\sqrt[n]{a^m}','\\Rightarrow a^{\\frac{2}{3}}=\\sqrt[3]{a^2}']},
+{k:'mc',n:8,q:'ما قيمة $p$ التي تحقق المعادلة $3^5\\cdot p=3^3$ ؟',o:['2^{-3}','3^{-2}','3^2','2^3'],a:1,s:['p=\\frac{3^3}{3^5}','\\Rightarrow p=3^{3-5}=3^{-2}']},
+{k:'mc',n:9,q:'$\\sqrt{75}+\\sqrt{12}=\\cdots$',o:['21','\\sqrt{87}','10\\sqrt3','7\\sqrt3'],a:3,s:['\\sqrt{25\\cdot 3}+\\sqrt{4\\cdot 3}','\\Rightarrow 5\\sqrt3+2\\sqrt3','\\Rightarrow 7\\sqrt3']},
+{k:'mc',n:10,q:'$\\sqrt[4]{\\sqrt{256}}=\\cdots$',o:['15','5','3','2'],a:3,s:['\\sqrt{256}=16','\\Rightarrow \\sqrt[4]{16}=2']},
+{k:'tf',n:1,q:'العلاقة العكسية للعلاقة $\\{(2,5),(3,7)\\}$ هي $\\{(-5,-2),(-3,-7)\\}$',a:1,s:['\\{(2,5),(3,7)\\}\\Rightarrow \\{(5,2),(7,3)\\}'],t:'نبدّل موقعي الإحداثيين فقط، ولا نغيّر الإشارات.'},
+{k:'tf',n:2,q:'إذا كان $f(x)=\\sqrt{x-4}$ فإن مجال $f^{-1}(x)$ هو $x\\ge 0$',a:0,s:['f(x)=\\sqrt{x-4}\\ge 0','\\Rightarrow x\\ge 0'],t:'مجال الدالة العكسية هو مدى الدالة الأصلية.'},
+{k:'tf',n:3,q:'أبسط قيمة للمقدار $\\sqrt{\\frac{x^4}{y^5}}$ هي $\\frac{x^2\\sqrt y}{y^3}$',a:0,s:['\\sqrt{\\frac{x^4}{y^5}}=\\frac{x^2}{y^2\\sqrt y}','\\Rightarrow \\frac{x^2}{y^2\\sqrt y}\\cdot\\frac{\\sqrt y}{\\sqrt y}','\\Rightarrow \\frac{x^2\\sqrt y}{y^3}']},
+{k:'tf',n:4,q:'التمثيل البياني في الشكل المقابل يمثل الدالة $f(x)=\\sqrt{x-3}$',a:1,fig:'g',s:['x-3\\ge 0\\Rightarrow x\\ge 3'],t:'منحنى الدالة المعطاة يبدأ من $(3,0)$، بينما المنحنى في الشكل يبدأ من $(-3,0)$.'},
+{k:'tf',n:5,q:'أبسط قيمة للمقدار $\\frac{x-4}{\\sqrt x-2}$ تساوي $x+4$',a:1,s:['\\frac{x-4}{\\sqrt x-2}\\cdot\\frac{\\sqrt x+2}{\\sqrt x+2}','\\Rightarrow \\frac{(x-4)(\\sqrt x+2)}{x-4}','\\Rightarrow \\sqrt x+2']},
+{k:'tf',n:6,q:'مساحة المستطيل في الشكل المقابل تساوي $2\\sqrt3+3\\sqrt2$ وحدة مربعة',a:0,fig:'r',s:['\\sqrt3\\,(2+\\sqrt6)','\\Rightarrow 2\\sqrt3+\\sqrt{18}','\\Rightarrow 2\\sqrt3+3\\sqrt2']},
+{k:'or',n:'1 (أ)',q:'بدون استخدام الآلة الحاسبة أوجدي الناتج في أبسط صورة: $2\\sqrt[3]{2x^2y}\\cdot 3\\sqrt[3]{4x^3y^2}$',s:['=6\\sqrt[3]{2x^2y\\cdot 4x^3y^2}','=6\\sqrt[3]{8x^5y^3}','=6\\sqrt[3]{2^3\\cdot x^3\\cdot x^2\\cdot y^3}','=6\\cdot 2xy\\sqrt[3]{x^2}','=12xy\\sqrt[3]{x^2}']},
+{k:'or',n:'1 (ب)',q:'بدون استخدام الآلة الحاسبة أوجدي الناتج في أبسط صورة: $\\sqrt[5]{23^2}\\cdot\\sqrt{23}$',s:['=23^{\\frac{2}{5}}\\cdot 23^{\\frac{1}{2}}','=23^{\\frac{2}{5}+\\frac{1}{2}}','=23^{\\frac{4}{10}+\\frac{5}{10}}','=23^{\\frac{9}{10}}','=\\sqrt[10]{23^9}']},
+{k:'gr',n:2,q:'مثّلي المتباينة $f(x)\\ge\\sqrt{x-2}+1$',s:['x-2\\ge 0\\Rightarrow x\\ge 2','(2,1)\\;,\\;(3,2)\\;,\\;(6,3)\\;,\\;(11,4)'],t:'الرمز $\\ge$ يعني خطًا متصلًا، والتظليل فوق المنحنى حيث $x\\ge 2$.'},
+{k:'or',n:3,q:'حلي المعادلة $\\sqrt{x-4}+6=10$',s:['\\sqrt{x-4}=10-6','\\sqrt{x-4}=4','(\\sqrt{x-4})^2=4^2','x-4=16','x=20','\\text{✓}\\;\\;\\sqrt{20-4}+6=4+6=10']}
+];
+const R={mc:['السؤال الأول','اختيار من متعدد',120,'أسرع إجابة تكسب نقاطًا أكثر'],tf:['السؤال الثاني','صح أو خطأ',120,'القرار الأسرع يكسب أكثر'],or:['السؤال الثالث','رتّبي خطوات الحل',120,'اضغطي الخطوات بالترتيب الصحيح'],gr:['السؤال الثالث','ارسمي المتباينة',120,'نقطة البداية، ثم الخط، ثم التظليل']};
+const L=['أ','ب','ج','د'],C=['--t0','--t1','--t2','--t3'],col=t=>`var(${C[t]})`;
+const fresh=()=>({scr:'start',mode:2,names:['فريق 1','فريق 2','فريق 3','فريق 4'],timer:true,snd:true});
+let S=fresh(),last=0,tk=0,popT=0;
+
+/* الصوت */
+let ac;const tone=(f,d=.12,type='square',v=.06,at=0,to)=>{if(!S.snd||!ac)return;const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;o.type=type;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)};
+const win=()=>[523,659,784,1047].forEach((f,i)=>tone(f,.2,'square',.07,i*.08)),lose=()=>tone(300,.5,'sawtooth',.08,0,70),whoosh=()=>tone(120,.7,'sawtooth',.06,0,900);
+let beat=0,nextB=0;
+const music=now=>{if(!S.snd||!ac||now<nextB)return;const hot=S.timer&&S.left<=10;nextB=now+(hot?170:270);tone(110,.12,'sine',.16,0,45);const n=[110,110,131,110,147,110,131,98][beat++%8];tone(n*2,.1,'triangle',.05,.02);if(hot)tone(880,.05,'square',.03)};
+
+/* المشهد */
+$('stars').innerHTML=Array.from({length:46},(_,i)=>`<circle cx="${(i*37.7)%100}%" cy="${(i*i*7.3+i*11)%62}%" r="${1+i%3*.7}" fill="#fff" style="animation-delay:${i%7*.4}s"/>`).join('');
+const rocket=c=>`<svg viewBox="0 0 64 112"><g class="fl"><path d="M20 82Q32 130 44 82Z" fill="#ff8a1f"/><path d="M26 82Q32 110 38 82Z" fill="#fff3a8"/></g><path d="M16 54L2 78l4 8 14-8zM48 54l14 24-4 8-14-8z" fill="${c}"/><path d="M32 2C48 18 50 48 44 82H20C14 48 16 18 32 2Z" fill="#fff"/><path d="M32 2C48 18 50 48 44 82H34C42 50 42 22 32 2Z" fill="#cdbfd6"/><path d="M32 2C39 9 43 18 45 27H19C21 18 25 9 32 2Z" fill="${c}"/><circle cx="32" cy="42" r="9" fill="#24102f"/><circle cx="32" cy="42" r="6.5" fill="#7fe3ff"/><path d="M27 41a5 5 0 0 1 5-4" stroke="#fff" stroke-width="2" fill="none"/></svg>`;
+const goal=()=>S.mode==1?2600:Math.round(20/S.mode)*185;
+const rival=()=>{const e=S.scr=='end'||S.review?S.over:(S.i||0)+(S.done?1:S.timer&&S.max?1-S.left/S.max:0);return Math.round(80*Math.min(20,e))};
+const cur=()=>(S.i%S.mode+(S.steal?1:0))%S.mode;
+const lanes=()=>S.mode==1?2:S.mode;
+const nm=t=>S.mode==1?(t?'المنافس':S.names[0]):S.names[t];
+function drawRk(){const n=lanes();$('rks').innerHTML=Array.from({length:n},(_,t)=>`<div class="rk" id="rk${t}" style="right:calc(${(t+.5)/n*100}% - 32px);--y:${8+t*(134/n)+(n==2?14:0)}px">${rocket(S.mode==1&&t?'#a7a0ad':col(t))}<b></b></div>`).join('');moveRk()}
+function moveRk(){for(let t=0;t<lanes();t++){const e=$('rk'+t);if(!e)continue;const p=S.scr=='start'?0:S.mode==1&&t?rival():S.pts[t];e.style.setProperty('--p',Math.min(1,p/goal()));e.lastChild.textContent=nm(t);e.classList.toggle('turn',S.scr=='q'&&t==cur())}}
+const boost=t=>{const e=$('rk'+t);e.classList.add('boost');whoosh();setTimeout(()=>e.classList.remove('boost'),1300)};
+function show(a,b,ms=1500,full){clearTimeout(popT);pop.className='on'+(full?' full':'');pop.innerHTML=`<div>${a}${b?`<small>${b}</small>`:''}</div>`;popT=setTimeout(()=>pop.className='',ms)}
+function confetti(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;for(let i=0;i<70;i++){const e=document.createElement('i');e.className='cf';e.style.cssText=`left:${Math.random()*100}%;background:${col(i%4)};animation-delay:${Math.random()*1.2}s`;document.body.append(e);setTimeout(()=>e.remove(),5000)}}
+
+/* الرسوم */
+const FG=()=>{const u=30,X=x=>(x+5)*u+10,Y=y=>(6-y)*u+10;let g='';for(let x=-5;x<=5;x++)g+=`<path d="M${X(x)} 10V${Y(-1)}"/>`;for(let y=-1;y<=6;y++)g+=`<path d="M10 ${Y(y)}H${X(5)}"/>`;let d='';for(let x=-3;x<=4.81;x+=.1)d+=(d?'L':'M')+X(x).toFixed(1)+' '+Y(Math.sqrt(Math.max(0,3*(x+3)))).toFixed(1);
+return `<svg viewBox="0 0 320 230" role="img" aria-label="منحنى يبدأ من النقطة سالب 3 و0 ويتزايد"><g stroke="#c9c2ce">${g}</g><g stroke="#1c1122" stroke-width="2.5"><path d="M10 ${Y(0)}H${X(5)}M${X(0)} 10V${Y(-1)}"/></g><path d="${d}" fill="none" stroke="#cf2744" stroke-width="4.5"/><circle cx="${X(-3)}" cy="${Y(0)}" r="5.5" fill="#cf2744"/><g font-size="16" font-weight="700" fill="#1c1122" text-anchor="middle"><text x="${X(-2)}" y="${Y(0)+19}">−2</text><text x="${X(2)}" y="${Y(0)+19}">2</text><text x="${X(0)-12}" y="${Y(0)+19}" font-style="italic">O</text><text x="${X(0)-12}" y="${Y(2)+5}">2</text><text x="${X(0)-12}" y="${Y(4)+5}">4</text><text x="${X(0)+14}" y="24" font-style="italic">y</text><text x="${X(5)-8}" y="${Y(0)+19}" font-style="italic">x</text></g></svg>`};
+const FR=()=>`<div style="display:grid;grid-template-columns:1fr auto;gap:8px 12px;align-items:center;text-align:center;font-size:22px;padding:6px 12px"><span>${tex('2+\\sqrt6')}</span><span></span><div style="height:110px;background:#b7d99a;border:2px solid #4d7a2c"></div><span>${tex('\\sqrt3')}</span></div>`;
+const U=30,GX=x=>(x+1)*U+14,GY=y=>(7-y)*U+14;
+function GG(){let g='',n='';for(let x=-1;x<=11;x++){g+=`<path d="M${GX(x)} 14V${GY(-1)}"/>`;if(x&&x<11)n+=`<text x="${GX(x)}" y="${GY(0)+17}">${x<0?'−1':x}</text>`}for(let y=-1;y<=7;y++){g+=`<path d="M14 ${GY(y)}H${GX(11)}"/>`;if(y>0&&y<7)n+=`<text x="${GX(0)-11}" y="${GY(y)+5}">${y}</text>`}
+let d='';for(let x=2;x<=11.01;x+=.1)d+=(d?'L':'M')+GX(x).toFixed(1)+' '+GY(Math.sqrt(Math.max(0,x-2))+1).toFixed(1);const s=S.done?3:S.g;
+return `<svg id="grid" viewBox="0 0 388 268" tabindex="0" role="application" aria-label="مستوى إحداثي، حرّكي المؤشر بالأسهم واضغطي Enter" style="cursor:${s<3&&s!=1?'crosshair':'default'};touch-action:manipulation">${s>2?`<path d="${d}L${GX(11)} ${GY(7)}L${GX(2)} ${GY(7)}Z" fill="#1a66d0" opacity=".32"/>`:''}<g stroke="#d3ccd8">${g}</g><g stroke="#1c1122" stroke-width="2.5"><path d="M14 ${GY(0)}H${GX(11)}M${GX(0)} 14V${GY(-1)}"/></g><g font-size="14" font-weight="700" fill="#1c1122" text-anchor="middle">${n}<text x="${GX(0)+13}" y="26" font-style="italic">y</text><text x="${GX(11)-6}" y="${GY(0)+17}" font-style="italic">x</text></g>${s>0?`<path d="${d}" fill="none" stroke="#cf2744" stroke-width="4.5" ${s==1?'stroke-dasharray="1 9" stroke-linecap="round" opacity=".6"':''}/><circle cx="${GX(2)}" cy="${GY(1)}" r="6.5" fill="#cf2744"/>`:''}${s==0?`<circle cx="${GX(S.cx)}" cy="${GY(S.cy)}" r="9" fill="none" stroke="#1a66d0" stroke-width="3"/>`:''}</svg>`}
+
+/* الشاشات */
+const tools=()=>`<button class="ic" id="bs" data-a="snd">${S.snd?'الصوت: يعمل':'الصوت: مغلق'}</button><button class="ic" id="bf" data-a="full">ملء الشاشة</button>`;
+function render(){
+ if(S.scr=='start'){main.innerHTML=`<div class="bar"><span class="sp"></span>${tools()}</div><div class="start"><h1>سباق كوكب الجذور</h1><p>مراجعة الدوري الرابع، رياضيات الصف الثاني الثانوي. 20 تحديًا من أسئلة الاختبار: كل إجابة صحيحة تدفع صاروخكم، والسرعة وتتابع الإجابات يزيدان النقاط.</p>
+ <div class="seg">${[[2,'فريقان'],[4,'4 فرق'],[1,'لاعبة واحدة']].map(([m,t])=>`<button data-a="mode" data-v="${m}" aria-pressed="${S.mode==m}">${t}</button>`).join('')}</div>
+ <div class="names">${S.names.slice(0,S.mode).map((n,i)=>`<input id="n${i}" data-n="${i}" maxlength="18" aria-label="اسم ${S.mode>1?'الفريق':'اللاعبة'} ${i+1}" value="${esc(n)}" style="--c:${col(i)}">`).join('')}</div>
+ <p>${S.mode>1?'الفرق تتناوب على الأسئلة. إذا أخطأ فريق في الاختيار من متعدد، يخطف الفريق التالي السؤال خلال 20 ثانية.':'صاروخ المنافس يتقدم مع الوقت ولا يتوقف. هل تصلين قبله؟'}</p>
+ <div class="bar"><button class="go" data-a="start">انطلاق</button><button class="tog" data-a="timer" aria-pressed="${S.timer}" style="padding:8px 20px">${S.timer?'المؤقت يعمل':'بدون مؤقت'}</button></div><p class="lab">معلمة المادة: هند العديني</p></div>`}
+ else if(S.scr=='q')drawQ();
+ else if(S.scr=='end')drawEnd();
+ moveRk();if(parent!==self)parent.postMessage({race:S.scr=='q'},'*')}
+function drawQ(){const q=Q[S.q[S.i]],r=R[q.k],c=cur();
+ const scs=Array.from({length:lanes()},(_,t)=>`<div class="sc ${t==c?'on':''}" style="--c:${S.mode==1&&t?'#d5cddb':col(t)}"><span>${esc(nm(t))}</span><b id="s${t}">${S.mode==1&&t?rival():S.pts[t]}</b></div>`).join('');
+ let body='';
+ if(q.k=='mc'||q.k=='tf')body=`<div class="ops">${(q.k=='mc'?q.o.map(tex):['صح','خطأ']).map((x,i)=>{const cut=S.cut.includes(i),y=S.done&&i==q.a;return `<button class="op ${q.k=='mc'?'o'+i:i?'o0':'o3'} ${y?'yes':S.tried.includes(i)?'bad':cut?'cut':S.done?'dim':''}" data-a="ans" data-v="${i}" ${S.done||cut?'disabled':''}><kbd>${q.k=='mc'?L[i]:i?'خ':'ص'}</kbd><span class="x">${x}</span></button>`}).join('')}</div>`;
+ if(q.k=='or'&&!S.done)body=`<div class="steps">${q.s.slice(0,S.pick).map((s,i)=>`<div class="st ok"><em>${i+1}</em>${tex(s)}</div>`).join('')}</div><div class="hintt">الخطوة ${S.pick+1} من ${q.s.length}: أيها التالية؟ ${S.miss?`(الأخطاء ${S.miss} من 3)`:''}</div><div class="steps">${S.seq.filter(i=>i>=S.pick).map(i=>`<button class="st" data-a="step" data-v="${i}">${tex(q.s[i])}</button>`).join('')}</div>`;
+ if(q.k=='gr'&&!S.done)body=`<div class="hintt">${['1) المسي نقطة بداية المنحنى على الشبكة','2) ما نوع خط الحد؟','3) المسي منطقة التظليل على الشبكة'][S.g]} ${S.miss?`(الأخطاء ${S.miss} من 3)`:''}</div>${S.g==1?`<div class="ops"><button class="op o1" data-a="line" data-v="1"><span class="x">خط متصل</span></button><button class="op o2" data-a="line" data-v="0"><span class="x">خط متقطع</span></button></div>`:''}`;
+ const pw=S.done||S.steal||S.review?'':`<div class="pw">${q.k=='mc'?`<button data-a="half" ${S.half[c]?'':'disabled'}>حذف إجابتين (${S.half[c]})</button>`:''}<button data-a="dbl" class="${S.x2?'act':''}" ${S.dbl[c]&&!S.x2?'':'disabled'}>${S.x2?'النقاط مضاعفة الآن':`مضاعفة النقاط (${S.dbl[c]})`}</button></div>`;
+ const sol=S.done?`<div class="sol ${S.res.ok?'good':'miss'}" role="status"><h2>${S.res.t}</h2><div class="eq">${(q.k=='or'?[q.q.split('$')[1],...q.s.map((s,i)=>i==5?s:'\\Rightarrow '+s.replace(/^=/,''))]:q.s).map(s=>`<div>${tex(s)}</div>`).join('')}</div>${q.t?`<div>${mix(q.t)}</div>`:''}<div><button class="go" id="nx" data-a="next">${S.i+1<S.q.length?'التالي':'النتيجة النهائية'}</button></div></div>`:'';
+ const fig=q.fig=='g'?FG():q.fig=='r'?FR():q.k=='gr'?GG():'';
+ main.innerHTML=`<div class="bar"><span class="lab">${S.review?'جولة التعويض، ':''}${r[0]}، فقرة ${q.n} &nbsp;(${S.i+1} من ${S.q.length})</span><span class="sp"></span>${tools()}<button class="ic endb" id="be" data-a="end">إنهاء اللعبة</button></div><div class="scs">${scs}</div>${S.timer?`<div class="tm" id="tm"><b></b><i><u></u></i></div>`:''}
+ <div class="lab" style="color:${col(c)};font-size:20px">${S.steal&&!S.done?'فرصة خطف: ':S.done?'':'الدور على: '}${S.done?'':esc(nm(c))}${S.st[c]>1&&!S.done?` · ${S.st[c]} إجابات متتالية`:''}</div>
+ <div class="qt">${mix(q.q)}</div><div class="duo ${fig?'f':''}">${fig?`<div class="fig">${fig}</div>`:''}<div class="duo">${body}${pw}${sol}</div></div>`;
+ drawT()}
+function drawT(){const e=$('tm');if(!e)return;e.classList.toggle('hot',S.left<=10&&!S.done);e.firstChild.textContent=Math.ceil(S.left);e.querySelector('u').style.width=S.left/S.max*100+'%'}
+function drawEnd(){const rk=Array.from({length:lanes()},(_,t)=>({t,p:S.mode==1&&t?rival():S.pts[t]})).sort((a,b)=>b.p-a.p),tie=rk[0].p==rk[1].p,mx=Math.max(1,rk[0].p),w=!tie&&(S.mode>1||rk[0].t==0);
+ main.innerHTML=`<div class="bar"><span class="sp"></span>${tools()}</div><div class="start" style="max-width:none"><h1>${!S.over?'انتهى السباق قبل أول إجابة':tie?'تعادل مثير!':w?`${esc(nm(rk[0].t))} على القمة!`:'المنافس سبقك هذه المرة'}</h1><p>أُجيب عن ${S.ok} من ${S.over} ${S.over>2&&S.over<11?'تحديات':'تحديًا'} إجابة صحيحة${S.best>1?`، وأطول سلسلة متتالية ${S.best}`:''}.</p>
+ <div class="pod">${rk.map(r=>`<div style="--c:${S.mode==1&&r.t?'#d5cddb':col(r.t)};--h:${Math.max(38,r.p/mx*100)}%"><b>${r.p}</b>${esc(nm(r.t))}</div>`).join('')}</div>
+ <div class="bar">${S.wrong.length?`<button class="go" data-a="fix">جولة التعويض (${S.wrong.length})</button>`:''}<button class="${S.wrong.length?'tog':'go'}" style="padding:8px 24px" data-a="again">سباق جديد</button></div>
+ ${S.wrong.length?`<p>جولة التعويض تعيد الأسئلة التي لم تُحل، ولكل إجابة صحيحة 50 نقطة.</p><details><summary>الأسئلة التي تحتاج مراجعة</summary>${S.wrong.map(i=>`<p style="margin:8px 0;color:#fff">${R[Q[i].k][0]}، فقرة ${Q[i].n}: ${mix(Q[i].q)}</p>`).join('')}</details>`:S.over==20?'<p>لا توجد أسئلة خاطئة. إنجاز كامل!</p>':''}</div>`}
+
+/* سير اللعبة */
+function begin(q,review){Object.assign(S,{scr:'q',q,i:0,review:!!review});if(!review)Object.assign(S,{pts:[0,0,0,0],st:[0,0,0,0],half:Array(4).fill(S.mode==1?2:1),dbl:[1,1,1,1],wrong:[],ok:0,best:0,over:0});else S.wrong=[];S.done=true;drawRk();
+ let n=3;S.scr='cd';const step=()=>{if(S.scr!='cd')return;if(n){show(n,'',1100,1);tone(440,.2,'square',.08);n--;setTimeout(step,850)}else{show('انطلاق!','',900);tone(880,.5,'square',.08);whoosh();S.scr='q';load()}};step()}
+function load(){const q=Q[S.q[S.i]],p=S.i?Q[S.q[S.i-1]]:null,r=R[q.k];
+ Object.assign(S,{done:false,steal:false,cut:[],tried:[],x2:false,miss:0,pick:0,g:0,cx:0,cy:0,left:r[2],max:r[2],res:null});
+ if(q.k=='or'){const a=q.s.map((_,i)=>i);do{for(let i=a.length-1;i;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}}while(a[0]==0);S.seq=a}
+ render();main.scrollTop=0;if(!p||p.k!=q.k){if(p)show(r[1],r[3],2000);S.left+=p?2:0;S.left=Math.min(S.left,S.max)}}
+function settle(ok,why){if(S.done)return;const c=cur(),i=S.q[S.i];S.done=true;if(!S.review)S.over=S.i+1;let t;
+ if(ok){let p,x='';if(S.review)p=50;else if(S.steal)p=60;else{p=100+(S.timer?Math.round(50*S.left/S.max):0)-20*S.miss;S.st[c]++;if(S.st[c]>=3)p+=50;if(S.x2)p*=2}
+  S.pts[c]+=p;S.ok++;S.best=Math.max(S.best,S.st[c]);t=`${S.steal?'خطفتموها!':'إجابة صحيحة!'} +${p}`;win();boost(c);
+  if(S.steal)show('خطف ناجح!',esc(nm(c)),1300);else if(S.x2)show('ضربة مضاعفة!','+'+p,1300);else if(S.st[c]>=3&&!S.review)show(S.st[c]+' متتالية!','مكافأة سرعة خارقة +50',1300)}
+ else{S.st[c]=0;S.wrong.push(i);t=why||'ليست الإجابة الصحيحة. هذا الحل:';lose();shake()}
+ S.res={ok,t};render();const n=$('nx');if(n){n.focus({preventScroll:true});n.closest('.sol').scrollIntoView({block:'nearest',behavior:'smooth'})}}
+const shake=()=>{main.classList.remove('shake');void main.offsetWidth;main.classList.add('shake')};
+function fail(why){const q=Q[S.q[S.i]];if(q.k=='mc'&&S.mode>1&&!S.steal&&!S.review){S.st[cur()]=0;S.steal=true;S.x2=false;S.left=S.max=20;lose();shake();render();show('فرصة خطف!',`${esc(nm(cur()))}، لديكم 20 ثانية`,1500)}else settle(false,why)}
+function slip(){S.miss++;if(S.miss>2)settle(false,'انتهت المحاولات. هذا الحل:');else{tone(180,.25,'sawtooth',.08);render();shake()}}
+function tapG(x,y){if(S.done||S.g==1)return;if(S.g==0){const a=Math.round(x),b=Math.round(y);S.cx=Math.max(-1,Math.min(11,a));S.cy=Math.max(-1,Math.min(7,b));if(a==2&&b==1){S.g=1;tone(660,.15);render()}else slip()}else if(x>=2&&y>Math.sqrt(x-2)+1)settle(true);else slip()}
+function finish(){S.i=Math.min(S.i,S.q.length-1);S.scr='end';render();main.scrollTop=0;if(!S.over)return;win();if(S.mode>1||S.pts[0]>rival())confetti()}
+const A={
+ mode:v=>{S.mode=+v;if(v==1&&S.names[0]=='فريق 1')S.names[0]='صاروخي';if(v>1&&S.names[0]=='صاروخي')S.names[0]='فريق 1';drawRk();render()},timer:()=>{S.timer=!S.timer;render()},
+ snd:()=>{S.snd=!S.snd;$('bs').textContent=S.snd?'الصوت: يعمل':'الصوت: مغلق'},
+ full:()=>{try{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();p&&p.catch(()=>show('تعذر ملء الشاشة','جربي مفتاح F11',1800))}catch(e){show('تعذر ملء الشاشة','جربي مفتاح F11',1800)}},
+ start:()=>{S.names=S.names.map((n,i)=>n.trim()||(S.mode==1?'صاروخي':'فريق '+(i+1)));begin(Q.map((_,i)=>i))},
+ ans:v=>{v=+v;if(S.done||S.cut.includes(v))return;if(v==Q[S.q[S.i]].a)settle(true);else{S.cut.push(v);S.tried.push(v);fail()}},
+ half:()=>{const c=cur(),a=Q[S.q[S.i]].a,w=[0,1,2,3].filter(i=>i!=a&&!S.cut.includes(i));if(!S.half[c])return;S.half[c]--;w.splice(Math.random()*w.length|0,1);S.cut.push(...w);tone(500,.2,'square',.06,0,200);render()},
+ dbl:()=>{const c=cur();if(!S.dbl[c]||S.x2)return;S.dbl[c]--;S.x2=true;tone(400,.3,'square',.06,0,1200);render()},
+ step:v=>{if(S.done)return;if(+v==S.pick){S.pick++;tone(440+S.pick*90,.14);S.pick==Q[S.q[S.i]].s.length?settle(true):render()}else slip()},
+ line:v=>{if(+v){S.g=2;tone(760,.15);render()}else slip()},
+ next:()=>{if(!S.done)return;clearTimeout(popT);pop.className='';if(++S.i<S.q.length)load();else finish()},
+ end:()=>{const b=$('be');if(!b.classList.contains('sure')){b.classList.add('sure');b.textContent='اضغطي مرة ثانية للإنهاء';setTimeout(()=>{if(b.isConnected){b.classList.remove('sure');b.textContent='إنهاء اللعبة'}},4000);return}
+  if(S.review)S.wrong.push(...S.q.slice(S.i+(S.done?1:0)));clearTimeout(popT);pop.className='';finish()},
+ fix:()=>begin([...S.wrong],true),
+ again:()=>{const o=S;S={...fresh(),mode:o.mode,names:o.names,timer:o.timer,snd:o.snd};drawRk();render()}
+};
+document.addEventListener('click',e=>{try{ac=ac||new (window.AudioContext||webkitAudioContext)();ac.resume()}catch(_){}
+ const g=e.target.closest('#grid');if(g){const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(g.getScreenCTM().inverse());return tapG((p.x-14)/U-1,7-(p.y-14)/U)}
+ const b=e.target.closest('[data-a]');if(b&&!b.disabled)A[b.dataset.a](b.dataset.v)});
+document.addEventListener('input',e=>{const n=e.target.dataset.n;if(n!=null){S.names[n]=e.target.value;moveRk()}});
+document.addEventListener('fullscreenchange',()=>{const b=$('bf');if(b)b.textContent=document.fullscreenElement?'إنهاء ملء الشاشة':'ملء الشاشة'});
+document.addEventListener('keydown',e=>{if(S.scr!='q'||S.done)return;const q=Q[S.q[S.i]],n='1234'.indexOf(e.key);if(e.key&&n>=0&&(q.k=='mc'||q.k=='tf'&&n<2))A.ans(n);
+ if(e.target.id=='grid'){const d={ArrowRight:[1,0],ArrowLeft:[-1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];if(d&&S.g==0){e.preventDefault();S.cx=Math.max(-1,Math.min(11,S.cx+d[0]));S.cy=Math.max(-1,Math.min(7,S.cy+d[1]));render();$('grid').focus()}else if(S.g==2&&(e.key=='ArrowUp'||e.key=='ArrowDown')){e.preventDefault();e.key=='ArrowUp'?settle(true):slip()}else if(e.key=='Enter'&&S.g==0)tapG(S.cx,S.cy)}});
+setInterval(()=>{const now=performance.now(),dt=Math.min(1,(now-last)/1000);last=now;if(S.scr!='q'||S.done)return;music(now);if(!S.timer)return;S.left=Math.max(0,S.left-dt);drawT();if(S.mode==1){moveRk();const e=$('s1');if(e)e.textContent=rival()}if(S.left<=0)fail('انتهى الوقت! هذا الحل:')},100);
+const boot=d=>{if(d&&d.S)S=d.S;if(S.scr=='cd'){const rv=S.review;begin(S.q,rv)}else{drawRk();render()}};
+const hot=window.claude&&window.claude.hot;if(hot&&hot.snapshot)hot.snapshot(()=>({S}));
+hot&&hot.ready?hot.ready(boot):boot(hot&&hot.data);
+}
+</script>
+</body>
+</html>
