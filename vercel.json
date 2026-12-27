@@ -7,6 +7,10 @@
     {
       "source": "/api/games",
       "destination": "https://mawhiba8.vercel.app/api/games"
+    },
+    {
+      "source": "/api/tasis",
+      "destination": "https://mawhiba8.vercel.app/api/tasis"
     }
   ]
 }

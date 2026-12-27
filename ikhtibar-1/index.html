@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>اختبار رياضيات ثاني ثانوي</title>
+<link rel="stylesheet" href="/games/lib/katex.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#10292b;--mute:#4f6769;--teal:#0b6e74;--soft:#e3f1f1;--line:#b9cfd0;--sun:#ffd34d;--red:#b3261e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--soft);color:var(--ink);font:19px/1.75 "IBM Plex Sans Arabic",Tahoma,Arial,sans-serif}
+[hidden]{display:none!important}
+header{background:var(--teal);color:#fff;padding:34px 16px 60px;text-align:center}
+h1{margin:0;font-size:clamp(28px,5vw,42px);line-height:1.25}header p{margin:6px 0 0}
+main{max-width:860px;margin:-34px auto 0;padding:0 14px 60px}
+section{background:#fff;border-radius:14px;padding:24px;margin-bottom:18px}
+.id{display:grid;grid-template-columns:2fr 1fr;gap:14px}
+label.f{display:block;font-weight:700}input[type=text],input[type=password]{width:100%;font:inherit;padding:10px 14px;border:2px solid var(--line);border-radius:10px;margin-top:4px;background:#fff;color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.q{border:0;margin:0;padding:0}.q legend{padding:0;font-weight:500;font-size:22px;line-height:1.9;width:100%}
+.n{display:inline-grid;place-items:center;min-width:38px;height:38px;border-radius:50%;background:var(--teal);color:#fff;font-size:18px;font-weight:700;margin-inline-end:10px}
+.fig{display:block;width:min(340px,100%);margin:12px auto 4px;height:auto}
+.o{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.o label{display:flex;align-items:center;gap:12px;border:2px solid var(--line);border-radius:12px;padding:10px 14px;min-height:60px;cursor:pointer;font-size:21px}
+.o label:hover{border-color:var(--teal)}.o label:has(input:checked){border-color:var(--teal);background:var(--soft);box-shadow:inset 0 0 0 1px var(--teal)}
+.o input{width:22px;height:22px;flex:none;accent-color:var(--teal);margin:0}.o b{flex:none}.o img{width:min(100%,270px);height:auto;display:block;margin:auto}
+.katex{font-size:1.16em;direction:ltr;unicode-bidi:isolate;white-space:nowrap}.eq{display:inline-block;direction:ltr;max-width:100%;vertical-align:middle}
+.miss{box-shadow:0 0 0 3px var(--red)}
+button{font:inherit;font-weight:700;border:2px solid var(--teal);background:#fff;color:var(--teal);border-radius:10px;padding:10px 22px;cursor:pointer;min-height:48px}
+button.p{background:var(--teal);color:#fff}button:disabled{opacity:.55;cursor:default}
+.bar{position:sticky;bottom:0;background:var(--sun);border-radius:14px;padding:12px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-weight:700}
+.msg{color:var(--red);font-weight:700;margin:10px 0 0}
+.done{text-align:center;padding:50px 24px}.done h2{font-size:32px;margin:0 0 8px}
+.foot{text-align:center}.foot button{border:0;background:none;text-decoration:underline;font-weight:500}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:17px}th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:start}td button{padding:4px 12px;min-height:40px;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{padding:2px 10px;border-radius:8px;background:#dff3e4}.chips .x{background:#fbe0de}
+@media(max-width:620px){.o{grid-template-columns:1fr}.o.g{grid-template-columns:1fr 1fr}.o.g label{flex-direction:column;padding:8px}.id{grid-template-columns:1fr}section{padding:18px 14px}.q legend{font-size:20px}}
+</style>
+</head>
+<body>
+<header><h1>اختبار رياضيات</h1><p>الصف الثاني الثانوي – الفصل الدراسي الأول</p><p>إعداد المعلمة: هند العديني</p></header>
+<main>
+<form id="quiz" novalidate>
+  <section><div class="id"><label class="f">الاسم الثلاثي<input type="text" id="name" maxlength="60" autocomplete="name"></label><label class="f">الفصل<input type="text" id="cls" maxlength="30" autocomplete="off"></label></div><p id="nameMsg" class="msg" hidden>اكتبي اسمك قبل التسليم.</p></section>
+  <div id="qs"></div>
+  <div class="bar"><span id="prog" aria-live="polite"></span><button class="p" id="send" type="submit">تسليم الاختبار</button></div>
+  <p id="msg" class="msg" role="alert"></p>
+</form>
+<section id="done" class="done" hidden tabindex="-1"><h2>تم تسليم الاختبار</h2><p>وصلت إجاباتك إلى المعلمة. يمكنك إغلاق الصفحة الآن.</p><p id="who"></p></section>
+<section id="teach" hidden>
+  <h2 style="margin-top:0">نتائج الطالبات</h2>
+  <form id="login" class="row"><label class="f" style="flex:1 1 220px">كلمة مرور المعلمة<input type="password" id="pass" autocomplete="current-password"></label><button class="p">دخول</button></form>
+  <p id="tmsg" class="msg" role="alert"></p>
+  <div id="panel" hidden><div class="row" style="margin-bottom:12px"><button id="reload" type="button">تحديث</button><button id="csv" type="button">تنزيل لإكسل</button><button id="out" type="button">تسجيل الخروج</button><b id="sum"></b></div><div class="scroll"><table><thead><tr><th>الاسم</th><th>الفصل</th><th>الدرجة</th><th>وقت التسليم</th><th></th></tr></thead><tbody id="rows"></tbody></table></div><h3>عدد الإجابات الخاطئة لكل سؤال</h3><div id="hard" class="chips"></div></div>
+</section>
+<p class="foot"><button id="tbtn" type="button">دخول المعلمة</button></p>
+</main>
+<script src="/games/lib/katex.min.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),R=String.raw,L=['أ','ب','ج','د'],MODEL='r2a',DK='ikh1-draft',SK='ikh1-sent';
+// q: نص السؤال، المعادلات بين $...$ ؛ o: الخيارات ؛ g: خيارات رسومات ؛ f: رسم السؤال ؛ alt: وصف الرسم
+const Q=[
+{q:'ما العدد المختلف في الأعداد التالية ؟',o:[R`\sqrt{31}`,R`\sqrt{45}`,R`\sqrt{64}`,R`\sqrt{58}`]},
+{q:'تعطى الدالة الممثلة بالشكل المقابل بالعلاقة :',f:'pw_slope2',o:[R`f(x)=\begin{cases}-2x+1&x\le 2\\-1&x>2\end{cases}`,R`f(x)=\begin{cases}2x+1&x<2\\-1&x\ge 2\end{cases}`,R`f(x)=\begin{cases}-2x+1&x<2\\-1&x\ge 2\end{cases}`,R`f(x)=\begin{cases}2x+1&x\le 2\\-1&x>2\end{cases}`]},
+{q:R`أي التمثيلات البيانية التالية يمثل حل النظام : $y\le 4\ ,\ x+y<3\ ,\ y\ge |x|+1$ ؟`,g:['s1','s2','s3','s4']},
+{q:R`في النظام $y\le 4\ ,\ x\le 3\ ,\ y\ge -x$ الممثل في الشكل المقابل، إذا كان $f(x,y)=4x-3y$ فإن القيمة العظمى للدالة تساوي :`,f:'lp',o:['21','24','0','-28']},
+{q:R`ما قيمة $x$ إذا كان : $2\begin{bmatrix}-3&0\\1&5\end{bmatrix}-\begin{bmatrix}x&4\\-6&0\end{bmatrix}=\begin{bmatrix}-8&-4\\8&10\end{bmatrix}$ ؟`,o:['2','4','6','8']},
+{q:R`إذا كان $\underline{A}_{\,3\times 2}\ ,\ \underline{A\cdot B}_{\,3\times 4}$ فإن رتبة المصفوفة $\underline{B}$ تساوي :`,o:[R`4\times 2`,R`3\times 4`,R`2\times 4`,R`2\times 3`]},
+{q:'ما مساحة المثلث الذي رؤوسه $(1,2)\\ ,\\ (6,4)\\ ,\\ (3,8)$ ؟',o:['26','6.5','13','15']},
+{q:'ما قيمة المقدار $i^{54}$ ؟',o:['1','-1','i','-i']},
+{q:'للمعادلة $x^2-4x+9=0$ :',t:['جذران حقيقيان نسبيان','جذران حقيقيان غير نسبيين','جذران مركبان مترافقان','جذر حقيقي مكرر مرتين']},
+{q:'تحليل كثيرة الحدود $y^3-27$ لأبسط صورة هو :',o:['(y-3)(y^2-3y+9)','(y-3)(y^2+3y+9)','(y+3)(y^2-3y+9)','(y-3)(y+9)']},
+{q:'إذا كان باقي قسمة $x^3+kx+7$ على $x+2$ هو $1$ فما قيمة $k$ ؟',o:['1','-2','0','-1']},
+{q:'إذا كان $x-2$ أحد عوامل كثيرة الحدود $x^3-6x^2+3x+10$ فإن عواملها الأخرى هي :',o:[R`(x+5)\,,\,(x-1)`,R`(x-5)\,,\,(x+1)`,R`(x-5)\,,\,(x-1)`,R`(x+5)\,,\,(x+1)`]},
+{q:'المتباينة الممثلة في الشكل المقابل هي :',f:'ineq',o:[R`y\le\sqrt{x+3}`,R`y\ge\sqrt{x+3}`,R`y>\sqrt{x+3}`,R`y\ge\sqrt{x-3}`]},
+{q:R`إذا كان $f(x)=2x+3\ ,\ g(x)=4-x^2$ فإن $[f\circ g](3)$ تساوي :`,o:['-13','7','-7','13']},
+{q:'إذا كان $f(x)=3x-4$ فإن $f^{-1}(x)$ تساوي :',o:[R`\dfrac{x+4}{3}`,R`\dfrac{x-4}{3}`,R`\dfrac{x+3}{4}`,'-3x+4']},
+{q:R`مجال الدالة $f(x)=\sqrt{x-6}-2$ هو :`,o:[R`x\ge -2`,R`x\ge 0`,R`x\le 6`,R`x\ge 6`]},
+{q:R`أبسط قيمة للمقدار $\sqrt[4]{81x^4y^8}$ تساوي :`,o:['9|x|y^2','3|x|y^2','9x^2y^4','3xy^2']},
+{q:R`النظير الضربي للمصفوفة $\underline{A}=\begin{bmatrix}2&1\\3&4\end{bmatrix}$ هو $\begin{bmatrix}\dfrac{4}{5}&-\dfrac{1}{5}\\[12pt]-\dfrac{3}{5}&\dfrac{2}{5}\end{bmatrix}$`,t:['صحيح','خطأ'],tf:1},
+{q:'عدد الأصفار الحقيقية الموجبة الممكنة للدالة $f(x)=7x^3-x^2+10x-4$ يساوي : $3$ أو $1$',t:['صحيح','خطأ'],tf:1}
+];
+const tex=s=>katex.renderToString(s,{throwOnError:false});
+const eq=s=>`<span class="eq" dir="ltr">${s.split(String.raw`\ ,\ `).map(tex).join(' , ')}</span>`;
+const mix=s=>s.split('$').map((p,i)=>i%2?eq(p):p.replace(/ ([؟:])/g,'\u00a0$1')).join('');
+$('qs').innerHTML=Q.map((q,i)=>`<section id="q${i}"><fieldset class="q"><legend><span class="n">${i+1}</span>${mix(q.q)}</legend>${q.f?`<img class="fig" src="${q.f}.png" alt="رسم بياني للسؤال ${i+1}">`:''}<div class="o ${q.g?'g':''}">${(q.g||q.t||q.o).map((o,k)=>`<label><input type="radio" name="a${i}" value="${k}">${q.tf?'':`<b>${L[k]}</b>`}${q.g?`<img src="${o}.png" alt="التمثيل البياني ${L[k]}">`:`<span>${q.t?o:eq(o)}</span>`}</label>`).join('')}</div></fieldset></section>`).join('');
+const fit=()=>document.querySelectorAll('#qs .katex').forEach(k=>{k.style.fontSize='';const box=k.closest('label')||k.closest('legend'),r=box.getBoundingClientRect(),c=getComputedStyle(box),room=box.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight)-(box.tagName=='LABEL'?62:0),w=k.getBoundingClientRect().width;if(w>room&&room>0)k.style.fontSize=(1.16*room/w*.98)+'em'});
+fit();document.fonts?.ready.then(fit);addEventListener('resize',fit);
+const store={get:k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}},del:k=>{try{localStorage.removeItem(k)}catch{}}};
+const answers=()=>Q.map((_,i)=>{const e=document.querySelector(`input[name=a${i}]:checked`);return e?+e.value:-1});
+let t0=Date.now(),warned=false;
+const prog=()=>{const n=answers().filter(v=>v>=0).length;$('prog').textContent=`أجبتِ عن ${n} من ${Q.length}`};
+const api=async b=>{const r=await fetch('/api/tasis',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({model:MODEL,...b})});const j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(j.error||'x'),{status:r.status});return j};
+const finish=n=>{$('quiz').hidden=true;$('done').hidden=false;$('who').textContent=n;$('done').focus();scrollTo(0,0)};
+const d=store.get(DK);
+if(d){t0=d.t0||t0;$('name').value=d.name||'';$('cls').value=d.cls||'';(d.a||[]).forEach((v,i)=>{const e=v>=0&&document.querySelector(`input[name=a${i}][value="${v}"]`);if(e)e.checked=true})}
+prog();
+const sent=store.get(SK);if(sent)finish(sent.name);
+$('quiz').addEventListener('input',e=>{prog();e.target.closest('section')?.classList.remove('miss');$('nameMsg').hidden=true;store.set(DK,{t0,name:$('name').value,cls:$('cls').value,a:answers()})});
+$('quiz').addEventListener('submit',async e=>{
+  e.preventDefault();const name=$('name').value.trim().replace(/\s+/g,' '),a=answers(),m=a.flatMap((v,i)=>v<0?[i]:[]);
+  if(name.length<2){$('nameMsg').hidden=false;$('name').focus();return}
+  if(m.length&&!warned){warned=true;m.forEach(i=>$('q'+i).classList.add('miss'));$('msg').textContent=`لم تجيبي عن الأسئلة: ${m.map(i=>i+1).join('، ')}. أكمليها، أو اضغطي «تسليم الاختبار» مرة ثانية للتسليم كما هو.`;return}
+  $('send').disabled=true;$('send').textContent='جاري التسليم…';$('msg').textContent='';
+  try{const j=await api({op:'submit',name,cls:$('cls').value,answers:a,dur:(Date.now()-t0)/1000,at:new Date().toISOString()});if(!j.ok)throw 0;store.set(SK,{name});store.del(DK);finish(name)}
+  catch{$('msg').textContent='لم يتم التسليم. تأكدي من الإنترنت واضغطي «تسليم الاختبار» مرة ثانية. إجاباتك محفوظة.'}
+  $('send').disabled=false;$('send').textContent='تسليم الاختبار';
+});
+// ---- المعلمة
+let pass='',rows=[],key=[];
+const td=t=>{const e=document.createElement('td');e.textContent=t;return e},when=s=>new Date(s).toLocaleString('ar-SA-u-ca-gregory-nu-latn',{dateStyle:'short',timeStyle:'short'});
+const lab=(i,v)=>v<0?'—':Q[i].tf?Q[i].t[v]:L[v];
+function draw(){
+  rows.sort((x,y)=>x.name.localeCompare(y.name,'ar'));$('rows').textContent='';
+  for(const r of rows){const tr=document.createElement('tr'),c=document.createElement('td'),s=document.createElement('button'),x=document.createElement('button');
+    s.textContent='الإجابات';x.textContent='حذف';c.append(s,' ',x);tr.append(td(r.name),td(r.cls),td(`${r.score} من ${r.total}`),td(when(r.receivedAt)),c);$('rows').append(tr);
+    s.onclick=()=>{if(tr.nextSibling?.dataset?.d){tr.nextSibling.remove();return}const t=document.createElement('tr');t.dataset.d=1;const w=td('');w.colSpan=5;const h=document.createElement('div');h.className='chips';r.answers.forEach((v,i)=>{const p=document.createElement('span'),ok=v===key[i];if(!ok)p.className='x';p.textContent=`${i+1}: ${lab(i,v)}${ok?' ✓':` ✗ الصحيح ${lab(i,key[i])}`}`;h.append(p)});w.append(h);t.append(w);tr.after(t)};
+    x.onclick=async()=>{if(x.dataset.c!=='1'){x.dataset.c='1';x.textContent='تأكيد الحذف';return}x.disabled=true;try{await api({op:'delete',id:r.id,pass});rows=rows.filter(z=>z!==r);draw()}catch{x.disabled=false;x.textContent='تعذّر الحذف'}}}
+  $('sum').textContent=rows.length?`عدد المسلّمات ${rows.length} · المتوسط ${(rows.reduce((n,r)=>n+r.score,0)/rows.length).toFixed(1)} من ${Q.length}`:'لم تسلّم أي طالبة بعد';
+  $('hard').innerHTML=rows.length?Q.map((_,i)=>{const n=rows.filter(r=>r.answers[i]!==key[i]).length;return`<span class="${n?'x':''}">س${i+1}: ${n}</span>`}).join(''):'';
+}
+async function load(){$('tmsg').textContent='';try{const j=await api({op:'list',pass});rows=j.results;key=j.key||[];$('login').hidden=true;$('panel').hidden=false;draw()}catch(e){$('tmsg').textContent=e.status===401?'كلمة المرور غير صحيحة.':e.status===429?'محاولات كثيرة خاطئة، حاولي بعد ربع ساعة.':'تعذّر التحميل، حاولي مرة ثانية.'}}
+$('tbtn').onclick=()=>{const o=$('teach').hidden;$('teach').hidden=!o;$('quiz').hidden=o||!!store.get(SK);$('done').hidden=o||!store.get(SK);$('tbtn').textContent=o?'العودة للاختبار':'دخول المعلمة';scrollTo(0,0);if(o)$('pass').focus()};
+$('login').onsubmit=e=>{e.preventDefault();pass=$('pass').value;$('pass').value='';load()};
+$('reload').onclick=load;$('out').onclick=()=>{pass='';rows=[];key=[];$('rows').textContent='';$('panel').hidden=true;$('login').hidden=false};
+$('csv').onclick=()=>{const c=v=>{v=String(v);if(/^[=+\-@]/.test(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'};const t=[['الاسم','الفصل','الدرجة','من','وقت التسليم',...Q.map((_,i)=>'س'+(i+1))],...rows.map(r=>[r.name,r.cls,r.score,r.total,when(r.receivedAt),...r.answers.map((v,i)=>lab(i,v)+(v===key[i]?' ✓':' ✗'))])].map(r=>r.map(c).join(',')).join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+t],{type:'text/csv'}));a.download='نتائج_اختبار_رياضيات.csv';a.click()};
+}
+</script>
+</body>
+</html>
