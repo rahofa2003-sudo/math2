@@ -25,6 +25,7 @@ button:disabled{cursor:default}
 .go{background:var(--sun);color:var(--dark);font-weight:800;padding:10px 28px;font-size:1.15em;box-shadow:0 5px 0 #b98a00}
 .go:active{transform:translateY(4px);box-shadow:0 1px 0 #b98a00}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.seg[hidden]{display:none!important}.gmf{grid-template-columns:minmax(0,3fr) minmax(90px,1fr)!important}.gmf label{font-weight:700;display:grid;gap:4px}#ge{color:var(--soft)}
 </style>
 </head>
 <body>
@@ -213,8 +214,8 @@ return `<svg id="grid" viewBox="0 0 388 268" tabindex="0" role="application" ari
 const tools=()=>`<button class="ic" id="bs" data-a="snd">${S.snd?'الصوت: يعمل':'الصوت: مغلق'}</button><button class="ic" id="bf" data-a="full">ملء الشاشة</button>`;
 function render(){
  if(S.scr=='start'){main.innerHTML=`<div class="bar"><span class="sp"></span>${tools()}</div><div class="start"><h1>سباق كوكب الجذور</h1><p>مراجعة الدوري الرابع، رياضيات الصف الثاني الثانوي. 20 تحديًا من أسئلة الاختبار: كل إجابة صحيحة تدفع صاروخكم، والسرعة وتتابع الإجابات يزيدان النقاط.</p>
- <div class="seg">${[[2,'فريقان'],[4,'4 فرق'],[1,'لاعبة واحدة']].map(([m,t])=>`<button data-a="mode" data-v="${m}" aria-pressed="${S.mode==m}">${t}</button>`).join('')}</div>
- <div class="names">${S.names.slice(0,S.mode).map((n,i)=>`<input id="n${i}" data-n="${i}" maxlength="18" aria-label="اسم ${S.mode>1?'الفريق':'اللاعبة'} ${i+1}" value="${esc(n)}" style="--c:${col(i)}">`).join('')}</div>
+ <div class="seg" ${GM.solo?'hidden':''}>${[[2,'فريقان'],[4,'4 فرق'],[1,'لاعبة واحدة']].map(([m,t])=>`<button data-a="mode" data-v="${m}" aria-pressed="${S.mode==m}">${t}</button>`).join('')}</div>
+ ${S.mode==1?GM.form():`<div class="names">${S.names.slice(0,S.mode).map((n,i)=>`<input id="n${i}" data-n="${i}" maxlength="18" aria-label="اسم ${S.mode>1?'الفريق':'اللاعبة'} ${i+1}" value="${esc(n)}" style="--c:${col(i)}">`).join('')}</div>`}
  <p>${S.mode>1?'الفرق تتناوب على الأسئلة. إذا أخطأ فريق في الاختيار من متعدد، يخطف الفريق التالي السؤال خلال 20 ثانية.':'صاروخ المنافس يتقدم مع الوقت ولا يتوقف. هل تصلين قبله؟'}</p>
  <div class="bar"><button class="go" data-a="start">انطلاق</button><button class="tog" data-a="timer" aria-pressed="${S.timer}" style="padding:8px 20px">${S.timer?'المؤقت يعمل':'بدون مؤقت'}</button></div><p class="lab">معلمة المادة: هند العديني</p></div>`}
  else if(S.scr=='q')drawQ();
@@ -247,7 +248,34 @@ function load(){const q=Q[S.q[S.i]],p=S.i?Q[S.q[S.i-1]]:null,r=R[q.k];
  Object.assign(S,{done:false,steal:false,cut:[],tried:[],x2:false,miss:0,pick:0,g:0,cx:0,cy:0,left:r[2],max:r[2],res:null});
  if(q.k=='or'){const a=q.s.map((_,i)=>i);do{for(let i=a.length-1;i;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}}while(a[0]==0);S.seq=a}
  render();main.scrollTop=0;if(!p||p.k!=q.k){if(p)show(r[1],r[3],2000);S.left+=p?2:0;S.left=Math.min(S.left,S.max)}}
-function settle(ok,why){if(S.done)return;const c=cur(),i=S.q[S.i];S.done=true;if(!S.review)S.over=S.i+1;let t;
+/* دخول اللاعبة باسمها في اللعب الفردي وإرسال نتيجتها إلى لوحة المعلمة */
+const GM=(()=>{const get=(k,d)=>{try{return localStorage.getItem(k)||d}catch(e){return d}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+ const solo=/[?&]s=1\b/.test(location.search),mem={};let run=null,busy=false,timer=0;
+ const g={name:get('gmName',''),cls:get('gmCls','')};
+ const clean=s=>s.trim().replace(/\s+/g,' ');
+ const short=()=>{const w=clean(g.name).split(' ');return (/^(عبد|أم|ام|أبو|ابو|بنت|آل)$/.test(w[0])&&w[1]?w[0]+' '+w[1]:w[0]).slice(0,14)||'لاعبتنا'};
+ /* ما لم يصل بعد يبقى محفوظًا على الجهاز ويُرسل عند عودة الاتصال */
+ const keys=()=>{const k=new Set(Object.keys(mem));try{for(let i=0;i<localStorage.length;i++){const x=localStorage.key(i);if(x.startsWith('gmq:'))k.add(x)}}catch(e){}return[...k]};
+ const drop=(k,v)=>{if(get(k,mem[k])!==v)return;delete mem[k];try{localStorage.removeItem(k)}catch(e){}};
+ async function flush(){if(busy)return;busy=true;clearTimeout(timer);let bad=false;
+  try{for(let left=60;left--;){const k=keys()[0];if(!k)break;const v=get(k,mem[k]);if(!v){delete mem[k];continue}
+   const r=await fetch('/api/games',{method:'POST',headers:{'content-type':'application/json'},body:v,keepalive:true});
+   if(r.ok||r.status==400)drop(k,v);else{bad=true;break}}}catch(e){bad=true}
+  busy=false;if(bad)timer=setTimeout(flush,20000);line()}
+ const line=()=>{const e=$('gms');if(!e||!run)return;const w=keys().includes('gmq:'+run.id);e.textContent=w?'نتيجتك محفوظة على هذا الجهاز، وستُرسل إلى المعلمة عند توفر الاتصال.':'وصلت نتيجتك إلى المعلمة يا '+short()+'.'};
+ addEventListener('online',flush);setTimeout(flush,1500);
+ return{solo,
+  sync:()=>{S.names[0]=short()},
+  form:()=>`<div class="names gmf"><label>اسمك الثلاثي<input id="gn" data-gm="name" maxlength="50" autocomplete="off" value="${esc(g.name)}" style="--c:${col(0)}"></label><label>الفصل<input id="gc" data-gm="cls" maxlength="12" autocomplete="off" placeholder="مثال: 1" value="${esc(g.cls)}" style="--c:${col(0)}"></label></div><p id="ge" role="status">تصل نتيجتك إلى المعلمة باسمك.</p>`,
+  type:e=>{const k=e.target.dataset.gm;if(!k)return;g[k]=e.target.value;if(k=='name'){GM.sync();moveRk()}},
+  enter:()=>{run=null;if(S.mode!=1)return true;
+   if(clean(g.name).length<2){$('ge').textContent='اكتبي اسمك أولًا ليظهر في نتائج المعلمة.';$('ge').style.cssText='color:#ffd23f;font-weight:800';$('gn').focus();return false}
+   g.name=clean(g.name);g.cls=clean(g.cls);put('gmName',g.name);put('gmCls',g.cls);GM.sync();
+   const r=crypto.getRandomValues(new Uint8Array(8));run={id:Date.now().toString(36)+'-'+[...r].map(x=>x.toString(16).padStart(2,'0')).join(''),t:Date.now(),name:g.name,cls:g.cls};return true},
+  save:()=>{if(!run||S.mode!=1||S.review||!S.over)return;const a=Array(Q.length).fill('-');for(const i of S.q.slice(0,S.over))if(i!=null)a[i]=S.wrong.includes(i)?'0':'1';
+   const k='gmq:'+run.id,v=JSON.stringify({op:'submit',id:run.id,site:'math2',game:'roots',name:run.name,cls:run.cls,ans:a.join(''),dur:(Date.now()-run.t)/1000,at:new Date(run.t).toISOString()});mem[k]=v;put(k,v);flush()},
+  end:()=>{if(!run||S.mode!=1||!S.over)return;const p=document.createElement('p');p.id='gms';p.setAttribute('role','status');p.style.cssText='font-weight:800;color:#fff';main.querySelector('.start').append(p);line();flush()}}})();
+function settle(ok,why){if(S.done)return;queueMicrotask(GM.save);const c=cur(),i=S.q[S.i];S.done=true;if(!S.review)S.over=S.i+1;let t;
  if(ok){let p,x='';if(S.review)p=50;else if(S.steal)p=60;else{p=100+(S.timer?Math.round(50*S.left/S.max):0)-20*S.miss;S.st[c]++;if(S.st[c]>=3)p+=50;if(S.x2)p*=2}
   S.pts[c]+=p;S.ok++;S.best=Math.max(S.best,S.st[c]);t=`${S.steal?'خطفتموها!':'إجابة صحيحة!'} +${p}`;win();boost(c);
   if(S.steal)show('خطف ناجح!',esc(nm(c)),1300);else if(S.x2)show('ضربة مضاعفة!','+'+p,1300);else if(S.st[c]>=3&&!S.review)show(S.st[c]+' متتالية!','مكافأة سرعة خارقة +50',1300)}
@@ -257,12 +285,12 @@ const shake=()=>{main.classList.remove('shake');void main.offsetWidth;main.class
 function fail(why){const q=Q[S.q[S.i]];if(q.k=='mc'&&S.mode>1&&!S.steal&&!S.review){S.st[cur()]=0;S.steal=true;S.x2=false;S.left=S.max=20;lose();shake();render();show('فرصة خطف!',`${esc(nm(cur()))}، لديكم 20 ثانية`,1500)}else settle(false,why)}
 function slip(){S.miss++;if(S.miss>2)settle(false,'انتهت المحاولات. هذا الحل:');else{tone(180,.25,'sawtooth',.08);render();shake()}}
 function tapG(x,y){if(S.done||S.g==1)return;if(S.g==0){const a=Math.round(x),b=Math.round(y);S.cx=Math.max(-1,Math.min(11,a));S.cy=Math.max(-1,Math.min(7,b));if(a==2&&b==1){S.g=1;tone(660,.15);render()}else slip()}else if(x>=2&&y>Math.sqrt(x-2)+1)settle(true);else slip()}
-function finish(){S.i=Math.min(S.i,S.q.length-1);S.scr='end';render();main.scrollTop=0;if(!S.over)return;win();if(S.mode>1||S.pts[0]>rival())confetti()}
+function finish(){S.i=Math.min(S.i,S.q.length-1);S.scr='end';render();GM.end();main.scrollTop=0;if(!S.over)return;win();if(S.mode>1||S.pts[0]>rival())confetti()}
 const A={
- mode:v=>{S.mode=+v;if(v==1&&S.names[0]=='فريق 1')S.names[0]='صاروخي';if(v>1&&S.names[0]=='صاروخي')S.names[0]='فريق 1';drawRk();render()},timer:()=>{S.timer=!S.timer;render()},
+ mode:v=>{if(v>1&&S.mode==1)S.names[0]='فريق 1';S.mode=+v;if(v==1&&S.names[0]=='فريق 1')S.names[0]='صاروخي';if(v>1&&S.names[0]=='صاروخي')S.names[0]='فريق 1';if(v==1)GM.sync();drawRk();render()},timer:()=>{S.timer=!S.timer;render()},
  snd:()=>{S.snd=!S.snd;$('bs').textContent=S.snd?'الصوت: يعمل':'الصوت: مغلق'},
  full:()=>{try{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();p&&p.catch(()=>show('تعذر ملء الشاشة','جربي مفتاح F11',1800))}catch(e){show('تعذر ملء الشاشة','جربي مفتاح F11',1800)}},
- start:()=>{S.names=S.names.map((n,i)=>n.trim()||(S.mode==1?'صاروخي':'فريق '+(i+1)));begin(Q.map((_,i)=>i))},
+ start:()=>{if(!GM.enter())return;S.names=S.names.map((n,i)=>n.trim()||(S.mode==1?'صاروخي':'فريق '+(i+1)));begin(Q.map((_,i)=>i))},
  ans:v=>{v=+v;if(S.done||S.cut.includes(v))return;if(v==Q[S.q[S.i]].a)settle(true);else{S.cut.push(v);S.tried.push(v);fail()}},
  half:()=>{const c=cur(),a=Q[S.q[S.i]].a,w=[0,1,2,3].filter(i=>i!=a&&!S.cut.includes(i));if(!S.half[c])return;S.half[c]--;w.splice(Math.random()*w.length|0,1);S.cut.push(...w);tone(500,.2,'square',.06,0,200);render()},
  dbl:()=>{const c=cur();if(!S.dbl[c]||S.x2)return;S.dbl[c]--;S.x2=true;tone(400,.3,'square',.06,0,1200);render()},
@@ -277,12 +305,12 @@ const A={
 document.addEventListener('click',e=>{try{ac=ac||new (window.AudioContext||webkitAudioContext)();ac.resume()}catch(_){}
  const g=e.target.closest('#grid');if(g){const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(g.getScreenCTM().inverse());return tapG((p.x-14)/U-1,7-(p.y-14)/U)}
  const b=e.target.closest('[data-a]');if(b&&!b.disabled)A[b.dataset.a](b.dataset.v)});
-document.addEventListener('input',e=>{const n=e.target.dataset.n;if(n!=null){S.names[n]=e.target.value;moveRk()}});
+document.addEventListener('input',e=>{GM.type(e);const n=e.target.dataset.n;if(n!=null){S.names[n]=e.target.value;moveRk()}});
 document.addEventListener('fullscreenchange',()=>{const b=$('bf');if(b)b.textContent=document.fullscreenElement?'إنهاء ملء الشاشة':'ملء الشاشة'});
 document.addEventListener('keydown',e=>{if(S.scr!='q'||S.done)return;const q=Q[S.q[S.i]],n='1234'.indexOf(e.key);if(e.key&&n>=0&&(q.k=='mc'||q.k=='tf'&&n<2))A.ans(n);
  if(e.target.id=='grid'){const d={ArrowRight:[1,0],ArrowLeft:[-1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];if(d&&S.g==0){e.preventDefault();S.cx=Math.max(-1,Math.min(11,S.cx+d[0]));S.cy=Math.max(-1,Math.min(7,S.cy+d[1]));render();$('grid').focus()}else if(S.g==2&&(e.key=='ArrowUp'||e.key=='ArrowDown')){e.preventDefault();e.key=='ArrowUp'?settle(true):slip()}else if(e.key=='Enter'&&S.g==0)tapG(S.cx,S.cy)}});
 setInterval(()=>{const now=performance.now(),dt=Math.min(1,(now-last)/1000);last=now;if(S.scr!='q'||S.done)return;music(now);if(!S.timer)return;S.left=Math.max(0,S.left-dt);drawT();if(S.mode==1){moveRk();const e=$('s1');if(e)e.textContent=rival()}if(S.left<=0)fail('انتهى الوقت! هذا الحل:')},100);
-const boot=d=>{if(d&&d.S)S=d.S;if(S.scr=='cd'){const rv=S.review;begin(S.q,rv)}else{drawRk();render()}};
+const boot=d=>{if(d&&d.S)S=d.S;if(S.scr=='cd'){const rv=S.review;begin(S.q,rv)}else{if(GM.solo){S.mode=1;GM.sync()}drawRk();render()}};
 const hot=window.claude&&window.claude.hot;if(hot&&hot.snapshot)hot.snapshot(()=>({S}));
 hot&&hot.ready?hot.ready(boot):boot(hot&&hot.data);
 }
