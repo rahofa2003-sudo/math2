@@ -49,6 +49,7 @@ tbody tr:last-child>*{border-bottom:0}
 .bar{display:flex;align-items:center;gap:10px}.bar i{flex:1;height:12px;background:#ece6f2;border-radius:6px;min-width:90px;overflow:hidden}.bar u{display:block;height:100%;background:var(--key);border-radius:6px}
 .gs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}.gs [aria-pressed=true]{background:var(--key);color:#fff;border-color:var(--key)}
 #rf{display:block;width:100%;height:80vh;border:0;border-radius:14px;background:#1c1c28}
+.sc{margin-bottom:28px}.sc p{margin:2px 0 10px;color:var(--soft)}
 .share{margin-top:28px;padding-top:18px;border-top:1px solid var(--line)}
 .share p{margin:4px 0 10px;color:var(--soft)}.share div{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0}.share code{direction:ltr;unicode-bidi:isolate;background:var(--card);padding:8px 14px;border-radius:10px;font-size:15px;overflow-wrap:anywhere}
 dialog{border:0;border-radius:18px;padding:22px;width:min(860px,94vw);max-height:90vh;color:var(--ink)}
@@ -66,10 +67,11 @@ dialog::backdrop{background:#0008}
 <div class="fl">
 <label>الصف<select id="fs"><option value="math1">أول ثانوي</option><option value="math2">ثاني ثانوي</option></select></label>
 <label>اللعبة<select id="fg"></select></label>
-<label>الفصل<select id="fc"></select></label>
+<label id="fcl">الفصل<select id="fc"></select></label>
 <label>الفترة<select id="fd"><option value="0">كل الأوقات</option><option value="1">اليوم</option><option value="7">آخر 7 أيام</option><option value="30">آخر 30 يومًا</option></select></label>
 <label>بحث بالاسم<input id="fn" type="search"></label>
 </div>
+<div class="gs" id="secs" style="margin:18px 0 0"></div>
 <div class="st" id="st"></div>
 <div class="tabs"><button data-t="stu">الطالبات</button><button data-t="att">المحاولات</button><button data-t="qs">الأسئلة الأصعب</button><button data-t="rv">مراجعة الأسئلة والإجابات</button><button id="csv">تنزيل لإكسل</button><span id="up" role="status"></span></div>
 <div id="view"></div>
@@ -91,12 +93,14 @@ const api=b=>fetch('/api/games',{method:'POST',headers:{'content-type':'applicat
 const key=s=>s.replace(/[\u064b-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/\s+/g,' ').trim().toLowerCase();
 const cls=s=>String(s||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\s+/g,' ').trim();
 const cnt=(a,c)=>a.split(c).length-1;
-const prep=r=>({...r,k:key(r.n),cl:cls(r.c),ok:cnt(r.a,'1'),no:cnt(r.a,'0'),tot:r.a.length,ov:r.a.length-cnt(r.a,'-')});
+/* أول ثانوي ثلاث شعب ثابتة */
+const SECS=['1','2','3'],sec=c=>{c=c.replace(/^(ال)?شعبة\s*/,'');return SECS.includes(c)?c:''},sn=c=>c?'شعبة '+c:'بدون شعبة';
+const prep=r=>({...r,k:key(r.n),cl:r.s=='math1'?sec(cls(r.c)):cls(r.c),ok:cnt(r.a,'1'),no:cnt(r.a,'0'),tot:r.a.length,ov:r.a.length-cnt(r.a,'-')});
 const when=t=>new Date(t).toLocaleString('ar-SA-u-ca-gregory-nu-latn',{day:'numeric',month:'numeric',hour:'numeric',minute:'2-digit'});
 const mins=d=>d<60?d+' ث':Math.round(d/60)+' د';
 const gn=(s,g)=>META[s]&&META[s][g]?META[s][g].n:g;
 function scope(){const s=$('fs').value,g=$('fg').value,c=$('fc').value,d=+$('fd').value,n=key($('fn').value);let from=0;if(d){const x=new Date();x.setHours(0,0,0,0);from=x-(d-1)*864e5}
- return rows.filter(r=>r.s==s&&(!g||r.g==g)&&(!c||r.cl==c)&&r.t>=from&&(!n||r.k.includes(n))).sort((a,b)=>b.t-a.t)}
+ return rows.filter(r=>r.s==s&&(!g||r.g==g)&&(!c||r.cl==(c=='-'?'':c))&&r.t>=from&&(!n||r.k.includes(n))).sort((a,b)=>b.t-a.t)}
 function opts(el,list,all){const v=el.value,h=`<option value="">${all}</option>`+list.map(([a,b])=>`<option value="${esc(a)}">${esc(b)}</option>`).join('');if(el.dataset.h!=h){el.dataset.h=h;el.innerHTML=h;if(list.some(x=>x[0]==v))el.value=v}}
 /* طالبة = اسم + فصل */
 function students(L){const m=new Map();for(const r of L){const k=r.k+'|'+r.cl;let o=m.get(k);if(!o)m.set(k,o={k,n:r.n,cl:r.cl,g:{},c:0,t:0});o.c++;o.t=Math.max(o.t,r.t);const b=o.g[r.g];if(!b||r.ok/r.tot>b.ok/b.tot)o.g[r.g]=r}return[...m.values()].sort((a,b)=>a.cl.localeCompare(b.cl,'ar',{numeric:true})||a.n.localeCompare(b.n,'ar'))}
@@ -107,21 +111,23 @@ function review(s){const M=META[s],g=$('fg').value||rg&&M[rg]&&rg||Object.keys(M
  $('view').innerHTML=`<div class="gs">${Object.entries(M).map(([k,v])=>`<button data-rg="${k}" aria-pressed="${k==g}">${esc(v.n)} (${v.q.length})</button>`).join('')}</div><iframe id="rf" title="أسئلة ${esc(M[g].n)}" data-s="${src}" src="${src}"></iframe>`}
 let rg='';const ORG={math1:'https://math1-woad.vercel.app',math2:'https://math2-eta.vercel.app'};
 addEventListener('message',e=>{const f=$('rf');if(f&&e.source==f.contentWindow&&e.data&&+e.data.revH)f.style.height=Math.min(60000,+e.data.revH+10)+'px'});
-function draw(){const s=$('fs').value;opts($('fg'),Object.entries(META[s]).map(([k,v])=>[k,v.n]),'كل الألعاب');opts($('fc'),[...new Set(rows.filter(r=>r.s==s&&r.cl).map(r=>r.cl))].sort((a,b)=>a.localeCompare(b,'ar',{numeric:true})).map(c=>[c,c]),'كل الفصول');
+function draw(){const s=$('fs').value,one=s=='math1',word=one?'الشعبة':'الفصل';opts($('fg'),Object.entries(META[s]).map(([k,v])=>[k,v.n]),'كل الألعاب');opts($('fc'),one?[...SECS,'-'].map(c=>[c,c]):[...new Set(rows.filter(r=>r.s==s&&r.cl).map(r=>r.cl))].sort((a,b)=>a.localeCompare(b,'ar',{numeric:true})).map(c=>[c,c]),'كل الفصول');
  const L=scope(),T=students(L),ok=L.reduce((n,r)=>n+r.ok,0),ov=L.reduce((n,r)=>n+r.ov,0);
  $('st').innerHTML=[[T.length,'طالبة'],[L.length,'محاولة'],[L.filter(r=>r.ov==r.tot).length,'محاولة مكتملة'],[ov?Math.round(ok/ov*100)+'%':'0%','من الإجابات صحيحة']].map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join('');
- document.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t==tab));$('csv').disabled=!L.length;$('st').hidden=tab=='rv';$('csv').hidden=tab=='rv';if(tab=='rv')return review(s);
+ document.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t==tab));$('csv').disabled=!L.length;$('st').hidden=tab=='rv';$('fcl').hidden=one;$('secs').hidden=!one||tab=='rv';if(one){const v=$('fc').value,none=rows.some(r=>r.s==s&&!r.cl);$('secs').innerHTML=[['','كل الشعب'],...SECS.map(c=>[c,sn(c)]),...(none||v=='-'?[['-','بدون شعبة']]:[])].map(([c,t])=>`<button data-sec="${c}" aria-pressed="${c==v}">${t}</button>`).join('')}$('csv').hidden=tab=='rv';if(tab=='rv')return review(s);
  const V=$('view'),x=V.firstElementChild?V.firstElementChild.scrollLeft:0;
  if(!L.length)V.innerHTML=`<p class="empty">${rows.length?'لا توجد نتائج بهذه الاختيارات.':'لا توجد نتائج بعد. أرسلي رابط الطالبات الموجود أسفل الصفحة، وستظهر النتائج هنا أثناء اللعب.'}</p>`;
- else if(tab=='stu'){const C=cols();V.innerHTML=`<div class="tw"><table><thead><tr><th>الطالبة</th><th class="n">الفصل</th>${C.map(c=>`<th class="n">${esc(gn(s,c))}</th>`).join('')}<th class="n">المحاولات</th><th class="n">آخر لعب</th></tr></thead><tbody>${T.map(o=>`<tr><td><button class="nm" data-s="${esc(o.k)}">${esc(o.n)}</button></td><td class="n">${esc(o.cl)||'بدون'}</td>${C.map(c=>{const r=o.g[c];return `<td class="n">${r?`<b>${r.ok} من ${r.tot}</b>${r.ov<r.tot?`<span class="sub">أجابت عن ${r.ov}</span>`:''}`:'<span class="sub">لم تلعب</span>'}</td>`}).join('')}<td class="n">${o.c}</td><td class="n">${when(o.t)}</td></tr>`).join('')}</tbody></table></div><p style="color:var(--soft)">تظهر أفضل محاولة لكل طالبة. اضغطي اسمها لتري كل محاولاتها والأسئلة التي أخطأت فيها.</p>`}
- else if(tab=='att')V.innerHTML=`<div class="tw"><table><thead><tr><th>الطالبة</th><th class="n">الفصل</th><th>اللعبة</th><th class="n">الصحيح</th><th class="n">الحالة</th><th class="n">المدة</th><th class="n">الوقت</th><th></th></tr></thead><tbody>${L.slice(0,400).map(r=>`<tr><td><button class="nm" data-s="${esc(r.k+'|'+r.cl)}">${esc(r.n)}</button></td><td class="n">${esc(r.cl)||'بدون'}</td><td>${esc(gn(r.s,r.g))}</td><td class="n"><b>${r.ok} من ${r.tot}</b></td><td class="n">${status(r)}</td><td class="n">${mins(r.d)}</td><td class="n">${when(r.t)}</td><td class="n"><button class="del" data-d="${esc(r.id)}" aria-label="حذف محاولة ${esc(r.n)}">حذف</button></td></tr>`).join('')}</tbody></table></div>${L.length>400?`<p>تظهر أحدث 400 محاولة من ${L.length}. اختاري لعبة أو فصلًا لتضييق القائمة.</p>`:''}`;
+ else if(tab=='stu'){const C=cols(),tbl=T=>`<div class="tw"><table><thead><tr><th>الطالبة</th><th class="n">${word}</th>${C.map(c=>`<th class="n">${esc(gn(s,c))}</th>`).join('')}<th class="n">المحاولات</th><th class="n">آخر لعب</th></tr></thead><tbody>${T.map(o=>`<tr><td><button class="nm" data-s="${esc(o.k)}">${esc(o.n)}</button></td><td class="n">${esc(o.cl)||'بدون'}</td>${C.map(c=>{const r=o.g[c];return `<td class="n">${r?`<b>${r.ok} من ${r.tot}</b>${r.ov<r.tot?`<span class="sub">أجابت عن ${r.ov}</span>`:''}`:'<span class="sub">لم تلعب</span>'}</td>`}).join('')}<td class="n">${o.c}</td><td class="n">${when(o.t)}</td></tr>`).join('')}</tbody></table></div>`,note=`<p style="color:var(--soft)">تظهر أفضل محاولة لكل طالبة. اضغطي اسمها لتري كل محاولاتها والأسئلة التي أخطأت فيها.</p>`;
+  if(one&&!$('fc').value)V.innerHTML=[...SECS,''].map(c=>{const A=T.filter(o=>o.cl==c),B=L.filter(r=>r.cl==c),k=B.reduce((n,r)=>n+r.ok,0),v=B.reduce((n,r)=>n+r.ov,0);return !A.length&&!c?'':`<section class="sc"><h2>${sn(c)}</h2><p>${A.length?`الطالبات: ${A.length}، المحاولات: ${B.length}، نسبة الإجابات الصحيحة: ${v?Math.round(k/v*100):0}%`:'لا توجد نتائج لهذه الشعبة.'}</p>${A.length?tbl(A):''}</section>`}).join('')+note;
+  else V.innerHTML=tbl(T)+note}
+ else if(tab=='att')V.innerHTML=`<div class="tw"><table><thead><tr><th>الطالبة</th><th class="n">${word}</th><th>اللعبة</th><th class="n">الصحيح</th><th class="n">الحالة</th><th class="n">المدة</th><th class="n">الوقت</th><th></th></tr></thead><tbody>${L.slice(0,400).map(r=>`<tr><td><button class="nm" data-s="${esc(r.k+'|'+r.cl)}">${esc(r.n)}</button></td><td class="n">${esc(r.cl)||'بدون'}</td><td>${esc(gn(r.s,r.g))}</td><td class="n"><b>${r.ok} من ${r.tot}</b></td><td class="n">${status(r)}</td><td class="n">${mins(r.d)}</td><td class="n">${when(r.t)}</td><td class="n"><button class="del" data-d="${esc(r.id)}" aria-label="حذف محاولة ${esc(r.n)}">حذف</button></td></tr>`).join('')}</tbody></table></div>${L.length>400?`<p>تظهر أحدث 400 محاولة من ${L.length}. اختاري لعبة أو فصلًا لتضييق القائمة.</p>`:''}`;
  else{const m={};for(const r of L)[...r.a].forEach((c,i)=>{if(c=='-')return;const k=r.g+':'+i,o=m[k]=m[k]||{g:r.g,i,n:0,w:0};o.n++;if(c=='0')o.w++});
   const W=Object.values(m).filter(o=>o.w).sort((a,b)=>b.w/b.n-a.w/a.n||b.w-a.w).slice(0,30);
   V.innerHTML=W.length?`<div class="tw"><table><thead><tr><th>السؤال</th><th style="width:34%">نسبة الخطأ</th></tr></thead><tbody>${W.map(o=>`<tr><td>${qt(s,o.g,o.i)}<span class="sub">${esc(gn(s,o.g))}، السؤال ${o.i+1}</span></td><td><div class="bar"><i><u style="width:${o.w/o.n*100}%"></u></i><b>${Math.round(o.w/o.n*100)}%</b></div><span class="sub">أخطأت ${o.w} من ${o.n} إجابة</span></td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">لا توجد إجابات خاطئة في هذه النتائج.</p>'}
  if(V.firstElementChild)V.firstElementChild.scrollLeft=x}
 const qt=(s,g,i)=>{const q=META[s]&&META[s][g]&&META[s][g].q[i];return q?mix(q):'السؤال '+(i+1)};
 let openS='';
-function detail(k){openS=k;const L=rows.filter(r=>r.s==$('fs').value&&r.k+'|'+r.cl==k).sort((a,b)=>b.t-a.t);if(!L.length)return $('dl').close();$('dn').textContent=L[0].n+(L[0].cl?'، فصل '+L[0].cl:'');
+function detail(k){openS=k;const L=rows.filter(r=>r.s==$('fs').value&&r.k+'|'+r.cl==k).sort((a,b)=>b.t-a.t);if(!L.length)return $('dl').close();$('dn').textContent=L[0].n+(L[0].cl?'، '+(L[0].s=='math1'?'شعبة ':'فصل ')+L[0].cl:'');
  $('db').innerHTML=L.map(r=>`<div class="at"><b>${esc(gn(r.s,r.g))}: ${r.ok} من ${r.tot}</b><span class="sub">${status(r)}، المدة ${mins(r.d)}، ${when(r.t)}</span>${r.no?`<ol>${[...r.a].map((c,i)=>c=='0'?`<li><b style="color:var(--bad)">خطأ في السؤال ${i+1}:</b> ${qt(r.s,r.g,i)}</li>`:'').join('')}</ol>`:'<span style="color:var(--ok);font-weight:700">بدون أخطاء</span>'}</div>`).join('');if(!$('dl').open)$('dl').showModal()}
 async function load(first){clearTimeout(timer);try{const r=await api({op:'list'});
   if(r.status==401||r.status==429){pass='';put('th1p','');show(false);$('lm').textContent=r.status==429?'محاولات خاطئة كثيرة. حاولي بعد ربع ساعة.':first=='saved'?'':'كلمة المرور غير صحيحة.';return}
@@ -137,14 +143,14 @@ $('fs').value='math2';if(/[?&]in=1/.test(location.search)){$('hm').remove();docu
 ['fs','fg','fc','fd'].forEach(i=>$(i).onchange=()=>{if(i=='fs')$('fg').value=$('fc').value='';draw()});$('fn').oninput=draw;
 $('dx').onclick=()=>$('dl').close();
 document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset;
- if(D.t){tab=D.t;draw()}else if(D.rg){rg=D.rg;$('fg').value='';draw()}else if(D.s)detail(D.s);
+ if(D.t){tab=D.t;draw()}else if('sec'in D){$('fc').value=D.sec;draw()}else if(D.rg){rg=D.rg;$('fg').value='';draw()}else if(D.s)detail(D.s);
  else if(D.cp){try{await navigator.clipboard.writeText(D.cp);b.textContent='نُسخ'}catch(x){b.textContent='انسخيه يدويًا'}setTimeout(()=>b.textContent='نسخ',2000)}
  else if(D.d){if(!b.classList.contains('sure')){b.classList.add('sure');b.textContent='تأكيد الحذف';setTimeout(()=>{if(b.isConnected){b.classList.remove('sure');b.textContent='حذف'}},4000);return}
   b.disabled=true;try{const r=await api({op:'delete',id:D.d});if(!r.ok)throw 0;rows=rows.filter(r=>r.id!=D.d);draw()}catch(x){b.disabled=false;b.textContent='تعذر الحذف'}}});
 $('csv').onclick=()=>{const s=$('fs').value,q=v=>{v=String(v);if(/^[=+\-@\t]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'},C=cols(),L=scope();
- const out=tab=='stu'?[['الطالبة','الفصل',...C.flatMap(c=>[gn(s,c)+' (الصحيح)',gn(s,c)+' (من)']),'المحاولات'],...students(L).map(o=>[o.n,o.cl,...C.flatMap(c=>o.g[c]?[o.g[c].ok,o.g[c].tot]:['','']),o.c])]
- :[['الطالبة','الفصل','اللعبة','الصحيح','الخطأ','عدد الأسئلة','الأسئلة الخطأ','المدة بالثواني','الوقت'],...L.map(r=>[r.n,r.cl,gn(r.s,r.g),r.ok,r.no,r.tot,[...r.a].map((c,i)=>c=='0'?i+1:0).filter(Boolean).join(' '),r.d,when(r.t)])];
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+out.map(r=>r.map(q).join(',')).join('\r\n')],{type:'text/csv'}));a.download=`نتائج ${$('fs').selectedOptions[0].text}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+ const out=tab=='stu'?[['الطالبة',s=='math1'?'الشعبة':'الفصل',...C.flatMap(c=>[gn(s,c)+' (الصحيح)',gn(s,c)+' (من)']),'المحاولات'],...students(L).map(o=>[o.n,o.cl,...C.flatMap(c=>o.g[c]?[o.g[c].ok,o.g[c].tot]:['','']),o.c])]
+ :[['الطالبة',s=='math1'?'الشعبة':'الفصل','اللعبة','الصحيح','الخطأ','عدد الأسئلة','الأسئلة الخطأ','المدة بالثواني','الوقت'],...L.map(r=>[r.n,r.cl,gn(r.s,r.g),r.ok,r.no,r.tot,[...r.a].map((c,i)=>c=='0'?i+1:0).filter(Boolean).join(' '),r.d,when(r.t)])];
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+out.map(r=>r.map(q).join(',')).join('\r\n')],{type:'text/csv'}));a.download=`نتائج ${$('fs').selectedOptions[0].text}${s=='math1'&&$('fc').value?' '+sn($('fc').value.replace('-','')):''}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
 if(pass)load('saved');else show(false);
 }
 </script>

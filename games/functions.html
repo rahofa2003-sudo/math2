@@ -25,7 +25,8 @@ button:disabled{cursor:default}
 .go{background:var(--sun);color:var(--dark);font-weight:800;padding:10px 28px;font-size:1.15em;box-shadow:0 5px 0 #b98a00}
 .go:active{transform:translateY(4px);box-shadow:0 1px 0 #b98a00}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.seg[hidden]{display:none!important}.rev,.rev body,.rev body *:has(main){display:block!important;height:auto!important;min-height:0!important;overflow:visible!important}.rev main{display:block!important;height:auto!important;max-height:none!important;overflow:visible!important;width:auto!important;padding:0 16px 16px!important}.rq{padding:22px 0;border-bottom:2px solid #ffffff40;display:grid;gap:12px}.rq button{cursor:default}.rq .op.dim{opacity:.72}.gmf{grid-template-columns:minmax(0,3fr) minmax(90px,1fr)!important}.gmf label{font-weight:700;display:grid;gap:4px}#ge{color:var(--soft)}
+.by{margin:0;font-weight:800;font-size:clamp(20px,2vw,28px);color:#fff}.tosite{margin:0}.tosite a{color:var(--sun);font-weight:800}
+.seg[hidden]{display:none!important}.rev,.rev body,.rev body *:has(main){display:block!important;height:auto!important;min-height:0!important;overflow:visible!important}.rev main{display:block!important;height:auto!important;max-height:none!important;overflow:visible!important;width:auto!important;padding:0 16px 16px!important}.rq{padding:22px 0;border-bottom:2px solid #ffffff40;display:grid;gap:12px}.rq button{cursor:default}.rq .op.dim{opacity:.72}.gmf{grid-template-columns:minmax(0,3fr) minmax(90px,1fr)!important}.gmf label{font-weight:700;display:grid;gap:4px}#ge{color:var(--soft)}.sec{border:0;margin:0;padding:0}.sec legend{font-weight:700;padding:0;margin-bottom:4px}.sec{display:flex;gap:8px}.sec label{display:block!important;position:relative;cursor:pointer}.sec input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}.sec span{display:grid;place-items:center;min-width:58px;min-height:52px;border-radius:14px;border:3px solid #ffffff70;background:#0004;font-weight:800;font-size:24px}.sec input:checked+span{background:var(--sun);color:var(--dark);border-color:var(--sun)}.sec input:focus-visible+span{outline:3px solid #fff;outline-offset:2px}@media(max-width:560px){.gmf{grid-template-columns:minmax(0,1fr)!important}}
 </style>
 </head>
 <body>
@@ -264,11 +265,11 @@ const proof=q=>`<table class="pt"><tr><th>العبارات</th><th>المبرر�
 /* الشاشات */
 const tools=()=>`<button class="ic" id="bs" data-a="snd">${S.snd?'الصوت: يعمل':'الصوت: مغلق'}</button><button class="ic" id="bf" data-a="full">ملء الشاشة</button>`;
 function render(){
- if(S.scr=='start'){main.innerHTML=`<div class="bar"><span class="sp"></span>${tools()}</div><div class="start"><h1 style="font-size:clamp(34px,4vw,54px)">الدوال والمتباينات</h1><h2 style="font-size:clamp(24px,2.6vw,34px)">ركلات الترجيح</h2><p>الفصل الأول، رياضيات ثاني ثانوي. ${N} سؤالًا من المراجعة. كل إجابة صحيحة بنقطتين وركلة ترجيح: الزاوية السفلى <bdi dir="ltr">+2</bdi>، والعليا <bdi dir="ltr">+3</bdi> لكنها قد تعلو العارضة.</p>
+ if(S.scr=='start'){main.innerHTML=`<div class="bar"><span class="sp"></span>${tools()}</div><div class="start"><h1 style="font-size:clamp(34px,4vw,54px)">الدوال والمتباينات</h1><h2 style="font-size:clamp(24px,2.6vw,34px)">ركلات الترجيح</h2><p class="by">إعداد المعلمة: هند العديني</p><p>الفصل الأول، رياضيات ثاني ثانوي. ${N} سؤالًا من المراجعة. كل إجابة صحيحة بنقطتين وركلة ترجيح: الزاوية السفلى <bdi dir="ltr">+2</bdi>، والعليا <bdi dir="ltr">+3</bdi> لكنها قد تعلو العارضة.</p>
  <div class="seg" ${GM.solo?'hidden':''}>${[[2,'فريقان'],[4,'4 فرق'],[1,'لاعبة واحدة']].map(([m,t])=>`<button data-a="mode" data-v="${m}" aria-pressed="${S.mode==m}">${t}</button>`).join('')}</div>
  ${S.mode==1?GM.form():`<div class="names">${S.names.slice(0,S.mode).map((n,i)=>`<input id="n${i}" data-n="${i}" maxlength="18" aria-label="اسم ${S.mode>1?'الفريق':'اللاعبة'} ${i+1}" value="${esc(n)}" style="--c:${col(i)}">`).join('')}</div>`}
  <p>${S.mode>1?'الفرق تتناوب على الأسئلة. إذا أخطأ فريق في الاختيار من متعدد، يخطف الفريق التالي السؤال خلال 20 ثانية.'+(S.mode==4?' آخر سؤالين للفريقين الأقل نقاطًا.':''):'المنافس يسدد بعد كل سؤال. هل تسجلين أكثر؟'}</p>
- <div class="bar"><button class="go" data-a="start">انطلاق</button><button class="tog" data-a="timer" aria-pressed="${S.timer}" style="padding:8px 20px">${S.timer?'المؤقت يعمل':'بدون مؤقت'}</button></div><p class="lab">معلمة المادة: هند العديني</p></div>`}
+ <div class="bar"><button class="go" data-a="start">انطلاق</button><button class="tog" data-a="timer" aria-pressed="${S.timer}" style="padding:8px 20px">${S.timer?'المؤقت يعمل':'بدون مؤقت'}</button></div></div>`}
  else if(S.scr=='q')drawQ();
  else if(S.scr=='end')drawEnd();
  moveRk();if(parent!==self)parent.postMessage({race:S.scr=='q'},'*')}
@@ -306,7 +307,7 @@ function load(){if(!S.review&&!S.tail&&N%S.mode&&S.i==N-N%S.mode)S.tail=[...Arra
 /* دخول اللاعبة باسمها في اللعب الفردي وإرسال نتيجتها إلى لوحة المعلمة */
 const GM=(()=>{const get=(k,d)=>{try{return localStorage.getItem(k)||d}catch(e){return d}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
  const rev=/[?&]rev=1\b/.test(location.search),solo=/[?&]s=1\b/.test(location.search),mem={};let run=null,busy=false,timer=0;
- const g={name:get('gmName',''),cls:get('gmCls','')};
+ const g={name:get('gmName',''),cls:get('gmCls','')},SEC='math2'=='math1';if(SEC&&!/^[123]$/.test(g.cls))g.cls='';
  const clean=s=>s.trim().replace(/\s+/g,' ');
  const short=()=>{const w=clean(g.name).split(' ');return (/^(عبد|أم|ام|أبو|ابو|بنت|آل)$/.test(w[0])&&w[1]?w[0]+' '+w[1]:w[0]).slice(0,14)||'لاعبتنا'};
  /* ما لم يصل بعد يبقى محفوظًا على الجهاز ويُرسل عند عودة الاتصال */
@@ -321,10 +322,11 @@ const GM=(()=>{const get=(k,d)=>{try{return localStorage.getItem(k)||d}catch(e){
  addEventListener('online',flush);setTimeout(flush,1500);
  return{solo,rev,
   sync:()=>{S.names[0]=short()},
-  form:()=>`<div class="names gmf"><label>اسمك الثلاثي<input id="gn" data-gm="name" maxlength="50" autocomplete="off" value="${esc(g.name)}" style="--c:${col(0)}"></label><label>الفصل<input id="gc" data-gm="cls" maxlength="12" autocomplete="off" placeholder="مثال: 1" value="${esc(g.cls)}" style="--c:${col(0)}"></label></div><p id="ge" role="status">تصل نتيجتك إلى المعلمة باسمك.</p>`,
-  type:e=>{const k=e.target.dataset.gm;if(!k)return;g[k]=e.target.value;if(k=='name'){GM.sync();moveRk()}},
+  form:()=>`<div class="names gmf"><label>اسمك الثلاثي<input id="gn" data-gm="name" maxlength="50" autocomplete="off" value="${esc(g.name)}" style="--c:${col(0)}"></label>${SEC?`<fieldset class="sec"><legend>الشعبة</legend>${[1,2,3].map(n=>`<label><input type="radio" name="gc" data-gm="cls" value="${n}" ${g.cls==n?'checked':''}><span>${n}</span></label>`).join('')}</fieldset>`:`<label>الفصل<input id="gc" data-gm="cls" maxlength="12" autocomplete="off" placeholder="مثال: 1" value="${esc(g.cls)}" style="--c:${col(0)}"></label>`}</div><p id="ge" role="status">تصل نتيجتك إلى المعلمة باسمك.</p>`,
+  type:e=>{const k=e.target.dataset.gm;if(!k)return;g[k]=e.target.value;$('ge').textContent='تصل نتيجتك إلى المعلمة باسمك.';$('ge').style.cssText='';if(k=='name'){GM.sync();moveRk()}},
   enter:()=>{run=null;if(S.mode!=1)return true;
    if(clean(g.name).length<2){$('ge').textContent='اكتبي اسمك أولًا ليظهر في نتائج المعلمة.';$('ge').style.cssText='color:#ffd23f;font-weight:800';$('gn').focus();return false}
+   if(SEC&&!/^[123]$/.test(g.cls)){$('ge').textContent='اختاري شعبتك: 1 أو 2 أو 3.';$('ge').style.cssText='color:#ffd23f;font-weight:800';document.querySelector('[name=gc]').focus();return false}
    g.name=clean(g.name);g.cls=clean(g.cls);put('gmName',g.name);put('gmCls',g.cls);GM.sync();
    const r=crypto.getRandomValues(new Uint8Array(8));run={id:Date.now().toString(36)+'-'+[...r].map(x=>x.toString(16).padStart(2,'0')).join(''),t:Date.now(),name:g.name,cls:g.cls};return true},
   save:()=>{if(!run||S.mode!=1||S.review||!S.over)return;const a=Array(Q.length).fill('-');for(const i of S.q.slice(0,S.over))if(i!=null)a[i]=S.wrong.includes(i)?'0':'1';
