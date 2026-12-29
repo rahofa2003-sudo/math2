@@ -83,7 +83,8 @@ const Q=[
 {q:R`مجال الدالة $f(x)=\sqrt{x-6}-2$ هو :`,o:[R`x\ge -2`,R`x\ge 0`,R`x\le 6`,R`x\ge 6`]},
 {q:R`أبسط قيمة للمقدار $\sqrt[4]{81x^4y^8}$ تساوي :`,o:['9|x|y^2','3|x|y^2','9x^2y^4','3xy^2']},
 {q:R`النظير الضربي للمصفوفة $\underline{A}=\begin{bmatrix}2&1\\3&4\end{bmatrix}$ هو $\begin{bmatrix}\dfrac{4}{5}&-\dfrac{1}{5}\\[12pt]-\dfrac{3}{5}&\dfrac{2}{5}\end{bmatrix}$`,t:['صحيح','خطأ'],tf:1},
-{q:'عدد الأصفار الحقيقية الموجبة الممكنة للدالة $f(x)=7x^3-x^2+10x-4$ يساوي : $3$ أو $1$',t:['صحيح','خطأ'],tf:1}
+{q:'عدد الأصفار الحقيقية الموجبة الممكنة للدالة $f(x)=7x^3-x^2+10x-4$ يساوي : $3$ أو $1$',t:['صحيح','خطأ'],tf:1},
+{q:'تبسيط العبارة الجبرية $(5x^3y^{-5})(3x^4y^2)$ هو :',o:['15x^7y^3',R`\dfrac{15x^{12}}{y^{10}}`,R`\dfrac{8x^7}{y^3}`,R`\dfrac{15x^7}{y^3}`]}
 ];
 const tex=s=>katex.renderToString(s,{throwOnError:false});
 const eq=s=>`<span class="eq" dir="ltr">${s.split(String.raw`\ ,\ `).map(tex).join(' , ')}</span>`;
